@@ -1,0 +1,399 @@
+/* controla perfil, guardados y ajustes
+   requieren una sesión iniciada.*/
+(async () => {
+  const u = AL.usuario();
+
+  if (!u) {
+    const siguiente = encodeURIComponent(location.pathname + location.search);
+    location.href = AL.url("login", `?next=${siguiente}`);
+    return;
+  }
+
+  const pagina = document.body.dataset.pagina;
+  const contenedor = document.getElementById("cuenta");
+  const esc = AL.esc;
+
+  //temáticas que se ofrecen como chips cuando todavía no hay nada guardado
+  const ETIQUETAS_BASE = ["Manga", "Cosplay", "Sanrio", "Papelería", "Figuras", "Torneo", "Ramen", "Clubes"];
+  const MAX_CHIPS = 12;
+
+  //latral, en celu se muestra como un panel centrado
+  const enlacesMenu = [["perfil", "Mi perfil"], ["guardados", "Guardados"], ["ajustes", "Ajustes"]]
+    .map(([id, texto]) => {
+      const actual = pagina === id ? 'aria-current="page"' : "";
+      return `<a href="${AL.url(id)}" ${actual}>${texto}</a>`;
+    });
+
+  document.querySelector("[data-menu-cuenta]").innerHTML = enlacesMenu.join("");
+
+  /*formulario en línea reutilizable para crear o renombrar una colección.
+     campo nombre de la coleccion  y los botones cancelar y crear*/
+  const formNombre = (valor, alAceptar, etiqueta = "Crear") => {
+    const f = document.createElement("form");
+    f.className = "nueva-form nueva-form--en-linea";
+    f.innerHTML = `
+      <div class="campo">
+        <label for="nn">Nombre de la colección</label>
+        <input id="nn" name="n" value="${esc(valor)}" maxlength="40" required>
+      </div>
+      <div class="acciones-form acciones-form--inicio">
+        <button type="button" class="btn" data-c>${AL.ico("cerrar")}Cancelar</button>
+        <button class="btn">${AL.ico("detalles")}${etiqueta}</button>
+      </div>`;
+
+    f.onsubmit = e => {
+      e.preventDefault();
+      const v = f.n.value.trim();
+      if (v) {
+        alAceptar(v);
+      }
+    };
+
+    f.querySelector("[data-c]").onclick = () => f.remove();
+    setTimeout(() => f.n.focus());
+    return f;
+  };
+
+  const chipsHTML = (lista, seleccion) => {
+    const botones = lista.map(t => `
+      <li>
+        <button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${seleccion.has(t)}">${esc(t)}</button>
+      </li>`).join("");
+
+    return `<ul class="chips" aria-label="Filtrar por temática">${botones}</ul>`;
+  };
+
+  const alternarChip = (conjunto, t) => conjunto.has(t) ? conjunto.delete(t) : conjunto.add(t);
+
+  /*perfil*/
+
+  const MARCOS = [
+    "var(--color-bg-avatar)",
+    "var(--pink-400)",
+    "var(--purple-500)",
+    "var(--cyan-500)",
+    "var(--yellow-300)"
+  ];
+
+  function perfil() {
+    const avatar = () => u.foto
+      ? `<img class="avatar__foto" src="${u.foto}" alt="Tu foto de perfil">`
+      : AL.ico("usuario");
+
+    contenedor.innerHTML = `
+      <h1>Mi perfil</h1>
+
+      <div class="perfil-cab">
+        <div class="avatar" id="av" style="--_marco:${u.marco || MARCOS[0]}">${avatar()}</div>
+        <div class="perfil-cab__btns">
+          <button class="btn" type="button" id="b-foto">Cambiar foto de perfil</button>
+          <input type="file" id="f-foto" accept="image/*" hidden>
+          <button class="btn" type="button" id="b-marco">Personalizar marco</button>
+        </div>
+      </div>
+
+      <section class="card-form card-form--perfil" aria-labelledby="t-pass">
+        <h2 id="t-pass">Cambiar contraseña</h2>
+        <form id="f" novalidate>
+          <div class="campo">
+            <label for="n">Nombre</label>
+            <input id="n" name="n" value="${esc(u.nombre)}" required>
+          </div>
+          <div class="campo">
+            <label for="a">Contraseña actual</label>
+            <input id="a" name="a" type="password" autocomplete="current-password">
+          </div>
+          <div class="campo">
+            <label for="c1">Nueva contraseña</label>
+            <input id="c1" name="c1" type="password" autocomplete="new-password" minlength="6">
+          </div>
+          <div class="campo">
+            <label for="c2">Repetir nueva contraseña</label>
+            <input id="c2" name="c2" type="password" autocomplete="new-password">
+          </div>
+          <p class="form-msg" role="status" id="m"></p>
+          <button class="btn btn--accent btn--block" type="submit">Guardar cambios</button>
+        </form>
+      </section>`;
+
+    const mensaje = document.getElementById("m");
+    const f = document.getElementById("f");
+
+    const msg = (texto, ok) => {
+      mensaje.className = "form-msg" + (ok ? " ok" : "");
+      mensaje.textContent = texto;
+    };
+
+    const persistir = () => AL.entrar(u);
+
+    document.getElementById("b-foto").onclick = () => document.getElementById("f-foto").click();
+
+    document.getElementById("f-foto").onchange = e => {
+      const archivo = e.target.files[0];
+
+      if (!archivo) {
+        return;
+      }
+
+      const lector = new FileReader();
+
+      lector.onload = () => {
+        u.foto = lector.result;
+
+        try {
+          persistir();
+        } catch {
+          msg("La imagen es muy pesada.");
+          return;
+        }
+
+        document.getElementById("av").innerHTML = avatar();
+      };
+
+      lector.readAsDataURL(archivo);
+    };
+
+    document.getElementById("b-marco").onclick = () => {
+      const siguiente = MARCOS[(MARCOS.indexOf(u.marco || MARCOS[0]) + 1) % MARCOS.length];
+      u.marco = siguiente;
+      document.getElementById("av").style.setProperty("--_marco", siguiente);
+      persistir();
+    };
+
+    f.onsubmit = e => {
+      e.preventDefault();
+
+      if (!f.n.value.trim()) {
+        return msg("El nombre no puede estar vacío.");
+      }
+
+      const cuentas = AL.leer("anilogue_cuentas", []);
+      const cuenta = cuentas.find(x => x.correo === u.correo);
+
+      if (f.c1.value || f.a.value) {
+        if (!cuenta) {
+          return msg("La cuenta demo no puede cambiar su contraseña.");
+        }
+
+        if (f.a.value !== cuenta.clave) {
+          return msg("La contraseña actual no es correcta.");
+        }
+
+        if (f.c1.value.length < 6) {
+          return msg("La nueva contraseña debe tener al menos 6 caracteres.");
+        }
+
+        if (f.c1.value !== f.c2.value) {
+          return msg("Las contraseñas nuevas no coinciden.");
+        }
+
+        cuenta.clave = f.c1.value;
+      }
+
+      u.nombre = f.n.value.trim();
+
+      if (cuenta) {
+        cuenta.nombre = u.nombre;
+        AL.guardar("anilogue_cuentas", cuentas);
+      }
+
+      persistir();
+      msg("¡Cambios guardados!", true);
+      AL.confeti(f.querySelector("[type=submit]"));
+    };
+  }
+
+  /*guardados con dos vistas, olecciones y el contenido de una colección*/
+
+  async function guardados() {
+    const colId = new URLSearchParams(location.search).get("col");
+
+    const data = Object.fromEntries(await Promise.all(
+      AL.TIPOS.map(async t => [t, (await AL.datos(t)).items])
+    ));
+
+    //tags activos del filtro de temáticas
+    const seleccion = new Set();
+
+    const resolver = col => col.items
+      .map(k => {
+        const [t, i] = k.split(":");
+        const it = data[t]?.find(x => x.id === i);
+        return it && { ...it, _t: t };
+      })
+      .filter(Boolean);
+
+    const filtrar = lista => lista.filter(i => !seleccion.size || i.etiquetas.some(t => seleccion.has(t)));
+
+    //tags salen de las temáticas de lo que la persona guardó, de la más frecuente a la menos
+    const etiquetasDisponibles = () => {
+      const cuenta = {};
+
+      AL.colecciones().flatMap(resolver).forEach(i => {
+        i.etiquetas.forEach(t => {
+          cuenta[t] = (cuenta[t] || 0) + 1;
+        });
+      });
+
+      const lista = Object.keys(cuenta)
+        .sort((a, b) => cuenta[b] - cuenta[a] || a.localeCompare(b, "es"))
+        .slice(0, MAX_CHIPS);
+
+      //Las temáticas seleccionadas  se mantienen visibles.
+      seleccion.forEach(t => {
+        if (!lista.includes(t)) {
+          lista.push(t);
+        }
+      });
+
+      return lista.length ? lista : ETIQUETAS_BASE;
+    };
+
+    const vista = () => {
+      const cols = AL.colecciones();
+      const col = cols.find(c => c.id === colId);
+      const chips = chipsHTML(etiquetasDisponibles(), seleccion);
+
+      if (!colId || !col) {
+        /* colecciones vista */
+        const tarjetas = cols
+          .map(c => ({ c, n: filtrar(resolver(c)).length }))
+          .filter(x => !seleccion.size || x.n);
+
+        const htmlTarjetas = tarjetas.map(({ c, n }) => `
+          <a class="col-card" href="?col=${encodeURIComponent(c.id)}">
+            <strong>${esc(c.nombre)}</strong>
+            <span>${n} elemento${n === 1 ? "" : "s"}</span>
+          </a>`).join("");
+
+        contenedor.innerHTML = `
+          <h1>Guardados</h1>
+          ${chips}
+          <h2>Colecciones</h2>
+          <div class="colecciones">${htmlTarjetas || "<p>Ninguna colección coincide con ese filtro.</p>"}</div>
+          <div>
+            <button class="btn" type="button" id="nueva">${AL.ico("detalles")}Nueva colección</button>
+          </div>
+          <div id="slot"></div>`;
+
+        document.getElementById("nueva").onclick = () => {
+          document.getElementById("slot").replaceChildren(formNombre("", valor => {
+            cols.push({ id: `c${Date.now()}`, nombre: valor, items: [] });
+            AL.guardar("anilogue_colecciones", cols);
+            vista();
+          }));
+        };
+      } else {
+        /* una coleccion*/
+        const its = filtrar(resolver(col));
+        const lugares = its.filter(i => i._t !== "eventos");
+        const eventos = its.filter(i => i._t === "eventos");
+
+        const bloqueLugares = lugares.length ? `
+          <div class="grid-cards" id="g-lugares">${lugares.map(i => AL.tarjeta(i, i._t)).join("")}</div>
+          <div class="seccion__pie"><button class="link-mas" type="button">Ver más</button></div>` : "";
+
+        const bloqueEventos = eventos.length ? `
+          <div class="grid-cards grid-eventos" id="g-eventos">${eventos.map(e => AL.tarjetaEvento(e)).join("")}</div>
+          <div class="seccion__pie"><button class="link-mas" type="button">Ver más</button></div>` : "";
+
+        contenedor.innerHTML = `
+          <div class="col-cab">
+            <h1>${esc(col.nombre)}</h1>
+            <div class="col-cab__acciones">
+              <button class="btn" type="button" id="ren">Renombrar</button>
+              <button class="btn" type="button" id="comp">Compartir</button>
+            </div>
+          </div>
+          ${chips}
+          <div><a class="link" href="guardados.html">Volver a guardados</a></div>
+          <div id="slot"></div>
+          <p class="form-msg ok" role="status" id="m"></p>
+          ${bloqueLugares}
+          ${bloqueEventos}
+          ${its.length ? "" : "<p>Aún no hay nada aquí. ¡Guarda algo desde Detalles!</p>"}`;
+
+        [["g-lugares", AL.INICIAL.otros], ["g-eventos", AL.INICIAL.eventos]].forEach(([id, n]) => {
+          const grilla = document.getElementById(id);
+          if (grilla) {
+            AL.verMas(grilla, n, grilla.nextElementSibling.firstElementChild);
+          }
+        });
+
+        document.getElementById("ren").onclick = () => {
+          document.getElementById("slot").replaceChildren(formNombre(col.nombre, valor => {
+            col.nombre = valor;
+            AL.guardar("anilogue_colecciones", cols);
+            vista();
+          }, "Guardar"));
+        };
+
+        document.getElementById("comp").onclick = async () => {
+          const aviso = document.getElementById("m");
+          try {
+            await navigator.clipboard.writeText(location.href);
+            aviso.textContent = "Enlace copiado.";
+          } catch {
+            aviso.textContent = "Copia el enlace desde la barra del navegador.";
+          }
+        };
+      }
+
+      contenedor.querySelectorAll("[data-t]").forEach(boton => {
+        boton.onclick = () => {
+          alternarChip(seleccion, boton.dataset.t);
+          vista();
+        };
+      });
+    };
+
+    document.addEventListener("guardados:cambio", vista);
+    vista();
+  }
+
+  /* ajustes*/
+
+  function ajustes() {
+    const cols = AL.colecciones();
+
+    const botones = cols.map((c, i) => {
+      const publica = c.publica !== false;
+      return `
+        <button type="button" class="btn btn--col" data-i="${i}" aria-pressed="${publica}">
+          <span>${esc(c.nombre)} · ${c.items.length}</span>
+          ${publica ? AL.ico("check", "icono--blanco") : ""}
+        </button>`;
+    }).join("");
+
+    contenedor.innerHTML = `
+      <h1>Ajustes y privacidad</h1>
+      <p>Marca con ✓ las colecciones que quieres hacer públicas.</p>
+      <div class="ajustes-lista">${botones}</div>
+      <div class="toolbar">
+        <button class="btn" type="button" data-accion="salir">Cerrar sesión</button>
+        <button class="btn" type="button" id="del">Eliminar cuenta</button>
+      </div>`;
+
+    contenedor.querySelectorAll("[data-i]").forEach(boton => {
+      boton.onclick = () => {
+        const c = cols[boton.dataset.i];
+        c.publica = c.publica === false;
+        AL.guardar("anilogue_colecciones", cols);
+        ajustes();
+      };
+    });
+
+    document.getElementById("del").onclick = () => {
+      // Se usa el confirm nativo porque es suficiente para la maqueta.
+      if (!confirm("¿Seguro que quieres eliminar tu cuenta? Esta acción no se puede deshacer.")) {
+        return;
+      }
+
+      AL.guardar("anilogue_cuentas", AL.leer("anilogue_cuentas", []).filter(x => x.correo !== u.correo));
+      localStorage.removeItem("anilogue_colecciones");
+      AL.salir();
+    };
+  }
+
+  ({ perfil, guardados, ajustes })[pagina]();
+})();

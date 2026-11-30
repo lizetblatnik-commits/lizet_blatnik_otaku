@@ -1,0 +1,702 @@
+{
+ "id": "eventos",
+ "titulo": "Eventos",
+ "subtitulo": "Ordenados por fecha, para que no te pierdas nada",
+ "filtros": [
+  "Manga",
+  "Cosplay",
+  "Torneo",
+  "Stands",
+  "Concurso",
+  "Karaoke",
+  "Cine y series",
+  "Videojuegos",
+  "Juegos de mesa",
+  "K-pop",
+  "Convención",
+  "Feria",
+  "Meetup",
+  "Música",
+  "Familiar",
+  "Intercambio",
+  "Gratis"
+ ],
+ "orden": [
+  {
+   "id": "fecha",
+   "texto": "Próximos"
+  },
+  {
+   "id": "fecha-desc",
+   "texto": "Más lejanos primero"
+  },
+  {
+   "id": "gratis",
+   "texto": "Gratis primero"
+  }
+ ],
+ "items": [
+  {
+   "id": "cosplay-meetup",
+   "titulo": "Cosplay Meetup en el parque",
+   "nombre": "Cosplay Meetup en el parque",
+   "finde": 0,
+   "hora": "15:00",
+   "horaFin": "19:00",
+   "precio": 0,
+   "zona": "Sopocachi",
+   "direccion": "Calle Sucre 402",
+   "etiquetas": [
+    "Cosplay",
+    "Meetup",
+    "Familiar",
+    "Gratis"
+   ],
+   "imagen": "assets/images/card-evento-1.png",
+   "descripcion": "Cosplay Meetup en el parque: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "torneo-smash",
+   "titulo": "Torneo Smash Kawaii",
+   "nombre": "Torneo Smash Kawaii",
+   "finde": 0,
+   "hora": "14:00",
+   "horaFin": "20:00",
+   "precio": 20,
+   "zona": "Centro",
+   "direccion": "Av. Ballivián 7",
+   "etiquetas": [
+    "Torneo",
+    "Videojuegos"
+   ],
+   "imagen": "assets/images/card-evento-2.png",
+   "descripcion": "Torneo Smash Kawaii: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "karaoke-anime",
+   "titulo": "Noche de Karaoke Anime",
+   "nombre": "Noche de Karaoke Anime",
+   "finde": 1,
+   "hora": "19:30",
+   "horaFin": "23:00",
+   "precio": 10,
+   "zona": "Miraflores",
+   "direccion": "Calle 3 N° 15",
+   "etiquetas": [
+    "Cosplay",
+    "Karaoke",
+    "Música",
+    "K-pop"
+   ],
+   "imagen": "assets/images/card-evento-3.png",
+   "descripcion": "Noche de Karaoke Anime: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "noche-juegos",
+   "titulo": "Noche de Juegos de Mesa",
+   "nombre": "Noche de Juegos de Mesa",
+   "dias": 2,
+   "hora": "19:00",
+   "horaFin": "23:00",
+   "precio": 0,
+   "zona": "San Pedro",
+   "direccion": "Av. 20 de Octubre 2310",
+   "etiquetas": [
+    "Torneo",
+    "Juegos de mesa",
+    "Meetup",
+    "Gratis"
+   ],
+   "imagen": "assets/images/card-evento-4.png",
+   "descripcion": "Noche de Juegos de Mesa: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "tarde-sanrio-2",
+   "titulo": "Tarde de Stands Sanrio",
+   "nombre": "Tarde de Stands Sanrio",
+   "dias": 4,
+   "hora": "15:00",
+   "horaFin": "19:00",
+   "precio": 5,
+   "zona": "Calacoto",
+   "direccion": "Calle Comercio 770",
+   "etiquetas": [
+    "Stands",
+    "Feria",
+    "Familiar"
+   ],
+   "imagen": "assets/images/card-evento-5.png",
+   "descripcion": "Tarde de Stands Sanrio: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "feria-manga",
+   "titulo": "Feria Manga Market",
+   "nombre": "Feria Manga Market",
+   "dias": 9,
+   "hora": "10:00",
+   "horaFin": "18:00",
+   "precio": 15,
+   "zona": "Obrajes",
+   "direccion": "Av. 6 de Agosto 2100",
+   "etiquetas": [
+    "Manga",
+    "Stands",
+    "Feria",
+    "Intercambio"
+   ],
+   "imagen": "assets/images/card-evento-6.png",
+   "descripcion": "Feria Manga Market: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "concurso-cosplay",
+   "titulo": "Concurso Cosplay Navideño",
+   "nombre": "Concurso Cosplay Navideño",
+   "dias": 14,
+   "hora": "16:00",
+   "horaFin": "21:00",
+   "precio": 30,
+   "zona": "San Jorge",
+   "direccion": "Calle Linares 20",
+   "etiquetas": [
+    "Cosplay",
+    "Torneo",
+    "Concurso",
+    "Música"
+   ],
+   "imagen": "assets/images/card-evento-7.png",
+   "descripcion": "Concurso Cosplay Navideño: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "club-lectura",
+   "titulo": "Tarde de Lectura Manga",
+   "nombre": "Tarde de Lectura Manga",
+   "dias": 18,
+   "hora": "16:00",
+   "horaFin": "19:00",
+   "precio": 0,
+   "zona": "Villa Fátima",
+   "direccion": "Calle Jaime Mendoza 1234",
+   "etiquetas": [
+    "Manga",
+    "Meetup",
+    "Familiar",
+    "Gratis"
+   ],
+   "imagen": "assets/images/card-evento-8.png",
+   "descripcion": "Tarde de Lectura Manga: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "cine-anime",
+   "titulo": "Cine Anime bajo las Estrellas",
+   "nombre": "Cine Anime bajo las Estrellas",
+   "dias": 22,
+   "hora": "20:00",
+   "horaFin": "23:00",
+   "precio": 20,
+   "zona": "Sopocachi",
+   "direccion": "Av. Camacho 890",
+   "etiquetas": [
+    "Manga",
+    "Cine y series",
+    "Familiar"
+   ],
+   "imagen": "assets/images/card-evento-9.png",
+   "descripcion": "Cine Anime bajo las Estrellas: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "swap-figuras",
+   "titulo": "Intercambio de Figuras",
+   "nombre": "Intercambio de Figuras",
+   "dias": 27,
+   "hora": "11:00",
+   "horaFin": "15:00",
+   "precio": 0,
+   "zona": "Centro",
+   "direccion": "Calle Ballivián 56",
+   "etiquetas": [
+    "Stands",
+    "Intercambio",
+    "Meetup",
+    "Gratis"
+   ],
+   "imagen": "assets/images/card-evento-10.png",
+   "descripcion": "Intercambio de Figuras: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "expo-otaku",
+   "titulo": "Expo Otaku La Paz",
+   "nombre": "Expo Otaku La Paz",
+   "dias": 45,
+   "hora": "10:00",
+   "horaFin": "20:00",
+   "precio": 40,
+   "zona": "Miraflores",
+   "direccion": "Calle Sucre 402",
+   "etiquetas": [
+    "Manga",
+    "Stands",
+    "Convención",
+    "Feria",
+    "Concurso"
+   ],
+   "imagen": "assets/images/card-evento-11.png",
+   "descripcion": "Expo Otaku La Paz: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "torneo-retro",
+   "titulo": "Torneo de Videojuegos Retro",
+   "nombre": "Torneo de Videojuegos Retro",
+   "dias": 60,
+   "hora": "13:00",
+   "horaFin": "19:00",
+   "precio": 25,
+   "zona": "San Pedro",
+   "direccion": "Av. Ballivián 7",
+   "etiquetas": [
+    "Torneo",
+    "Videojuegos",
+    "Concurso"
+   ],
+   "imagen": "assets/images/card-evento-12.png",
+   "descripcion": "Torneo de Videojuegos Retro: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "convencion-anime",
+   "titulo": "Convención Anime Altiplano",
+   "nombre": "Convención Anime Altiplano",
+   "dias": 75,
+   "hora": "09:00",
+   "horaFin": "21:00",
+   "precio": 60,
+   "zona": "Calacoto",
+   "direccion": "Calle 3 N° 15",
+   "etiquetas": [
+    "Manga",
+    "Cosplay",
+    "Stands",
+    "Convención",
+    "Concurso",
+    "Música",
+    "K-pop"
+   ],
+   "imagen": "assets/images/card-evento-13.png",
+   "descripcion": "Convención Anime Altiplano: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "maraton-peliculas",
+   "titulo": "Maratón de Películas de Estudio Ghibli",
+   "nombre": "Maratón de Películas de Estudio Ghibli",
+   "dias": 100,
+   "hora": "14:00",
+   "horaFin": "23:00",
+   "precio": 30,
+   "zona": "Obrajes",
+   "direccion": "Av. 20 de Octubre 2310",
+   "etiquetas": [
+    "Manga",
+    "Cine y series",
+    "Familiar"
+   ],
+   "imagen": "assets/images/card-evento-14.png",
+   "descripcion": "Maratón de Películas de Estudio Ghibli: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "tarde-sanrio",
+   "titulo": "Tarde de Sanrio",
+   "nombre": "Tarde de Sanrio",
+   "dias": -20,
+   "hora": "15:00",
+   "horaFin": "18:00",
+   "precio": 0,
+   "zona": "San Jorge",
+   "direccion": "Calle Comercio 770",
+   "etiquetas": [
+    "Stands",
+    "Feria",
+    "Familiar",
+    "Intercambio",
+    "Gratis"
+   ],
+   "imagen": "assets/images/card-evento-15.png",
+   "descripcion": "Tarde de Sanrio: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "meetup-otono",
+   "titulo": "Meetup de Otoño",
+   "nombre": "Meetup de Otoño",
+   "dias": -35,
+   "hora": "16:00",
+   "horaFin": "20:00",
+   "precio": 0,
+   "zona": "Villa Fátima",
+   "direccion": "Av. 6 de Agosto 2100",
+   "etiquetas": [
+    "Cosplay",
+    "Meetup",
+    "Música",
+    "Gratis"
+   ],
+   "imagen": "assets/images/card-evento-16.png",
+   "descripcion": "Meetup de Otoño: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  },
+  {
+   "id": "torneo-invierno",
+   "titulo": "Torneo de Invierno",
+   "nombre": "Torneo de Invierno",
+   "dias": -60,
+   "hora": "14:00",
+   "horaFin": "19:00",
+   "precio": 15,
+   "zona": "Sopocachi",
+   "direccion": "Calle Linares 20",
+   "etiquetas": [
+    "Torneo",
+    "Videojuegos",
+    "Juegos de mesa",
+    "Concurso"
+   ],
+   "imagen": "assets/images/card-evento-17.png",
+   "descripcion": "Torneo de Invierno: encuentro para fans, con música, juegos y sorpresas. Ven con amigos y disfruta.",
+   "actividades": [
+    {
+     "nombre": "Torneo relámpago",
+     "precio": 10,
+     "descripcion": "Premios sorpresa.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Concurso de fanarts",
+     "precio": 0,
+     "descripcion": "Vota por tu favorito.",
+     "enlace": "#"
+    },
+    {
+     "nombre": "Mesa de intercambio",
+     "precio": 0,
+     "descripcion": "Trae tus figuras y stickers.",
+     "enlace": "#"
+    }
+   ]
+  }
+ ]
+}

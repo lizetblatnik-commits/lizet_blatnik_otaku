@@ -1,0 +1,43 @@
+{
+ "slides": [
+  {
+   "texto": "Tiendas, eventos, restaurantes y comunidad otaku de La Paz. Filtra por temática y guarda lo que te gusta.",
+   "imagen": ""
+  },
+  {
+   "texto": "¡Este fin de semana hay cosplay, torneos y mucho más! Descubre qué hacer.",
+   "imagen": ""
+  },
+  {
+   "texto": "Crea colecciones como «Plan del finde» y no pierdas ningún lugar.",
+   "imagen": ""
+  }
+ ],
+ "secciones": [
+  {
+   "titulo": "Este fin de semana",
+   "categoria": "eventos",
+   "modo": "finde"
+  },
+  {
+   "titulo": "Novedades",
+   "categoria": "tiendas",
+   "seccion": "novedades"
+  },
+  {
+   "titulo": "Para fans de sanrio",
+   "categoria": "tiendas",
+   "seccion": "sanrio"
+  },
+  {
+   "titulo": "Para fans del shonen",
+   "categoria": "tiendas",
+   "seccion": "shonen"
+  },
+  {
+   "titulo": "Para fans del shojo",
+   "categoria": "tiendas",
+   "seccion": "shojo"
+  }
+ ]
+}

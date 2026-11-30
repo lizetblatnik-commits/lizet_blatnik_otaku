@@ -1,0 +1,2087 @@
+@import url('https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;700&family=Grandstander:wght@500;700&family=Quicksand:wght@500;700&display=swap');
+
+/* =====================================================================
+   ANILOGUE estilos.css
+
+   Convención de variables
+   1. Las PRIMITIVAS siguen el formato --{grupo}-{valor}, por ejemplo
+      --pink-500, --space-16 o --radius-16.
+   2. Las SEMÁNTICAS siguen el formato --{rol}-{propiedad}, por ejemplo
+      --color-bg-page, --gap-section o --btn-padding-x.
+
+   Los componentes usan solo variables semánticas. Las primitivas
+   únicamente sirven para definir las semánticas.
+   ===================================================================== */
+
+:root {
+  /* ---------- 1. PRIMITIVAS (Figma) ---------- */
+
+  /* Rosas */
+  --pink-50: #FFEAF2;
+  --pink-100: #FFD8E6;
+  --pink-200: #FFA6C1;
+  --pink-300: #FF81A8;
+  --pink-400: #FF5D8F;
+  --pink-500: #DD4775;
+  --pink-600: #BB345E;
+  --pink-700: #992448;
+  --pink-800: #771735;
+  --pink-900: #550D23;
+
+  /* Morados */
+  --purple-100: #E6D1FF;
+  --purple-200: #D4B1FF;
+  --purple-300: #C391FF;
+  --purple-400: #B171FF;
+  --purple-500: #9B5CE6;
+  --purple-600: #8046C4;
+  --purple-700: #6633A2;
+  --purple-800: #4D2380;
+  --purple-900: #37165E;
+
+  /* Cianes */
+  --cyan-100: #C2F5FF;
+  --cyan-200: #98EEFF;
+  --cyan-300: #6EE7FF;
+  --cyan-400: #43E0FF;
+  --cyan-500: #30C0DD;
+  --cyan-600: #1FA1BB;
+  --cyan-700: #128299;
+  --cyan-800: #0A6377;
+  --cyan-900: #024755;
+
+  /* Neutros */
+  --white-100: #FFFFFF;
+  --white-200: #FFF5F9;
+  --white-300: #EDEDED;
+  --white-400: #D9CED3;
+  --white-500: #B8AEB3;
+  --black-100: #121212;
+
+  /* Amarillos */
+  --yellow-300: #FFE94D;
+  --yellow-500: #D9BE12;
+
+  /* Espaciado */
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-72: 72px;
+  --space-80: 80px;
+  --space-88: 88px;
+  --space-96: 96px;
+  --space-104: 104px;
+  --space-112: 112px;
+  --space-120: 120px;
+  --space-128: 128px;
+  --space-136: 136px;
+  --space-144: 144px;
+  --space-152: 152px;
+  --space-160: 160px;
+
+  /* Radios */
+  --radius-8: 8px;
+  --radius-16: 16px;
+  --radius-24: 24px;
+  --radius-full: 999px;
+
+  /* Tamaños de texto. Los valores 14 y 18 son nuevos y los valores 13 y 10
+     se conservan solo por compatibilidad con Figma, ya no se usan. */
+  --font-size-61: 3.815rem;
+  --font-size-49: 3.052rem;
+  --font-size-39: 2.441rem;
+  --font-size-31: 1.953rem;
+  --font-size-25: 1.563rem;
+  --font-size-20: 1.25rem;
+  --font-size-18: 1.125rem;
+  --font-size-16: 1rem;
+  --font-size-14: .875rem;
+  --font-size-13: .8rem;
+  --font-size-10: .64rem;
+
+  /* Familias tipográficas */
+  --font-family-display: "DynaPuff", system-ui, sans-serif;
+  --font-family-ui: "Grandstander", system-ui, sans-serif;
+  --font-family-body: "Quicksand", system-ui, sans-serif;
+
+  --width-container: 1200px;
+
+  /* ---------- 2. SEMÁNTICAS ---------- */
+
+  /* Superficies y texto */
+  --color-bg-page: var(--pink-100);
+  --color-bg-surface: var(--white-100);
+  --color-bg-field: var(--pink-100);
+  --color-bg-avatar: var(--pink-50);
+  --color-bg-header: var(--pink-100);
+  --color-bg-footer: var(--purple-100);
+  --color-bg-banner: var(--pink-700);
+  --color-bg-soft-accent: var(--purple-100);
+  --color-bg-schedule: var(--pink-200);
+  --color-bg-date: var(--purple-800);
+  --color-bg-popover: var(--pink-100);
+  --color-text-heading: var(--purple-900);
+  --color-text-page-title: var(--pink-400);
+  --color-text-body: var(--pink-800);
+  --color-text-inverse: var(--white-100);
+  --color-border-header: var(--pink-700);
+  --color-border-card: var(--pink-400);
+  --color-border-field: var(--pink-300);
+  --color-focus: var(--purple-600);
+  --color-error: var(--pink-600);
+
+  /* Galería. El fondo es un morado translúcido que deja ver la página desenfocada. */
+  --color-bg-gallery: rgb(55 22 94 / 45%);
+  --gallery-blur: 18px;
+
+  /* Confeti */
+  --confetti-cyan: var(--cyan-400);
+  --confetti-yellow: var(--yellow-300);
+  --confetti-pink: var(--pink-400);
+
+  /* Escala tipográfica semántica */
+  --text-page-title: var(--font-size-49);
+  --text-section-title: var(--font-size-31);
+  --text-card-title: var(--font-size-20);
+  --text-lead: var(--font-size-18);
+  --text-body: var(--font-size-16);
+  --text-small: var(--font-size-14);
+
+  /* Chips y etiquetas */
+  --chip-bg: var(--purple-100);
+  --chip-bg-hover: var(--purple-200);
+  --chip-bg-selected: var(--purple-300);
+  --chip-text: var(--purple-900);
+  --chip-border: var(--purple-800);
+  --chip-padding-x: var(--space-16);
+  --chip-padding-y: 4px;
+
+  /* Espaciado semántico. El ritmo es 8 dentro de tarjetas, 16 entre chips,
+     24 entre título y contenido o entre tarjetas, y 48 entre secciones. */
+  --gap-nav: var(--space-16);
+  --gap-section: var(--space-48);
+  --gap-section-title: var(--space-24);
+  --gap-grid: var(--space-24);
+  --gap-card: var(--space-8);
+  --gap-account-layout: var(--space-64);
+  --padding-page-x: var(--space-32);
+  --padding-page-top: var(--space-48);
+  --padding-page-bottom: var(--space-64);
+  --padding-card: var(--space-16);
+  --padding-header-y: var(--space-16);
+  --hero-height: clamp(180px, 29.4vw, 520px);
+
+  /* Espacios para GIF junto a los títulos. Todos miden exactamente lo mismo. */
+  --gif-title-width: 58%;
+  --gif-title-height: var(--space-128);
+  --gif-title-height-mobile: 80px;
+
+  /* Menús desplegables y popovers */
+  --dropdown-min-width: 280px;
+  --dropdown-item-padding: 12px var(--space-24);
+  --popover-width: 360px;
+
+  /* Botones */
+  --btn-padding-x: var(--space-16);
+  --btn-padding-y: var(--space-8);
+  --btn-radius: var(--radius-16);
+  --btn-gap: var(--space-8);
+  --btn-font-size: var(--text-small);
+  --btn-shadow: 0 3px 6px rgb(119 23 53 / 28%);
+  --btn-shadow-active: inset 0 2px 4px rgb(119 23 53 / 35%);
+  --btn-secondary-bg: linear-gradient(var(--pink-100), var(--pink-200));
+  --btn-secondary-bg-hover: linear-gradient(var(--pink-200), var(--pink-300));
+  --btn-secondary-bg-active: var(--pink-300);
+  --btn-secondary-text: var(--pink-800);
+  --btn-secondary-border: var(--pink-400);
+  --btn-primary-bg: var(--pink-400);
+  --btn-primary-bg-hover: var(--pink-500);
+  --btn-primary-bg-active: var(--pink-600);
+  --btn-primary-text: var(--white-100);
+  --btn-accent-bg: linear-gradient(var(--purple-200), var(--purple-400));
+  --btn-accent-bg-hover: linear-gradient(var(--purple-300), var(--purple-500));
+  --btn-accent-bg-active: var(--purple-400);
+  --btn-accent-text: var(--purple-900);
+  --btn-back-bg: var(--pink-200);
+  --btn-nav-selected-bg: var(--purple-500);
+  --btn-disabled-bg: var(--white-400);
+  --btn-disabled-text: var(--white-500);
+}
+
+/* ===== Reset y base ===== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+body {
+  font-family: var(--font-family-body);
+  font-weight: 500;
+  font-size: var(--text-body);
+  color: var(--color-text-body);
+  background: var(--color-bg-page);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-family-display);
+  color: var(--color-text-heading);
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: var(--text-page-title);
+}
+
+h2 {
+  font-size: var(--text-section-title);
+}
+
+h3 {
+  font-size: var(--text-card-title);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--width-container);
+  margin-inline: auto;
+  padding-inline: var(--padding-page-x);
+}
+
+.main-content {
+  flex: 1;
+  padding-block: var(--padding-page-top) var(--padding-page-bottom);
+}
+
+/* Apila bloques con la separación estándar entre secciones. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+}
+
+/* Un apilado vacío no debe sumar otro espacio entre secciones. */
+.stack:empty {
+  display: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  background: var(--white-100);
+  padding: var(--space-8);
+  z-index: 100;
+}
+
+.skip-link:focus {
+  left: var(--space-8);
+  top: var(--space-8);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.icono {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.icono--blanco {
+  filter: brightness(0) invert(1);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* Placeholder estilo wireframe, una caja gris con una X. */
+.placeholder {
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), var(--white-500) 50%, transparent calc(50% + 1px)),
+    linear-gradient(to bottom right, transparent calc(50% - 1px), var(--white-500) 50%, transparent calc(50% + 1px)),
+    var(--white-300);
+}
+
+/* ===== Botones =====
+   Cada variante reasigna las variables locales --_bg, --_hover, --_active,
+   --_text y --_border. Así los estados se escriben una sola vez. */
+
+.btn {
+  --_bg: var(--btn-secondary-bg);
+  --_hover: var(--btn-secondary-bg-hover);
+  --_active: var(--btn-secondary-bg-active);
+  --_text: var(--btn-secondary-text);
+  --_border: var(--btn-secondary-border);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-gap);
+  padding: var(--btn-padding-y) var(--btn-padding-x);
+  border: 1px solid var(--_border);
+  border-radius: var(--btn-radius);
+  background: var(--_bg);
+  color: var(--_text);
+  font: 700 var(--btn-font-size)/1.2 var(--font-family-ui);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: var(--btn-shadow);
+  transition: background .15s, transform .1s, box-shadow .15s;
+}
+
+.btn:hover {
+  background: var(--_hover);
+}
+
+.btn:active {
+  background: var(--_active);
+  box-shadow: var(--btn-shadow-active);
+  transform: translateY(2px);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background: var(--btn-disabled-bg);
+  color: var(--btn-disabled-text);
+  border-color: transparent;
+  box-shadow: none;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Variantes sin borde, como los enlaces de sesión del header. */
+.btn--plain {
+  --_border: transparent;
+}
+
+.btn--primary,
+.btn--nav,
+.btn--col {
+  --_bg: var(--btn-primary-bg);
+  --_hover: var(--btn-primary-bg-hover);
+  --_active: var(--btn-primary-bg-active);
+  --_text: var(--btn-primary-text);
+  --_border: transparent;
+}
+
+.btn--accent {
+  --_bg: var(--btn-accent-bg);
+  --_hover: var(--btn-accent-bg-hover);
+  --_active: var(--btn-accent-bg-active);
+  --_text: var(--btn-accent-text);
+  --_border: transparent;
+}
+
+.btn--volver {
+  --_bg: var(--btn-back-bg);
+  --_hover: var(--pink-300);
+  --_active: var(--pink-400);
+  --_border: transparent;
+  box-shadow: none;
+}
+
+/* Píldoras de navegación. Estados disponibles son normal, hover, pulsado, foco y página actual. */
+.btn--nav {
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-full);
+  font-family: var(--font-family-ui);
+  font-size: var(--text-lead);
+  font-weight: 500;
+}
+
+/* Los iconos del header van sin fondo y en dos tonos. */
+.btn--nav .icono {
+  width: 22px;
+  height: 22px;
+  background: none;
+  padding: 0;
+}
+
+.btn--nav:focus-visible {
+  outline: 3px solid var(--purple-700);
+  outline-offset: 3px;
+}
+
+.btn--nav[aria-current="page"] {
+  --_bg: var(--btn-nav-selected-bg);
+  --_hover: var(--purple-600);
+  --_active: var(--purple-700);
+}
+
+/* Estado guardado en morado. El icono cambia a su versión morada desde JavaScript. */
+.btn[aria-pressed="true"]:not(.btn--col) {
+  --_bg: linear-gradient(var(--purple-200), var(--purple-300));
+  --_hover: linear-gradient(var(--purple-300), var(--purple-400));
+  --_active: var(--purple-400);
+  --_text: var(--purple-900);
+  --_border: var(--purple-500);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.link {
+  background: none;
+  border: 0;
+  font: 700 var(--text-small) var(--font-family-ui);
+  color: var(--color-text-heading);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link:hover {
+  color: var(--pink-500);
+}
+
+.link-mas {
+  background: none;
+  border: 0;
+  font: 700 var(--text-body) var(--font-family-ui);
+  color: var(--pink-800);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.link-mas:hover {
+  color: var(--pink-500);
+}
+
+/* ===== Cabecera ===== */
+
+.site-header {
+  background: var(--color-bg-header);
+  border-bottom: 3px solid var(--color-border-header);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gap-nav);
+  padding-block: var(--padding-header-y);
+}
+
+.logo {
+  font-family: var(--font-family-display);
+  font-weight: 700;
+  font-size: var(--font-size-31);
+  text-decoration: none;
+  color: var(--pink-500);
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.logo b {
+  color: var(--purple-900);
+}
+
+.logo i {
+  font-style: normal;
+  color: var(--purple-900);
+  font-size: .6em;
+  vertical-align: middle;
+}
+
+/* Versión de una sola tinta que se usa en el pie. */
+.logo--mono,
+.logo--mono b {
+  color: var(--purple-900);
+}
+
+.logo--grande {
+  font-size: var(--font-size-61);
+}
+
+/* imagen del logo en la cabecera y en el pie. */
+.logo__img {
+  display: block;
+  height: 2.4rem;
+  width: auto;
+}
+
+.logo--grande .logo__img {
+  height: var(--font-size-61);
+}
+
+.main-nav {
+  margin-inline: 0;
+}
+
+.main-nav__list {
+  display: flex;
+  gap: var(--gap-nav);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  background: var(--white-200);
+  border: 1px solid var(--color-border-field);
+  border-radius: var(--radius-full);
+  padding-inline: var(--space-16);
+  min-width: 0;
+}
+
+.search input {
+  border: 0;
+  background: none;
+  font: 700 var(--text-body) var(--font-family-ui);
+  color: var(--pink-500);
+  width: 10rem;
+  min-width: 0;
+  padding: var(--space-8) 0;
+  outline: 0;
+}
+
+.search:focus-within {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.search input::placeholder {
+  color: var(--pink-500);
+  opacity: 1;
+}
+
+.search:hover {
+  border-color: var(--pink-400);
+}
+
+.search button .icono {
+  transition: transform .15s;
+}
+
+.search button:hover .icono {
+  transform: scale(1.15);
+}
+
+.search button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+}
+
+.auth-links {
+  display: flex;
+  gap: var(--space-8);
+}
+
+/* Los botones de sesión llevan un borde rosa suave como en el diseño. */
+.auth-links .btn {
+  --_border: var(--pink-200);
+}
+
+.avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 3px solid var(--_marco, var(--color-bg-avatar));
+  background: var(--color-bg-avatar);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  flex: none;
+}
+
+/* En el header el avatar sin foto no lleva fondo, solo el marco. */
+.site-header .avatar {
+  background: transparent;
+  transition: box-shadow .15s;
+}
+
+.site-header .avatar:hover {
+  box-shadow: 0 0 0 3px var(--pink-300);
+}
+
+/* Con el menú desplegado el avatar se marca en morado. */
+.site-header .avatar[aria-expanded="true"] {
+  box-shadow: 0 0 0 3px var(--purple-500);
+}
+
+.avatar .icono {
+  width: 28px;
+  height: 28px;
+}
+
+/* ===== Menús desplegables =====
+   Funcionan con [data-dropdown-toggle="id"] y un panel #id[data-dropdown]. */
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown__panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--space-8));
+  min-width: var(--dropdown-min-width);
+  background: var(--color-bg-header);
+  border: 1px solid var(--pink-400);
+  border-radius: var(--radius-8);
+  box-shadow: 4px 4px 0 var(--pink-400);
+  z-index: 60;
+  overflow: hidden;
+}
+
+.dropdown__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 100%;
+  padding: var(--dropdown-item-padding);
+  border: 0;
+  border-bottom: 1px solid var(--pink-400);
+  background: none;
+  font: 700 var(--text-body) var(--font-family-ui);
+  color: var(--pink-800);
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dropdown__item:last-child {
+  border-bottom: 0;
+}
+
+.dropdown__item:hover {
+  background: var(--pink-200);
+}
+
+.dropdown__item[aria-current="page"],
+.dropdown__item[aria-selected="true"] {
+  background: var(--purple-200);
+}
+
+.dropdown__item small {
+  display: block;
+  font-size: var(--text-small);
+  font-weight: 500;
+}
+
+.dropdown__fila {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-8);
+  border-bottom: 1px solid var(--pink-400);
+}
+
+.dropdown__fila:last-child {
+  border-bottom: 0;
+}
+
+.dropdown__fila:has([aria-current="page"]) {
+  background: var(--purple-100);
+}
+
+.menu-movil {
+  display: none;
+}
+
+/* ===== Hero y carrusel =====
+   Ocupa todo el ancho y queda pegado al header. */
+
+.hero {
+  position: relative;
+  height: var(--hero-height);
+  overflow: hidden;
+  background: var(--white-300);
+}
+
+.hero__slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .5s, visibility .5s;
+}
+
+.hero__slide.activo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hero__slide > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__card {
+  position: absolute;
+  left: 8.5%;
+  top: 20%;
+  width: 42.6%;
+  background: var(--pink-100);
+  border-radius: var(--radius-16);
+  padding: 2.2% 3%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.hero__logo {
+  display: block;
+  width: 65%;
+  height: auto;
+}
+
+.hero__card p {
+  font: 700 clamp(.8rem, 1.3vw, 1.25rem)/1.4 var(--font-family-ui);
+  color: var(--purple-900);
+  margin-top: 2%;
+}
+
+.hero__dots {
+  position: absolute;
+  bottom: 8%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8);
+  z-index: 2;
+}
+
+.hero__dots button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--black-100);
+  background: var(--white-100);
+  cursor: pointer;
+  padding: 0;
+}
+
+.hero__dots button[aria-current="true"] {
+  background: var(--black-100);
+}
+
+/* ===== Títulos de página con espacio para GIF ===== */
+
+.page-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-32);
+}
+
+/* Con GIF, la fila mide siempre lo mismo en todas las páginas. */
+.page-title:has(.gif-titulo) {
+  min-height: var(--gif-title-height);
+}
+
+.page-title h1 {
+  color: var(--color-text-page-title);
+}
+
+.page-title__texto {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.page-title__texto p {
+  margin-top: var(--space-8);
+  font-size: var(--text-lead);
+  color: var(--color-text-heading);
+}
+
+/* El tamaño es fijo y no se encoge, así todos los placeholders son idénticos. */
+.gif-titulo {
+  position: relative;
+  flex: 0 0 var(--gif-title-width);
+  width: var(--gif-title-width);
+  height: var(--gif-title-height);
+  border-radius: var(--radius-8);
+  overflow: hidden;
+}
+
+.gif-titulo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ===== Secciones, chips y barra de filtros ===== */
+
+.seccion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section-title);
+}
+
+.seccion__pie {
+  text-align: center;
+}
+
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--gap-grid);
+}
+
+.grid-eventos {
+  grid-template-columns: repeat(auto-fill, minmax(460px, 1fr));
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-full);
+  padding: var(--chip-padding-y) var(--chip-padding-x);
+  font: 500 var(--text-small)/1.5 var(--font-family-ui);
+}
+
+button.chip {
+  cursor: pointer;
+}
+
+button.chip:hover {
+  background: var(--chip-bg-hover);
+}
+
+button.chip:active {
+  background: var(--chip-bg-selected);
+}
+
+/* El chip seleccionado engrosa el borde con una sombra interior para no mover el texto. */
+button.chip[aria-pressed="true"] {
+  background: var(--chip-bg-selected);
+  box-shadow: inset 0 0 0 1px var(--chip-border);
+}
+
+.filtros-bloque {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.toolbar__fin {
+  margin-left: auto;
+}
+
+.toolbar__fin .dropdown__panel {
+  min-width: 100%;
+}
+
+.btn--orden {
+  min-width: 250px;
+  justify-content: space-between;
+}
+
+.resultados {
+  flex: 1 1 280px;
+  font-size: var(--text-small);
+  color: var(--color-text-body);
+}
+
+.resultados .link {
+  display: inline;
+}
+
+.resultados .chip {
+  padding: 0 var(--space-8);
+  cursor: pointer;
+}
+
+/* ===== Tarjetas ===== */
+
+.card {
+  background: var(--color-bg-surface);
+  border: 2px solid var(--color-border-card);
+  border-left-width: 5px;
+  border-radius: var(--radius-16);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.card__media {
+  aspect-ratio: 16 / 9;
+  border-bottom: 1px solid var(--white-500);
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card__cuerpo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-card);
+  padding: var(--padding-card);
+  flex: 1;
+}
+
+/* Las etiquetas de una tarjeta ocupan una sola fila. Las que no caben se ocultan completas
+   y se pueden ver todas en la ficha de detalle. Así todas las tarjetas miden lo mismo. */
+.card--lugar .chips {
+  max-height: calc(var(--text-small) * 1.5 + var(--chip-padding-y) * 2 + 2px);
+  overflow: hidden;
+}
+
+.card__meta {
+  font-size: var(--text-body);
+  color: var(--color-text-body);
+}
+
+.estado {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  font: 700 var(--text-body)/1.3 var(--font-family-ui);
+  color: var(--purple-900);
+}
+
+/* Punto de color que indica si el lugar está abierto o cerrado. */
+.estado::before {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--white-500);
+  flex: none;
+}
+
+.estado--abierto::before {
+  background: var(--cyan-500);
+}
+
+/* Los dos botones comparten el ancho a partes iguales y nunca saltan de línea. */
+.card__acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  margin-top: auto;
+  padding-top: var(--space-8);
+}
+
+.card__acciones .btn {
+  min-width: 0;
+  gap: 6px;
+  padding-inline: var(--space-8);
+  overflow: hidden;
+}
+
+.card__acciones .btn .icono {
+  width: 16px;
+  height: 16px;
+}
+
+.card__acciones .btn span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Las tarjetas de evento mantienen su propio formato horizontal. */
+.card--evento {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--padding-card);
+  border: 1px solid var(--color-border-card);
+  border-top-width: 3px;
+  border-radius: var(--radius-16);
+  flex-wrap: wrap;
+}
+
+.card--evento .card__cuerpo {
+  padding: 0;
+  flex: 1;
+  min-width: 180px;
+  gap: 2px;
+}
+
+/* En eventos los botones van en fila con su ancho natural y sin romperse. */
+.card--evento .card__acciones {
+  display: flex;
+  flex-wrap: nowrap;
+  margin: 0;
+  padding: 0;
+}
+
+.card--evento .card__acciones .btn {
+  padding-inline: var(--space-16);
+}
+
+.fecha {
+  background: var(--color-bg-date);
+  color: var(--color-text-inverse);
+  border-radius: var(--radius-8);
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-family: var(--font-family-display);
+  line-height: 1.1;
+  flex: none;
+}
+
+.fecha__dia {
+  font-size: var(--text-card-title);
+}
+
+.fecha__mes {
+  font-size: var(--text-small);
+}
+
+/* ===== Ficha de detalle ===== */
+
+.detalle {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section);
+}
+
+.detalle__barra {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.detalle__cabecera {
+  display: flex;
+  flex-direction: column;
+}
+
+.detalle__media {
+  aspect-ratio: 21 / 8;
+  min-height: 180px;
+}
+
+.detalle__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detalle__banner {
+  background: var(--color-bg-banner);
+  color: var(--color-text-inverse);
+  padding: var(--space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  border-radius: 0 0 var(--radius-16) var(--radius-16);
+}
+
+.detalle__banner h1 {
+  color: var(--color-text-inverse);
+}
+
+.detalle__banner p {
+  font-family: var(--font-family-ui);
+  font-size: var(--text-lead);
+  font-weight: 700;
+}
+
+.detalle__intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-16);
+  flex-wrap: wrap;
+  padding: var(--space-24);
+}
+
+.detalle__intro p {
+  flex: 1;
+  font-size: var(--text-lead);
+  text-align: center;
+}
+
+.gif-afinidad {
+  position: relative;
+  height: 130px;
+  border-radius: var(--radius-8);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.gif-afinidad > .placeholder,
+.gif-afinidad > img {
+  position: absolute;
+  inset: 0;
+}
+
+.gif-afinidad > img {
+  object-fit: cover;
+}
+
+.gif-afinidad__txt {
+  position: relative;
+  font: 700 var(--text-body) var(--font-family-ui);
+  padding: var(--space-8) var(--space-24);
+  border-radius: var(--radius-full);
+  background: var(--purple-300);
+  color: var(--purple-900);
+  box-shadow: var(--btn-shadow);
+}
+
+.gif-afinidad[data-nivel="ideal"] .gif-afinidad__txt {
+  background: var(--pink-400);
+  color: var(--white-100);
+}
+
+.gif-afinidad[data-nivel="no"] .gif-afinidad__txt {
+  background: var(--white-400);
+  color: var(--black-100);
+}
+
+.horarios {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  gap: var(--space-8) var(--space-24);
+}
+
+.horarios div {
+  display: flex;
+  justify-content: space-between;
+  background: var(--color-bg-schedule);
+  color: var(--pink-900);
+  padding: 2px var(--space-16);
+  border-radius: var(--radius-full);
+  font: 700 var(--text-body) var(--font-family-ui);
+}
+
+.mapa {
+  height: 320px;
+  border-radius: var(--radius-8);
+  border: 1px solid var(--purple-300);
+  overflow: hidden;
+  background: var(--purple-100);
+}
+
+.mapa iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.filas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  background: var(--color-bg-soft-accent);
+  border-radius: var(--radius-16);
+  padding: var(--space-8) var(--space-16) var(--space-8) var(--space-8);
+}
+
+.fila__thumb {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-8);
+  overflow: hidden;
+  flex: none;
+}
+
+.fila__thumb img {
+  width: 100%;
+  height: 100%;
+}
+
+.fila__texto {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-size: var(--text-body);
+  color: var(--purple-800);
+}
+
+.fila__texto strong {
+  font-family: var(--font-family-display);
+  font-size: var(--text-card-title);
+  color: var(--purple-700);
+  font-weight: 500;
+}
+
+.fila__precio {
+  font: 700 var(--text-body) var(--font-family-ui);
+  color: var(--purple-700);
+}
+
+.fecha-hora {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  color: var(--purple-900);
+}
+
+/* ===== Formularios y autenticación ===== */
+
+.card-form {
+  background: var(--white-100);
+  border-radius: var(--radius-16);
+  box-shadow: 5px 5px 0 var(--pink-400);
+  padding: var(--space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.card-form h1,
+.card-form h2 {
+  text-align: center;
+  font-size: var(--font-size-25);
+  color: var(--purple-800);
+}
+
+.card-form form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo label {
+  font: 700 var(--text-body) var(--font-family-ui);
+  color: var(--purple-900);
+}
+
+.campo input {
+  background: var(--color-bg-field);
+  border: 1px solid transparent;
+  border-radius: var(--radius-8);
+  padding: var(--space-8) var(--space-16);
+  font: 500 var(--text-body) var(--font-family-body);
+  color: var(--pink-900);
+}
+
+.campo input:focus-visible {
+  outline-offset: 1px;
+}
+
+.campo input[aria-invalid="true"] {
+  border-color: var(--color-error);
+  border-width: 2px;
+}
+
+.form-msg {
+  min-height: 1.5em;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-error);
+  text-align: center;
+}
+
+.form-msg.ok {
+  color: var(--cyan-700);
+}
+
+body.auth .main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-32);
+}
+
+.logo--auth {
+  align-self: flex-start;
+  font-size: var(--font-size-49);
+}
+
+.auth-card {
+  width: min(100%, 420px);
+  align-items: stretch;
+}
+
+.auth-card h1 {
+  font-size: var(--text-section-title);
+}
+
+.auth-card .btn {
+  align-self: center;
+}
+
+.auth-card .link {
+  text-align: center;
+}
+
+.auth-card .aux {
+  font-size: var(--text-small);
+  text-align: center;
+}
+
+/* ===== Cuenta (perfil, guardados y ajustes) ===== */
+
+.cuenta {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--gap-account-layout);
+  align-items: start;
+}
+
+.cuenta__menu {
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 6px rgb(119 23 53 / 25%);
+}
+
+.cuenta__menu a {
+  padding: var(--space-8) var(--space-16);
+  background: var(--white-100);
+  border: 1px solid var(--pink-200);
+  border-top-width: 0;
+  color: var(--pink-400);
+  font: 700 var(--text-body) var(--font-family-ui);
+  text-decoration: none;
+}
+
+.cuenta__menu a:first-child {
+  border-top-width: 1px;
+}
+
+.cuenta__menu a:hover {
+  background: var(--pink-50);
+}
+
+.cuenta__menu a[aria-current="page"] {
+  background: var(--pink-400);
+  color: var(--white-100);
+  border-color: var(--pink-400);
+}
+
+.cuenta__contenido > #slot:empty,
+.cuenta__contenido > .form-msg:empty {
+  display: none;
+}
+
+.cuenta__contenido {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-section-title);
+  min-width: 0;
+}
+
+.perfil-cab {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.perfil-cab .avatar {
+  width: 96px;
+  height: 96px;
+}
+
+.perfil-cab .avatar .icono {
+  width: 56px;
+  height: 56px;
+}
+
+.perfil-cab__btns {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  align-items: flex-start;
+}
+
+.card-form--perfil {
+  max-width: 320px;
+}
+
+.colecciones {
+  max-width: 576px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 270px));
+  gap: var(--gap-grid) var(--space-16);
+}
+
+.col-card {
+  background: var(--color-bg-soft-accent);
+  border: 1px solid var(--pink-400);
+  border-bottom-width: 4px;
+  border-radius: var(--radius-16);
+  min-height: 150px;
+  padding: var(--space-16) var(--space-24);
+  text-align: left;
+  font: inherit;
+  color: var(--purple-900);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-decoration: none;
+  box-shadow: 0 3px 5px rgb(55 22 94 / 20%);
+}
+
+.col-card:hover {
+  background: var(--purple-200);
+}
+
+.col-card strong {
+  font-family: var(--font-family-display);
+  font-size: var(--text-card-title);
+  font-weight: 500;
+}
+
+.col-card span {
+  font-size: var(--text-body);
+}
+
+.col-cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-16);
+  flex-wrap: wrap;
+}
+
+.col-cab__acciones {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.ajustes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  max-width: 440px;
+}
+
+.ajustes-lista .btn--col {
+  justify-content: space-between;
+  padding: var(--space-16) var(--space-24);
+  font-size: var(--text-body);
+}
+
+.ajustes-lista .icono {
+  width: 28px;
+  height: 28px;
+}
+
+/* ===== Popover de guardar =====
+   Se posiciona junto al botón que lo abre. El lado y la flecha los calcula JavaScript. */
+
+.popover {
+  position: absolute;
+  z-index: 70;
+  width: min(calc(100vw - 16px), var(--popover-width));
+  background: var(--color-bg-popover);
+  border: 1px solid var(--pink-400);
+  border-radius: var(--radius-16);
+  box-shadow: 0 8px 24px rgb(55 22 94 / 25%);
+  padding: var(--space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  animation: popover-entrada .15s ease-out;
+}
+
+.popover h2 {
+  font-size: var(--text-card-title);
+  margin-bottom: var(--space-8);
+}
+
+.popover .btn {
+  font-size: var(--text-body);
+}
+
+/* Flecha que apunta al botón de guardar. */
+.popover::before {
+  content: "";
+  position: absolute;
+  left: var(--flecha-x, 32px);
+  width: 16px;
+  height: 16px;
+  background: var(--color-bg-popover);
+  border: 1px solid var(--pink-400);
+  transform: rotate(45deg);
+}
+
+.popover[data-lado="abajo"]::before {
+  top: -9px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.popover[data-lado="arriba"]::before {
+  bottom: -9px;
+  border-left: 0;
+  border-top: 0;
+}
+
+@keyframes popover-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.btn--col {
+  width: 100%;
+  justify-content: space-between;
+  padding-block: var(--space-8);
+  box-shadow: 0 3px 5px rgb(119 23 53 / 35%);
+}
+
+.btn--col[aria-pressed="true"] {
+  --_bg: var(--btn-primary-bg);
+}
+
+.lista-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.acciones-form {
+  display: flex;
+  gap: var(--space-8);
+  justify-content: center;
+  padding-top: var(--space-8);
+}
+
+.nueva-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  background: var(--white-100);
+  padding: var(--space-8) var(--space-16) var(--space-16);
+  border-radius: var(--radius-8);
+  box-shadow: 4px 4px 0 var(--pink-400);
+}
+
+.nueva-form .campo label {
+  font-weight: 500;
+  color: var(--pink-800);
+}
+
+/* ===== Utilidades de componentes ===== */
+
+.btn--entre {
+  justify-content: space-between;
+}
+
+.avatar__foto {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.nueva-form--en-linea {
+  max-width: 300px;
+}
+
+.acciones-form--inicio {
+  justify-content: flex-start;
+}
+
+/* ===== Galería de imágenes =====
+   El diálogo es translúcido y desenfoca la página que queda detrás. */
+
+dialog.galeria-dlg {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  color: var(--white-100);
+  background: var(--color-bg-gallery);
+  -webkit-backdrop-filter: blur(var(--gallery-blur));
+  backdrop-filter: blur(var(--gallery-blur));
+}
+
+dialog.galeria-dlg::backdrop {
+  background: transparent;
+}
+
+dialog.galeria-dlg[open] {
+  animation: galeria-entrada .25s ease-out;
+}
+
+@keyframes galeria-entrada {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.galeria {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-16);
+  padding: var(--space-24);
+}
+
+.galeria__top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.galeria__top .btn {
+  justify-self: start;
+}
+
+/* El contador usa el mismo estilo que los chips del sitio. */
+.galeria__contador {
+  background: var(--chip-bg);
+  color: var(--chip-text);
+  border: 1px solid var(--chip-border);
+  border-radius: var(--radius-full);
+  padding: var(--chip-padding-y) var(--chip-padding-x);
+  font: 700 var(--text-small)/1.5 var(--font-family-ui);
+}
+
+.galeria__centro {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--space-16);
+  min-height: 0;
+}
+
+/* Las flechas son botones circulares con el mismo estilo que los botones secundarios. */
+.galeria__flecha {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--btn-secondary-border);
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  box-shadow: var(--btn-shadow);
+  cursor: pointer;
+  transition: background .15s, transform .1s;
+}
+
+.galeria__flecha:hover {
+  background: var(--btn-secondary-bg-hover);
+}
+
+.galeria__flecha:active {
+  background: var(--btn-secondary-bg-active);
+  box-shadow: var(--btn-shadow-active);
+  transform: translateY(2px);
+}
+
+.galeria__img {
+  max-height: 100%;
+  aspect-ratio: 2 / 1;
+  width: 100%;
+  border: 3px solid var(--pink-100);
+  border-radius: var(--radius-24);
+  box-shadow: 0 12px 40px rgb(55 22 94 / 45%);
+  overflow: hidden;
+  background: var(--white-300);
+}
+
+.galeria__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.galeria__thumbs {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-8);
+  overflow-x: auto;
+  padding-block: 4px;
+}
+
+.galeria__thumbs button {
+  width: 80px;
+  height: 54px;
+  border-radius: var(--radius-8);
+  overflow: hidden;
+  border: 2px solid var(--pink-100);
+  padding: 0;
+  cursor: pointer;
+  flex: none;
+  background: none;
+  opacity: .7;
+  transition: opacity .15s;
+}
+
+.galeria__thumbs button:hover {
+  opacity: 1;
+}
+
+.galeria__thumbs button[aria-current="true"] {
+  border-color: var(--pink-400);
+  border-width: 3px;
+  opacity: 1;
+}
+
+/* ===== Confeti =====
+   Se crea desde JavaScript cuando se guarda algo o se completa una acción principal. */
+
+.confeti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+  overflow: hidden;
+}
+
+.confeti__pieza {
+  position: absolute;
+  width: 8px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+/* ===== Pie de página ===== */
+
+.site-footer {
+  background: var(--color-bg-footer);
+  padding-block: var(--space-48);
+}
+
+.site-footer__inner {
+  display: flex;
+  gap: var(--space-64);
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.site-footer__marca,
+.site-footer__texto {
+  flex: 1 1 320px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  color: var(--purple-900);
+}
+
+.site-footer h2 {
+  font-size: var(--text-card-title);
+}
+
+.site-footer .redes {
+  display: flex;
+  gap: var(--space-16);
+}
+
+.site-footer small {
+  font-size: var(--text-small);
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 1100px) {
+  :root {
+    --gif-title-width: 48%;
+  }
+}
+
+/* En pantallas medianas la cabecera se compacta para que el buscador no se encoja. */
+@media (max-width: 1300px) {
+  :root {
+    --gap-nav: var(--space-8);
+  }
+
+  .btn--nav {
+    padding-inline: 12px;
+    font-size: var(--text-body);
+  }
+
+  .auth-links .btn {
+    padding-inline: 12px;
+  }
+
+  .search input {
+    width: 7rem;
+  }
+}
+
+/* Por debajo de 1120px el menú principal pasa al menú desplegable. */
+@media (max-width: 1120px) {
+  .main-nav,
+  .auth-links {
+    display: none;
+  }
+
+  .menu-movil {
+    display: block;
+  }
+
+  .menu-movil .avatar {
+    width: 28px;
+    height: 28px;
+    border: 0;
+    background: none;
+  }
+
+  .menu-movil .avatar .icono {
+    width: 28px;
+    height: 28px;
+  }
+
+  .search {
+    margin-left: auto;
+  }
+
+  .search input {
+    width: 6rem;
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --padding-page-x: var(--space-16);
+    --padding-page-top: var(--space-32);
+    --padding-page-bottom: var(--space-48);
+    --gap-section: var(--space-32);
+    --gap-section-title: var(--space-16);
+    --gap-grid: var(--space-16);
+    --text-page-title: var(--font-size-39);
+    --text-section-title: var(--font-size-25);
+  }
+
+  /* El GIF pasa debajo del título, más pequeño y recortado hacia el centro. */
+  .page-title {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-16);
+  }
+
+  .page-title:has(.gif-titulo) {
+    min-height: 0;
+  }
+
+  .gif-titulo {
+    flex: none;
+    width: 100%;
+    max-width: 480px;
+    height: var(--gif-title-height-mobile);
+  }
+
+  .mapa {
+    height: 260px;
+  }
+
+  .site-footer {
+    padding-block: var(--space-32);
+  }
+
+  .site-footer__inner {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: var(--space-24);
+  }
+
+  /* La marca se deshace para ordenar logo, texto y copyright en una sola columna. */
+  .site-footer__marca {
+    display: contents;
+  }
+
+  .site-footer__marca .logo {
+    order: 1;
+    align-self: flex-start;
+    font-size: clamp(2.75rem, 15vw, 3.815rem);
+  }
+
+  .site-footer__marca .logo__img {
+    height: clamp(2.75rem, 15vw, 3.815rem);
+  }
+
+  .site-footer__texto {
+    order: 2;
+    flex: none;
+  }
+
+  .site-footer__copia {
+    order: 3;
+  }
+
+  .cuenta {
+    grid-template-columns: 1fr;
+    gap: var(--space-24);
+  }
+
+  .cuenta__menu {
+    width: min(100%, 260px);
+    margin-inline: auto;
+  }
+
+  .cuenta__menu a {
+    text-align: center;
+  }
+
+  .grid-eventos {
+    grid-template-columns: 1fr;
+  }
+
+  .detalle__banner h1 {
+    font-size: var(--font-size-31);
+  }
+
+  .horarios {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+
+  .toolbar__fin,
+  .btn--orden {
+    width: 100%;
+  }
+
+  .galeria__thumbs {
+    justify-content: flex-start;
+  }
+
+  .galeria__flecha {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* En teléfonos el recuadro del hero se reduce y mantiene la composición del escritorio. */
+@media (max-width: 600px) {
+  .hero__card {
+    left: 6%;
+    top: 18%;
+    width: 46%;
+    padding: var(--space-8) 10px;
+    border-radius: var(--radius-8);
+  }
+
+  .hero__logo {
+    width: 55%;
+  }
+
+  .hero__card p {
+    margin-top: 4px;
+    font-size: .55rem;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width: 520px) {
+  .logo {
+    font-size: var(--font-size-25);
+  }
+
+  .logo__img {
+    height: 1.9rem;
+  }
+
+  .search input {
+    width: 5.5rem;
+  }
+
+  .grid-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .gif-afinidad {
+    height: 90px;
+  }
+
+  .galeria {
+    padding: var(--space-16);
+  }
+
+  .galeria__centro {
+    gap: var(--space-8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

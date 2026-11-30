@@ -1,0 +1,624 @@
+{
+ "id": "restaurantes",
+ "titulo": "Restaurantes",
+ "subtitulo": "Temáticos, para pasar tiempo con amigos.",
+ "secciones": [
+  {
+   "titulo": "Con temática de anime",
+   "seccion": "anime"
+  }
+ ],
+ "filtros": [
+  "Bebidas",
+  "Postres",
+  "Maid café",
+  "Para grupos",
+  "Ramen",
+  "Sushi",
+  "Comida coreana",
+  "Bento y onigiri",
+  "Bubble tea",
+  "Café",
+  "Vegetariano",
+  "Temático",
+  "Juegos de mesa",
+  "Desayunos",
+  "Snacks",
+  "Al aire libre",
+  "Delivery"
+ ],
+ "orden": [
+  {
+   "id": "abierto",
+   "texto": "Abiertos"
+  },
+  {
+   "id": "nombre",
+   "texto": "De la A a la Z"
+  },
+  {
+   "id": "nombre-desc",
+   "texto": "De la Z a la A"
+  }
+ ],
+ "items": [
+  {
+   "id": "maid-cafe-usagi",
+   "nombre": "Maid Café Usagi",
+   "etiquetas": [
+    "Maid café",
+    "Para grupos",
+    "Temático",
+    "Café",
+    "Postres"
+   ],
+   "secciones": [
+    "novedades",
+    "anime"
+   ],
+   "zona": "Sopocachi",
+   "direccion": "Calle Jaime Mendoza 1234",
+   "horario": {
+    "lunes": "10:00-19:00",
+    "martes": "10:00-19:00",
+    "miercoles": "10:00-19:00",
+    "jueves": "10:00-19:00",
+    "viernes": "10:00-19:00",
+    "sabado": "10:00-20:00",
+    "domingo": "12:00-18:00"
+   },
+   "imagen": "assets/images/card-restaurante-1.png",
+   "descripcion": "Maid Café Usagi: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "menu": [
+    {
+     "nombre": "Omurice con dibujo",
+     "precio": 48,
+     "descripcion": "La maid dibuja tu pedido."
+    },
+    {
+     "nombre": "Parfait neko",
+     "precio": 32,
+     "descripcion": "Helado, fruta y galleta."
+    },
+    {
+     "nombre": "Té de la casa",
+     "precio": 15,
+     "descripcion": "Servicio en tetera."
+    },
+    {
+     "nombre": "Tostadas kawaii",
+     "precio": 28,
+     "descripcion": "Con crema y fresas."
+    }
+   ]
+  },
+  {
+   "id": "dulce-kokoro",
+   "nombre": "Dulce Kokoro",
+   "etiquetas": [
+    "Postres",
+    "Café",
+    "Desayunos",
+    "Snacks"
+   ],
+   "secciones": [
+    "anime"
+   ],
+   "zona": "Centro",
+   "direccion": "Av. Camacho 890",
+   "horario": {
+    "lunes": "09:30-19:30",
+    "martes": "09:30-19:30",
+    "miercoles": "09:30-19:30",
+    "jueves": "09:30-19:30",
+    "viernes": "09:30-19:30",
+    "sabado": "10:00-20:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-restaurante-2.png",
+   "descripcion": "Dulce Kokoro: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "menu": [
+    {
+     "nombre": "Mochi variado",
+     "precio": 20,
+     "descripcion": "Caja de 4 unidades."
+    },
+    {
+     "nombre": "Taiyaki de crema",
+     "precio": 18,
+     "descripcion": "Relleno a elección."
+    },
+    {
+     "nombre": "Pancakes soufflé",
+     "precio": 35,
+     "descripcion": "Esponjosos con fruta."
+    },
+    {
+     "nombre": "Dorayaki",
+     "precio": 16,
+     "descripcion": "Con pasta de frijol dulce."
+    }
+   ]
+  },
+  {
+   "id": "matcha-lab",
+   "nombre": "Matcha Lab",
+   "etiquetas": [
+    "Bebidas",
+    "Café",
+    "Vegetariano",
+    "Desayunos"
+   ],
+   "secciones": [
+    "novedades",
+    "anime"
+   ],
+   "zona": "Miraflores",
+   "direccion": "Calle Ballivián 56",
+   "horario": {
+    "lunes": "11:00-20:00",
+    "martes": "11:00-20:00",
+    "miercoles": "11:00-20:00",
+    "jueves": "11:00-20:00",
+    "viernes": "11:00-20:00",
+    "sabado": "11:00-21:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-restaurante-3.png",
+   "descripcion": "Matcha Lab: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "menu": [
+    {
+     "nombre": "Matcha latte",
+     "precio": 22,
+     "descripcion": "Té verde cremoso."
+    },
+    {
+     "nombre": "Bubble tea de fresa",
+     "precio": 25,
+     "descripcion": "Perlas de tapioca."
+    },
+    {
+     "nombre": "Ramune",
+     "precio": 18,
+     "descripcion": "Soda japonesa."
+    },
+    {
+     "nombre": "Té helado de durazno",
+     "precio": 20,
+     "descripcion": "Con hielo y miel."
+    }
+   ]
+  },
+  {
+   "id": "ramen-senpai",
+   "nombre": "Ramen Senpai",
+   "etiquetas": [
+    "Para grupos",
+    "Ramen",
+    "Temático",
+    "Delivery"
+   ],
+   "secciones": [
+    "anime"
+   ],
+   "zona": "San Pedro",
+   "direccion": "Calle Sucre 402",
+   "horario": {
+    "lunes": "12:00-21:00",
+    "martes": "12:00-21:00",
+    "miercoles": "12:00-21:00",
+    "jueves": "12:00-21:00",
+    "viernes": "12:00-21:00",
+    "sabado": "12:00-22:00",
+    "domingo": "14:00-20:00"
+   },
+   "imagen": "assets/images/card-restaurante-4.png",
+   "descripcion": "Ramen Senpai: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "menu": [
+    {
+     "nombre": "Ramen de cerdo",
+     "precio": 45,
+     "descripcion": "Caldo de 12 horas."
+    },
+    {
+     "nombre": "Tabla de onigiris",
+     "precio": 60,
+     "descripcion": "Para compartir, 8 piezas."
+    },
+    {
+     "nombre": "Karaage",
+     "precio": 38,
+     "descripcion": "Pollo frito crujiente."
+    },
+    {
+     "nombre": "Gyozas",
+     "precio": 30,
+     "descripcion": "Pack de 8."
+    }
+   ]
+  },
+  {
+   "id": "bubble-nyan",
+   "nombre": "Bubble Nyan",
+   "etiquetas": [
+    "Bebidas",
+    "Postres",
+    "Bubble tea",
+    "Snacks",
+    "Delivery"
+   ],
+   "secciones": [
+    "novedades",
+    "anime"
+   ],
+   "zona": "Calacoto",
+   "direccion": "Av. Ballivián 7",
+   "horario": {
+    "lunes": "10:00-18:00",
+    "martes": "10:00-18:00",
+    "miercoles": "10:00-18:00",
+    "jueves": "10:00-18:00",
+    "viernes": "10:00-18:00",
+    "sabado": "10:00-18:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-restaurante-5.png",
+   "descripcion": "Bubble Nyan: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "menu": [
+    {
+     "nombre": "Matcha latte",
+     "precio": 22,
+     "descripcion": "Té verde cremoso."
+    },
+    {
+     "nombre": "Bubble tea de fresa",
+     "precio": 25,
+     "descripcion": "Perlas de tapioca."
+    },
+    {
+     "nombre": "Ramune",
+     "precio": 18,
+     "descripcion": "Soda japonesa."
+    },
+    {
+     "nombre": "Té helado de durazno",
+     "precio": 20,
+     "descripcion": "Con hielo y miel."
+    }
+   ]
+  },
+  {
+   "id": "cafe-neko",
+   "nombre": "Café Neko",
+   "etiquetas": [
+    "Maid café",
+    "Postres",
+    "Café",
+    "Temático",
+    "Desayunos"
+   ],
+   "secciones": [
+    "anime"
+   ],
+   "zona": "Obrajes",
+   "direccion": "Calle 3 N° 15",
+   "horario": {
+    "lunes": "10:00-19:00",
+    "martes": "10:00-19:00",
+    "miercoles": "10:00-19:00",
+    "jueves": "10:00-19:00",
+    "viernes": "10:00-19:00",
+    "sabado": "10:00-20:00",
+    "domingo": "12:00-18:00"
+   },
+   "imagen": "assets/images/card-restaurante-6.png",
+   "descripcion": "Café Neko: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "menu": [
+    {
+     "nombre": "Omurice con dibujo",
+     "precio": 48,
+     "descripcion": "La maid dibuja tu pedido."
+    },
+    {
+     "nombre": "Parfait neko",
+     "precio": 32,
+     "descripcion": "Helado, fruta y galleta."
+    },
+    {
+     "nombre": "Té de la casa",
+     "precio": 15,
+     "descripcion": "Servicio en tetera."
+    },
+    {
+     "nombre": "Tostadas kawaii",
+     "precio": 28,
+     "descripcion": "Con crema y fresas."
+    }
+   ]
+  },
+  {
+   "id": "onigiri-express",
+   "nombre": "Onigiri Express",
+   "etiquetas": [
+    "Para grupos",
+    "Bento y onigiri",
+    "Sushi",
+    "Delivery",
+    "Snacks"
+   ],
+   "secciones": [
+    "anime"
+   ],
+   "zona": "San Jorge",
+   "direccion": "Av. 20 de Octubre 2310",
+   "horario": {
+    "lunes": "09:30-19:30",
+    "martes": "09:30-19:30",
+    "miercoles": "09:30-19:30",
+    "jueves": "09:30-19:30",
+    "viernes": "09:30-19:30",
+    "sabado": "10:00-20:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-restaurante-7.png",
+   "descripcion": "Onigiri Express: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "menu": [
+    {
+     "nombre": "Ramen de cerdo",
+     "precio": 45,
+     "descripcion": "Caldo de 12 horas."
+    },
+    {
+     "nombre": "Tabla de onigiris",
+     "precio": 60,
+     "descripcion": "Para compartir, 8 piezas."
+    },
+    {
+     "nombre": "Karaage",
+     "precio": 38,
+     "descripcion": "Pollo frito crujiente."
+    },
+    {
+     "nombre": "Gyozas",
+     "precio": 30,
+     "descripcion": "Pack de 8."
+    }
+   ]
+  },
+  {
+   "id": "sakura-tea",
+   "nombre": "Sakura Tea House",
+   "etiquetas": [
+    "Bebidas",
+    "Postres",
+    "Café",
+    "Vegetariano",
+    "Al aire libre"
+   ],
+   "secciones": [
+    "anime"
+   ],
+   "zona": "Villa Fátima",
+   "direccion": "Calle Comercio 770",
+   "horario": {
+    "lunes": "11:00-20:00",
+    "martes": "11:00-20:00",
+    "miercoles": "11:00-20:00",
+    "jueves": "11:00-20:00",
+    "viernes": "11:00-20:00",
+    "sabado": "11:00-21:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-restaurante-8.png",
+   "descripcion": "Sakura Tea House: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "menu": [
+    {
+     "nombre": "Matcha latte",
+     "precio": 22,
+     "descripcion": "Té verde cremoso."
+    },
+    {
+     "nombre": "Bubble tea de fresa",
+     "precio": 25,
+     "descripcion": "Perlas de tapioca."
+    },
+    {
+     "nombre": "Ramune",
+     "precio": 18,
+     "descripcion": "Soda japonesa."
+    },
+    {
+     "nombre": "Té helado de durazno",
+     "precio": 20,
+     "descripcion": "Con hielo y miel."
+    }
+   ]
+  },
+  {
+   "id": "izakaya-otaku",
+   "nombre": "Izakaya Otaku",
+   "etiquetas": [
+    "Para grupos",
+    "Bebidas",
+    "Sushi",
+    "Juegos de mesa",
+    "Temático"
+   ],
+   "secciones": [],
+   "zona": "Sopocachi",
+   "direccion": "Av. 6 de Agosto 2100",
+   "horario": {
+    "lunes": "12:00-21:00",
+    "martes": "12:00-21:00",
+    "miercoles": "12:00-21:00",
+    "jueves": "12:00-21:00",
+    "viernes": "12:00-21:00",
+    "sabado": "12:00-22:00",
+    "domingo": "14:00-20:00"
+   },
+   "imagen": "assets/images/card-restaurante-9.png",
+   "descripcion": "Izakaya Otaku: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "menu": [
+    {
+     "nombre": "Ramen de cerdo",
+     "precio": 45,
+     "descripcion": "Caldo de 12 horas."
+    },
+    {
+     "nombre": "Tabla de onigiris",
+     "precio": 60,
+     "descripcion": "Para compartir, 8 piezas."
+    },
+    {
+     "nombre": "Karaage",
+     "precio": 38,
+     "descripcion": "Pollo frito crujiente."
+    },
+    {
+     "nombre": "Gyozas",
+     "precio": 30,
+     "descripcion": "Pack de 8."
+    }
+   ]
+  },
+  {
+   "id": "pancake-chibi",
+   "nombre": "Pancake Chibi",
+   "etiquetas": [
+    "Postres",
+    "Desayunos",
+    "Café",
+    "Snacks"
+   ],
+   "secciones": [],
+   "zona": "Centro",
+   "direccion": "Calle Linares 20",
+   "horario": {
+    "lunes": "10:00-18:00",
+    "martes": "10:00-18:00",
+    "miercoles": "10:00-18:00",
+    "jueves": "10:00-18:00",
+    "viernes": "10:00-18:00",
+    "sabado": "10:00-18:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-restaurante-10.png",
+   "descripcion": "Pancake Chibi: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "menu": [
+    {
+     "nombre": "Mochi variado",
+     "precio": 20,
+     "descripcion": "Caja de 4 unidades."
+    },
+    {
+     "nombre": "Taiyaki de crema",
+     "precio": 18,
+     "descripcion": "Relleno a elección."
+    },
+    {
+     "nombre": "Pancakes soufflé",
+     "precio": 35,
+     "descripcion": "Esponjosos con fruta."
+    },
+    {
+     "nombre": "Dorayaki",
+     "precio": 16,
+     "descripcion": "Con pasta de frijol dulce."
+    }
+   ]
+  },
+  {
+   "id": "curry-kawaii",
+   "nombre": "Curry Kawaii",
+   "etiquetas": [
+    "Para grupos",
+    "Comida coreana",
+    "Bento y onigiri",
+    "Vegetariano"
+   ],
+   "secciones": [],
+   "zona": "Miraflores",
+   "direccion": "Calle Jaime Mendoza 1234",
+   "horario": {
+    "lunes": "10:00-19:00",
+    "martes": "10:00-19:00",
+    "miercoles": "10:00-19:00",
+    "jueves": "10:00-19:00",
+    "viernes": "10:00-19:00",
+    "sabado": "10:00-20:00",
+    "domingo": "12:00-18:00"
+   },
+   "imagen": "assets/images/card-restaurante-11.png",
+   "descripcion": "Curry Kawaii: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "menu": [
+    {
+     "nombre": "Ramen de cerdo",
+     "precio": 45,
+     "descripcion": "Caldo de 12 horas."
+    },
+    {
+     "nombre": "Tabla de onigiris",
+     "precio": 60,
+     "descripcion": "Para compartir, 8 piezas."
+    },
+    {
+     "nombre": "Karaage",
+     "precio": 38,
+     "descripcion": "Pollo frito crujiente."
+    },
+    {
+     "nombre": "Gyozas",
+     "precio": 30,
+     "descripcion": "Pack de 8."
+    }
+   ]
+  },
+  {
+   "id": "maid-cafe-hoshi",
+   "nombre": "Maid Café Hoshi",
+   "etiquetas": [
+    "Maid café",
+    "Temático",
+    "Juegos de mesa",
+    "Al aire libre",
+    "Bubble tea"
+   ],
+   "secciones": [],
+   "zona": "San Pedro",
+   "direccion": "Av. Camacho 890",
+   "horario": {
+    "lunes": "09:30-19:30",
+    "martes": "09:30-19:30",
+    "miercoles": "09:30-19:30",
+    "jueves": "09:30-19:30",
+    "viernes": "09:30-19:30",
+    "sabado": "10:00-20:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-restaurante-12.png",
+   "descripcion": "Maid Café Hoshi: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "menu": [
+    {
+     "nombre": "Omurice con dibujo",
+     "precio": 48,
+     "descripcion": "La maid dibuja tu pedido."
+    },
+    {
+     "nombre": "Parfait neko",
+     "precio": 32,
+     "descripcion": "Helado, fruta y galleta."
+    },
+    {
+     "nombre": "Té de la casa",
+     "precio": 15,
+     "descripcion": "Servicio en tetera."
+    },
+    {
+     "nombre": "Tostadas kawaii",
+     "precio": 28,
+     "descripcion": "Con crema y fresas."
+    }
+   ]
+  }
+ ]
+}

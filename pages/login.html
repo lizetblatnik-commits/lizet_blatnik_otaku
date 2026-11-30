@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicia sesión | Anilogue</title>
+  <link rel="stylesheet" href="../assets/css/estilos.css">
+  <!-- El archivo comun.js se carga primero porque define el objeto global AL con la cabecera, el pie, los menús y los guardados -->
+  <script src="../assets/js/comun.js" defer></script>
+  <script src="../assets/js/auth.js" defer></script>
+</head>
+<body class="auth" data-base="../" data-pagina="login">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <main id="contenido" class="main-content container">
+    <a class="logo logo--auth" href="../index.html" aria-label="Anilogue, ir al inicio"><span class="logo__txt"><b>A</b>nilo<i>★</i>gue</span></a>
+    <section class="card-form auth-card" aria-labelledby="t">
+      <h1 id="t">Inicia sesión</h1>
+      <form id="form-login" novalidate>
+        <div class="campo"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required></div>
+        <div class="campo"><label for="clave">Contraseña</label><input id="clave" name="clave" type="password" autocomplete="current-password" required></div>
+        <p class="aux"><a class="link" href="#" data-olvido>¿Olvidaste tu contraseña?</a></p>
+        <p class="form-msg" role="alert" id="msg"></p>
+        <button class="btn btn--accent" type="submit">Entrar</button>
+        <a class="link" href="registro.html">Crear cuenta</a>
+        <a class="link" href="../index.html">Continuar como invitado</a>
+        <p class="aux">Cuenta demo: demo@anilogue.bo / anilogue123</p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

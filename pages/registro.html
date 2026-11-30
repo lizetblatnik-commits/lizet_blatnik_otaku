@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta | Anilogue</title>
+  <link rel="stylesheet" href="../assets/css/estilos.css">
+  <!-- El archivo comun.js se carga primero porque define el objeto global AL con la cabecera, el pie, los menús y los guardados -->
+  <script src="../assets/js/comun.js" defer></script>
+  <script src="../assets/js/auth.js" defer></script>
+</head>
+<body class="auth" data-base="../" data-pagina="registro">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <main id="contenido" class="main-content container">
+    <a class="logo logo--auth" href="../index.html" aria-label="Anilogue, ir al inicio"><span class="logo__txt"><b>A</b>nilo<i>★</i>gue</span></a>
+    <section class="card-form auth-card" aria-labelledby="t">
+      <h1 id="t">Crear cuenta</h1>
+      <form id="form-registro" novalidate>
+        <div class="campo"><label for="nombre">Nombre de usuario</label><input id="nombre" name="nombre" autocomplete="username" required></div>
+        <div class="campo"><label for="correo">Correo</label><input id="correo" name="correo" type="email" autocomplete="email" required></div>
+        <div class="campo"><label for="clave">Contraseña</label><input id="clave" name="clave" type="password" autocomplete="new-password" minlength="6" required></div>
+        <div class="campo"><label for="clave2">Repetir contraseña</label><input id="clave2" name="clave2" type="password" autocomplete="new-password" required></div>
+        <p class="form-msg" role="alert" id="msg"></p>
+        <button class="btn btn--accent" type="submit">Crear cuenta</button>
+        <a class="link" href="login.html">Iniciar sesión</a>
+        <a class="link" href="../index.html">Continuar como invitado</a>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

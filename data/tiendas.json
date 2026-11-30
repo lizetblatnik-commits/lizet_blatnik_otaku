@@ -1,0 +1,847 @@
+{
+ "id": "tiendas",
+ "titulo": "Tiendas",
+ "subtitulo": "Tiendas nuevas y viejas conocidas.",
+ "secciones": [
+  {
+   "titulo": "Novedades",
+   "seccion": "novedades"
+  },
+  {
+   "titulo": "Para fans de sanrio",
+   "seccion": "sanrio"
+  }
+ ],
+ "filtros": [
+  "Manga",
+  "Cosplay",
+  "Sanrio",
+  "Papelería",
+  "Figuras",
+  "Cómics",
+  "Light novels",
+  "Kawaii",
+  "Peluches",
+  "Cartas TCG",
+  "Juegos de mesa",
+  "Videojuegos",
+  "Ropa y accesorios",
+  "Pelucas y lentes",
+  "Pósters y arte",
+  "Llaveros y pines",
+  "Importados",
+  "Segunda mano",
+  "K-pop"
+ ],
+ "orden": [
+  {
+   "id": "abierto",
+   "texto": "Abiertas ahora primero"
+  },
+  {
+   "id": "nombre",
+   "texto": "De la A a la Z"
+  },
+  {
+   "id": "nombre-desc",
+   "texto": "De la Z a la A"
+  }
+ ],
+ "items": [
+  {
+   "id": "kawaii-corner",
+   "nombre": "Kawaii Corner",
+   "etiquetas": [
+    "Sanrio",
+    "Papelería",
+    "Kawaii",
+    "Peluches",
+    "Llaveros y pines"
+   ],
+   "secciones": [
+    "novedades",
+    "sanrio",
+    "shojo"
+   ],
+   "zona": "Sopocachi",
+   "direccion": "Calle Jaime Mendoza 1234",
+   "horario": {
+    "lunes": "10:00-19:00",
+    "martes": "10:00-19:00",
+    "miercoles": "10:00-19:00",
+    "jueves": "10:00-19:00",
+    "viernes": "10:00-19:00",
+    "sabado": "10:00-20:00",
+    "domingo": "12:00-18:00"
+   },
+   "imagen": "assets/images/card-tienda-1.png",
+   "descripcion": "Kawaii Corner: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "catalogo": [
+    {
+     "nombre": "Peluche Cinnamoroll",
+     "precio": 95,
+     "descripcion": "25 cm, súper suave."
+    },
+    {
+     "nombre": "Llavero Hello Kitty",
+     "precio": 25,
+     "descripcion": "Metal esmaltado."
+    },
+    {
+     "nombre": "Taza My Melody",
+     "precio": 60,
+     "descripcion": "Cerámica, 300 ml."
+    },
+    {
+     "nombre": "Stickers Kuromi",
+     "precio": 15,
+     "descripcion": "Pack de 10 unidades."
+    },
+    {
+     "nombre": "Mochila Pompompurin",
+     "precio": 210,
+     "descripcion": "Resistente al agua."
+    }
+   ]
+  },
+  {
+   "id": "manga-mercado",
+   "nombre": "Manga Mercado",
+   "etiquetas": [
+    "Manga",
+    "Cómics",
+    "Light novels",
+    "Importados"
+   ],
+   "secciones": [
+    "novedades",
+    "shonen"
+   ],
+   "zona": "Centro",
+   "direccion": "Av. Camacho 890",
+   "horario": {
+    "lunes": "09:30-19:30",
+    "martes": "09:30-19:30",
+    "miercoles": "09:30-19:30",
+    "jueves": "09:30-19:30",
+    "viernes": "09:30-19:30",
+    "sabado": "10:00-20:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-tienda-2.png",
+   "descripcion": "Manga Mercado: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "catalogo": [
+    {
+     "nombre": "Manga Vol. 1 (español)",
+     "precio": 55,
+     "descripcion": "Primer tomo de series populares."
+    },
+    {
+     "nombre": "Box set shonen",
+     "precio": 420,
+     "descripcion": "Colección completa en caja."
+    },
+    {
+     "nombre": "Artbook ilustrado",
+     "precio": 180,
+     "descripcion": "Tapa dura, 120 páginas."
+    },
+    {
+     "nombre": "Revista mensual",
+     "precio": 30,
+     "descripcion": "Estrenos y entrevistas."
+    },
+    {
+     "nombre": "Póster A3",
+     "precio": 25,
+     "descripcion": "Edición limitada."
+    },
+    {
+     "nombre": "Marcapáginas",
+     "precio": 10,
+     "descripcion": "Pack de 5."
+    }
+   ]
+  },
+  {
+   "id": "taller-luna",
+   "nombre": "Taller Luna Cosplay",
+   "etiquetas": [
+    "Cosplay",
+    "Pelucas y lentes",
+    "Ropa y accesorios"
+   ],
+   "secciones": [
+    "novedades",
+    "shonen"
+   ],
+   "zona": "Miraflores",
+   "direccion": "Calle Ballivián 56",
+   "horario": {
+    "lunes": "11:00-20:00",
+    "martes": "11:00-20:00",
+    "miercoles": "11:00-20:00",
+    "jueves": "11:00-20:00",
+    "viernes": "11:00-20:00",
+    "sabado": "11:00-21:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-tienda-3.png",
+   "descripcion": "Taller Luna Cosplay: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "catalogo": [
+    {
+     "nombre": "Peluca rosa larga",
+     "precio": 150,
+     "descripcion": "Fibra resistente al calor."
+    },
+    {
+     "nombre": "Lentes de contacto",
+     "precio": 70,
+     "descripcion": "Colores fantasía."
+    },
+    {
+     "nombre": "Capa de mago",
+     "precio": 210,
+     "descripcion": "Tela satinada."
+    },
+    {
+     "nombre": "Kit de maquillaje",
+     "precio": 90,
+     "descripcion": "Para convenciones."
+    },
+    {
+     "nombre": "Orejas de gato",
+     "precio": 35,
+     "descripcion": "Con diadema."
+    }
+   ]
+  },
+  {
+   "id": "papel-y-estrellas",
+   "nombre": "Papel & Estrellas",
+   "etiquetas": [
+    "Papelería",
+    "Sanrio",
+    "Kawaii",
+    "Pósters y arte"
+   ],
+   "secciones": [
+    "sanrio",
+    "shojo"
+   ],
+   "zona": "San Pedro",
+   "direccion": "Calle Sucre 402",
+   "horario": {
+    "lunes": "12:00-21:00",
+    "martes": "12:00-21:00",
+    "miercoles": "12:00-21:00",
+    "jueves": "12:00-21:00",
+    "viernes": "12:00-21:00",
+    "sabado": "12:00-22:00",
+    "domingo": "14:00-20:00"
+   },
+   "imagen": "assets/images/card-tienda-4.png",
+   "descripcion": "Papel & Estrellas: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "catalogo": [
+    {
+     "nombre": "Cuaderno kawaii",
+     "precio": 35,
+     "descripcion": "Tapa dura, hojas punteadas."
+    },
+    {
+     "nombre": "Set de gel pens",
+     "precio": 45,
+     "descripcion": "12 colores pastel."
+    },
+    {
+     "nombre": "Washi tape",
+     "precio": 20,
+     "descripcion": "Rollo de 5 m."
+    },
+    {
+     "nombre": "Planner 2027",
+     "precio": 80,
+     "descripcion": "Semanal, con stickers."
+    },
+    {
+     "nombre": "Sellos de goma",
+     "precio": 28,
+     "descripcion": "Set de 6."
+    }
+   ]
+  },
+  {
+   "id": "shonen-station",
+   "nombre": "Shonen Station",
+   "etiquetas": [
+    "Manga",
+    "Cómics",
+    "Figuras",
+    "Cartas TCG"
+   ],
+   "secciones": [
+    "shonen"
+   ],
+   "zona": "Calacoto",
+   "direccion": "Av. Ballivián 7",
+   "horario": {
+    "lunes": "10:00-18:00",
+    "martes": "10:00-18:00",
+    "miercoles": "10:00-18:00",
+    "jueves": "10:00-18:00",
+    "viernes": "10:00-18:00",
+    "sabado": "10:00-18:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-tienda-5.png",
+   "descripcion": "Shonen Station: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "catalogo": [
+    {
+     "nombre": "Manga Vol. 1 (español)",
+     "precio": 55,
+     "descripcion": "Primer tomo de series populares."
+    },
+    {
+     "nombre": "Box set shonen",
+     "precio": 420,
+     "descripcion": "Colección completa en caja."
+    },
+    {
+     "nombre": "Artbook ilustrado",
+     "precio": 180,
+     "descripcion": "Tapa dura, 120 páginas."
+    },
+    {
+     "nombre": "Revista mensual",
+     "precio": 30,
+     "descripcion": "Estrenos y entrevistas."
+    },
+    {
+     "nombre": "Póster A3",
+     "precio": 25,
+     "descripcion": "Edición limitada."
+    },
+    {
+     "nombre": "Marcapáginas",
+     "precio": 10,
+     "descripcion": "Pack de 5."
+    }
+   ]
+  },
+  {
+   "id": "shojo-rosa",
+   "nombre": "Shojo Rosa",
+   "etiquetas": [
+    "Manga",
+    "Papelería",
+    "Kawaii",
+    "Light novels"
+   ],
+   "secciones": [
+    "novedades",
+    "shojo"
+   ],
+   "zona": "Obrajes",
+   "direccion": "Calle 3 N° 15",
+   "horario": {
+    "lunes": "10:00-19:00",
+    "martes": "10:00-19:00",
+    "miercoles": "10:00-19:00",
+    "jueves": "10:00-19:00",
+    "viernes": "10:00-19:00",
+    "sabado": "10:00-20:00",
+    "domingo": "12:00-18:00"
+   },
+   "imagen": "assets/images/card-tienda-6.png",
+   "descripcion": "Shojo Rosa: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "catalogo": [
+    {
+     "nombre": "Manga Vol. 1 (español)",
+     "precio": 55,
+     "descripcion": "Primer tomo de series populares."
+    },
+    {
+     "nombre": "Box set shonen",
+     "precio": 420,
+     "descripcion": "Colección completa en caja."
+    },
+    {
+     "nombre": "Artbook ilustrado",
+     "precio": 180,
+     "descripcion": "Tapa dura, 120 páginas."
+    },
+    {
+     "nombre": "Revista mensual",
+     "precio": 30,
+     "descripcion": "Estrenos y entrevistas."
+    },
+    {
+     "nombre": "Póster A3",
+     "precio": 25,
+     "descripcion": "Edición limitada."
+    },
+    {
+     "nombre": "Marcapáginas",
+     "precio": 10,
+     "descripcion": "Pack de 5."
+    }
+   ]
+  },
+  {
+   "id": "kitsune-figuras",
+   "nombre": "Kitsune Figuras",
+   "etiquetas": [
+    "Manga",
+    "Cosplay",
+    "Figuras",
+    "Importados",
+    "Segunda mano"
+   ],
+   "secciones": [
+    "sanrio",
+    "shonen"
+   ],
+   "zona": "San Jorge",
+   "direccion": "Av. 20 de Octubre 2310",
+   "horario": {
+    "lunes": "09:30-19:30",
+    "martes": "09:30-19:30",
+    "miercoles": "09:30-19:30",
+    "jueves": "09:30-19:30",
+    "viernes": "09:30-19:30",
+    "sabado": "10:00-20:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-tienda-7.png",
+   "descripcion": "Kitsune Figuras: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "catalogo": [
+    {
+     "nombre": "Manga Vol. 1 (español)",
+     "precio": 55,
+     "descripcion": "Primer tomo de series populares."
+    },
+    {
+     "nombre": "Box set shonen",
+     "precio": 420,
+     "descripcion": "Colección completa en caja."
+    },
+    {
+     "nombre": "Artbook ilustrado",
+     "precio": 180,
+     "descripcion": "Tapa dura, 120 páginas."
+    },
+    {
+     "nombre": "Revista mensual",
+     "precio": 30,
+     "descripcion": "Estrenos y entrevistas."
+    },
+    {
+     "nombre": "Póster A3",
+     "precio": 25,
+     "descripcion": "Edición limitada."
+    },
+    {
+     "nombre": "Marcapáginas",
+     "precio": 10,
+     "descripcion": "Pack de 5."
+    }
+   ]
+  },
+  {
+   "id": "hoshi-store",
+   "nombre": "Hoshi Store",
+   "etiquetas": [
+    "Sanrio",
+    "Kawaii",
+    "Peluches",
+    "K-pop"
+   ],
+   "secciones": [
+    "sanrio",
+    "shojo"
+   ],
+   "zona": "Villa Fátima",
+   "direccion": "Calle Comercio 770",
+   "horario": {
+    "lunes": "11:00-20:00",
+    "martes": "11:00-20:00",
+    "miercoles": "11:00-20:00",
+    "jueves": "11:00-20:00",
+    "viernes": "11:00-20:00",
+    "sabado": "11:00-21:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-tienda-8.png",
+   "descripcion": "Hoshi Store: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "catalogo": [
+    {
+     "nombre": "Peluche Cinnamoroll",
+     "precio": 95,
+     "descripcion": "25 cm, súper suave."
+    },
+    {
+     "nombre": "Llavero Hello Kitty",
+     "precio": 25,
+     "descripcion": "Metal esmaltado."
+    },
+    {
+     "nombre": "Taza My Melody",
+     "precio": 60,
+     "descripcion": "Cerámica, 300 ml."
+    },
+    {
+     "nombre": "Stickers Kuromi",
+     "precio": 15,
+     "descripcion": "Pack de 10 unidades."
+    },
+    {
+     "nombre": "Mochila Pompompurin",
+     "precio": 210,
+     "descripcion": "Resistente al agua."
+    }
+   ]
+  },
+  {
+   "id": "sakura-comics",
+   "nombre": "Sakura Comics",
+   "etiquetas": [
+    "Manga",
+    "Cómics",
+    "Segunda mano",
+    "Pósters y arte"
+   ],
+   "secciones": [
+    "novedades",
+    "shojo"
+   ],
+   "zona": "Sopocachi",
+   "direccion": "Av. 6 de Agosto 2100",
+   "horario": {
+    "lunes": "12:00-21:00",
+    "martes": "12:00-21:00",
+    "miercoles": "12:00-21:00",
+    "jueves": "12:00-21:00",
+    "viernes": "12:00-21:00",
+    "sabado": "12:00-22:00",
+    "domingo": "14:00-20:00"
+   },
+   "imagen": "assets/images/card-tienda-9.png",
+   "descripcion": "Sakura Comics: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "catalogo": [
+    {
+     "nombre": "Manga Vol. 1 (español)",
+     "precio": 55,
+     "descripcion": "Primer tomo de series populares."
+    },
+    {
+     "nombre": "Box set shonen",
+     "precio": 420,
+     "descripcion": "Colección completa en caja."
+    },
+    {
+     "nombre": "Artbook ilustrado",
+     "precio": 180,
+     "descripcion": "Tapa dura, 120 páginas."
+    },
+    {
+     "nombre": "Revista mensual",
+     "precio": 30,
+     "descripcion": "Estrenos y entrevistas."
+    },
+    {
+     "nombre": "Póster A3",
+     "precio": 25,
+     "descripcion": "Edición limitada."
+    },
+    {
+     "nombre": "Marcapáginas",
+     "precio": 10,
+     "descripcion": "Pack de 5."
+    }
+   ]
+  },
+  {
+   "id": "neko-papeleria",
+   "nombre": "Neko Papelería",
+   "etiquetas": [
+    "Papelería",
+    "Sanrio",
+    "Kawaii",
+    "Llaveros y pines"
+   ],
+   "secciones": [
+    "sanrio",
+    "novedades"
+   ],
+   "zona": "Centro",
+   "direccion": "Calle Linares 20",
+   "horario": {
+    "lunes": "10:00-18:00",
+    "martes": "10:00-18:00",
+    "miercoles": "10:00-18:00",
+    "jueves": "10:00-18:00",
+    "viernes": "10:00-18:00",
+    "sabado": "10:00-18:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-tienda-10.png",
+   "descripcion": "Neko Papelería: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "catalogo": [
+    {
+     "nombre": "Cuaderno kawaii",
+     "precio": 35,
+     "descripcion": "Tapa dura, hojas punteadas."
+    },
+    {
+     "nombre": "Set de gel pens",
+     "precio": 45,
+     "descripcion": "12 colores pastel."
+    },
+    {
+     "nombre": "Washi tape",
+     "precio": 20,
+     "descripcion": "Rollo de 5 m."
+    },
+    {
+     "nombre": "Planner 2027",
+     "precio": 80,
+     "descripcion": "Semanal, con stickers."
+    },
+    {
+     "nombre": "Sellos de goma",
+     "precio": 28,
+     "descripcion": "Set de 6."
+    }
+   ]
+  },
+  {
+   "id": "dojo-manga",
+   "nombre": "Dojo Manga",
+   "etiquetas": [
+    "Manga",
+    "Cosplay",
+    "Cartas TCG",
+    "Juegos de mesa",
+    "Videojuegos"
+   ],
+   "secciones": [
+    "shonen"
+   ],
+   "zona": "Miraflores",
+   "direccion": "Calle Jaime Mendoza 1234",
+   "horario": {
+    "lunes": "10:00-19:00",
+    "martes": "10:00-19:00",
+    "miercoles": "10:00-19:00",
+    "jueves": "10:00-19:00",
+    "viernes": "10:00-19:00",
+    "sabado": "10:00-20:00",
+    "domingo": "12:00-18:00"
+   },
+   "imagen": "assets/images/card-tienda-11.png",
+   "descripcion": "Dojo Manga: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "catalogo": [
+    {
+     "nombre": "Manga Vol. 1 (español)",
+     "precio": 55,
+     "descripcion": "Primer tomo de series populares."
+    },
+    {
+     "nombre": "Box set shonen",
+     "precio": 420,
+     "descripcion": "Colección completa en caja."
+    },
+    {
+     "nombre": "Artbook ilustrado",
+     "precio": 180,
+     "descripcion": "Tapa dura, 120 páginas."
+    },
+    {
+     "nombre": "Revista mensual",
+     "precio": 30,
+     "descripcion": "Estrenos y entrevistas."
+    },
+    {
+     "nombre": "Póster A3",
+     "precio": 25,
+     "descripcion": "Edición limitada."
+    },
+    {
+     "nombre": "Marcapáginas",
+     "precio": 10,
+     "descripcion": "Pack de 5."
+    }
+   ]
+  },
+  {
+   "id": "luna-rosa",
+   "nombre": "Luna Rosa Boutique",
+   "etiquetas": [
+    "Cosplay",
+    "Sanrio",
+    "Ropa y accesorios",
+    "Pelucas y lentes",
+    "Kawaii"
+   ],
+   "secciones": [
+    "shojo",
+    "sanrio"
+   ],
+   "zona": "San Pedro",
+   "direccion": "Av. Camacho 890",
+   "horario": {
+    "lunes": "09:30-19:30",
+    "martes": "09:30-19:30",
+    "miercoles": "09:30-19:30",
+    "jueves": "09:30-19:30",
+    "viernes": "09:30-19:30",
+    "sabado": "10:00-20:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-tienda-12.png",
+   "descripcion": "Luna Rosa Boutique: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "catalogo": [
+    {
+     "nombre": "Peluca rosa larga",
+     "precio": 150,
+     "descripcion": "Fibra resistente al calor."
+    },
+    {
+     "nombre": "Lentes de contacto",
+     "precio": 70,
+     "descripcion": "Colores fantasía."
+    },
+    {
+     "nombre": "Capa de mago",
+     "precio": 210,
+     "descripcion": "Tela satinada."
+    },
+    {
+     "nombre": "Kit de maquillaje",
+     "precio": 90,
+     "descripcion": "Para convenciones."
+    },
+    {
+     "nombre": "Orejas de gato",
+     "precio": 35,
+     "descripcion": "Con diadema."
+    }
+   ]
+  },
+  {
+   "id": "akira-comics",
+   "nombre": "Akira Cómics",
+   "etiquetas": [
+    "Manga",
+    "Cómics",
+    "Light novels",
+    "Videojuegos"
+   ],
+   "secciones": [
+    "shonen",
+    "novedades"
+   ],
+   "zona": "Calacoto",
+   "direccion": "Calle Ballivián 56",
+   "horario": {
+    "lunes": "11:00-20:00",
+    "martes": "11:00-20:00",
+    "miercoles": "11:00-20:00",
+    "jueves": "11:00-20:00",
+    "viernes": "11:00-20:00",
+    "sabado": "11:00-21:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-tienda-13.png",
+   "descripcion": "Akira Cómics: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "catalogo": [
+    {
+     "nombre": "Manga Vol. 1 (español)",
+     "precio": 55,
+     "descripcion": "Primer tomo de series populares."
+    },
+    {
+     "nombre": "Box set shonen",
+     "precio": 420,
+     "descripcion": "Colección completa en caja."
+    },
+    {
+     "nombre": "Artbook ilustrado",
+     "precio": 180,
+     "descripcion": "Tapa dura, 120 páginas."
+    },
+    {
+     "nombre": "Revista mensual",
+     "precio": 30,
+     "descripcion": "Estrenos y entrevistas."
+    },
+    {
+     "nombre": "Póster A3",
+     "precio": 25,
+     "descripcion": "Edición limitada."
+    },
+    {
+     "nombre": "Marcapáginas",
+     "precio": 10,
+     "descripcion": "Pack de 5."
+    }
+   ]
+  },
+  {
+   "id": "mochi-kawaii",
+   "nombre": "Mochi Kawaii Shop",
+   "etiquetas": [
+    "Sanrio",
+    "Papelería",
+    "Kawaii",
+    "Peluches",
+    "K-pop",
+    "Llaveros y pines"
+   ],
+   "secciones": [
+    "sanrio",
+    "shojo"
+   ],
+   "zona": "Obrajes",
+   "direccion": "Calle Sucre 402",
+   "horario": {
+    "lunes": "12:00-21:00",
+    "martes": "12:00-21:00",
+    "miercoles": "12:00-21:00",
+    "jueves": "12:00-21:00",
+    "viernes": "12:00-21:00",
+    "sabado": "12:00-22:00",
+    "domingo": "14:00-20:00"
+   },
+   "imagen": "assets/images/card-tienda-14.png",
+   "descripcion": "Mochi Kawaii Shop: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "catalogo": [
+    {
+     "nombre": "Peluche Cinnamoroll",
+     "precio": 95,
+     "descripcion": "25 cm, súper suave."
+    },
+    {
+     "nombre": "Llavero Hello Kitty",
+     "precio": 25,
+     "descripcion": "Metal esmaltado."
+    },
+    {
+     "nombre": "Taza My Melody",
+     "precio": 60,
+     "descripcion": "Cerámica, 300 ml."
+    },
+    {
+     "nombre": "Stickers Kuromi",
+     "precio": 15,
+     "descripcion": "Pack de 10 unidades."
+    },
+    {
+     "nombre": "Mochila Pompompurin",
+     "precio": 210,
+     "descripcion": "Resistente al agua."
+    }
+   ]
+  }
+ ]
+}

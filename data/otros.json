@@ -1,0 +1,592 @@
+{
+ "id": "otros",
+ "titulo": "Otros",
+ "subtitulo": "Reuniones, juntadas y actividades varias de la comunidad.",
+ "secciones": [
+  {
+   "titulo": "Con temática de anime",
+   "seccion": "anime"
+  }
+ ],
+ "filtros": [
+  "Clubes",
+  "Servicios",
+  "Talleres",
+  "Gratis",
+  "Idiomas",
+  "Dibujo",
+  "Fotografía",
+  "Cosplay",
+  "Costura y vestuario",
+  "Manga",
+  "Videojuegos",
+  "Juegos de rol",
+  "K-pop y baile",
+  "Música",
+  "Impresión 3D",
+  "Estudio",
+  "Para niños",
+  "Voluntariado"
+ ],
+ "orden": [
+  {
+   "id": "abierto",
+   "texto": "Próxima"
+  },
+  {
+   "id": "nombre",
+   "texto": "De la A a la Z"
+  },
+  {
+   "id": "nombre-desc",
+   "texto": "De la Z a la A"
+  }
+ ],
+ "items": [
+  {
+   "id": "club-manga-lp",
+   "nombre": "Club Manga La Paz",
+   "etiquetas": [
+    "Clubes",
+    "Gratis",
+    "Manga",
+    "Estudio",
+    "Voluntariado"
+   ],
+   "secciones": [
+    "anime"
+   ],
+   "zona": "Sopocachi",
+   "direccion": "Calle Jaime Mendoza 1234",
+   "horario": {
+    "lunes": "10:00-19:00",
+    "martes": "10:00-19:00",
+    "miercoles": "10:00-19:00",
+    "jueves": "10:00-19:00",
+    "viernes": "10:00-19:00",
+    "sabado": "10:00-20:00",
+    "domingo": "12:00-18:00"
+   },
+   "imagen": "assets/images/card-otro-1.png",
+   "descripcion": "Club Manga La Paz: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "servicios": [
+    {
+     "nombre": "Membresía mensual",
+     "precio": 0,
+     "descripcion": "Acceso a reuniones y préstamo de libros."
+    },
+    {
+     "nombre": "Invitado por un día",
+     "precio": 10,
+     "descripcion": "Ven a conocernos sin compromiso."
+    },
+    {
+     "nombre": "Pack de amigos",
+     "precio": 25,
+     "descripcion": "Hasta 4 personas."
+    }
+   ],
+   "eventosIds": [
+    "feria-manga",
+    "tarde-sanrio"
+   ]
+  },
+  {
+   "id": "club-cosplay",
+   "nombre": "Club Cosplay Altiplano",
+   "etiquetas": [
+    "Clubes",
+    "Cosplay",
+    "Fotografía",
+    "Costura y vestuario",
+    "K-pop y baile"
+   ],
+   "secciones": [
+    "anime"
+   ],
+   "zona": "Centro",
+   "direccion": "Av. Camacho 890",
+   "horario": {
+    "lunes": "09:30-19:30",
+    "martes": "09:30-19:30",
+    "miercoles": "09:30-19:30",
+    "jueves": "09:30-19:30",
+    "viernes": "09:30-19:30",
+    "sabado": "10:00-20:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-otro-2.png",
+   "descripcion": "Club Cosplay Altiplano: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "servicios": [
+    {
+     "nombre": "Membresía mensual",
+     "precio": 0,
+     "descripcion": "Acceso a reuniones y préstamo de libros."
+    },
+    {
+     "nombre": "Invitado por un día",
+     "precio": 10,
+     "descripcion": "Ven a conocernos sin compromiso."
+    },
+    {
+     "nombre": "Pack de amigos",
+     "precio": 25,
+     "descripcion": "Hasta 4 personas."
+    }
+   ],
+   "eventosIds": [
+    "cosplay-meetup",
+    "concurso-cosplay"
+   ]
+  },
+  {
+   "id": "club-anime-sur",
+   "nombre": "Club Anime Zona Sur",
+   "etiquetas": [
+    "Clubes",
+    "Gratis",
+    "Videojuegos",
+    "Para niños",
+    "K-pop y baile",
+    "Música"
+   ],
+   "secciones": [
+    "anime"
+   ],
+   "zona": "Miraflores",
+   "direccion": "Calle Ballivián 56",
+   "horario": {
+    "lunes": "11:00-20:00",
+    "martes": "11:00-20:00",
+    "miercoles": "11:00-20:00",
+    "jueves": "11:00-20:00",
+    "viernes": "11:00-20:00",
+    "sabado": "11:00-21:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-otro-3.png",
+   "descripcion": "Club Anime Zona Sur: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "servicios": [
+    {
+     "nombre": "Membresía mensual",
+     "precio": 0,
+     "descripcion": "Acceso a reuniones y préstamo de libros."
+    },
+    {
+     "nombre": "Invitado por un día",
+     "precio": 10,
+     "descripcion": "Ven a conocernos sin compromiso."
+    },
+    {
+     "nombre": "Pack de amigos",
+     "precio": 25,
+     "descripcion": "Hasta 4 personas."
+    }
+   ],
+   "eventosIds": [
+    "cine-anime"
+   ]
+  },
+  {
+   "id": "club-juegos",
+   "nombre": "Club de Juegos de Mesa Otaku",
+   "etiquetas": [
+    "Clubes",
+    "Juegos de rol",
+    "Videojuegos",
+    "Voluntariado"
+   ],
+   "secciones": [],
+   "zona": "San Pedro",
+   "direccion": "Calle Sucre 402",
+   "horario": {
+    "lunes": "12:00-21:00",
+    "martes": "12:00-21:00",
+    "miercoles": "12:00-21:00",
+    "jueves": "12:00-21:00",
+    "viernes": "12:00-21:00",
+    "sabado": "12:00-22:00",
+    "domingo": "14:00-20:00"
+   },
+   "imagen": "assets/images/card-otro-4.png",
+   "descripcion": "Club de Juegos de Mesa Otaku: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "servicios": [
+    {
+     "nombre": "Membresía mensual",
+     "precio": 0,
+     "descripcion": "Acceso a reuniones y préstamo de libros."
+    },
+    {
+     "nombre": "Invitado por un día",
+     "precio": 10,
+     "descripcion": "Ven a conocernos sin compromiso."
+    },
+    {
+     "nombre": "Pack de amigos",
+     "precio": 25,
+     "descripcion": "Hasta 4 personas."
+    }
+   ],
+   "eventosIds": [
+    "noche-juegos"
+   ]
+  },
+  {
+   "id": "taller-dibujo",
+   "nombre": "Taller de Dibujo Manga",
+   "etiquetas": [
+    "Talleres",
+    "Gratis",
+    "Dibujo",
+    "Manga",
+    "Para niños"
+   ],
+   "secciones": [
+    "anime"
+   ],
+   "zona": "Calacoto",
+   "direccion": "Av. Ballivián 7",
+   "horario": {
+    "lunes": "10:00-18:00",
+    "martes": "10:00-18:00",
+    "miercoles": "10:00-18:00",
+    "jueves": "10:00-18:00",
+    "viernes": "10:00-18:00",
+    "sabado": "10:00-18:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-otro-5.png",
+   "descripcion": "Taller de Dibujo Manga: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "servicios": [
+    {
+     "nombre": "Taller de una tarde",
+     "precio": 50,
+     "descripcion": "Materiales incluidos."
+    },
+    {
+     "nombre": "Pack de 4 sesiones",
+     "precio": 160,
+     "descripcion": "Cupos limitados."
+    },
+    {
+     "nombre": "Clase de prueba",
+     "precio": 0,
+     "descripcion": "Primera clase gratis."
+    }
+   ],
+   "eventosIds": [
+    "concurso-cosplay"
+   ]
+  },
+  {
+   "id": "taller-costura",
+   "nombre": "Taller de Costura Cosplay",
+   "etiquetas": [
+    "Talleres",
+    "Costura y vestuario",
+    "Cosplay"
+   ],
+   "secciones": [
+    "anime"
+   ],
+   "zona": "Obrajes",
+   "direccion": "Calle 3 N° 15",
+   "horario": {
+    "lunes": "10:00-19:00",
+    "martes": "10:00-19:00",
+    "miercoles": "10:00-19:00",
+    "jueves": "10:00-19:00",
+    "viernes": "10:00-19:00",
+    "sabado": "10:00-20:00",
+    "domingo": "12:00-18:00"
+   },
+   "imagen": "assets/images/card-otro-6.png",
+   "descripcion": "Taller de Costura Cosplay: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "servicios": [
+    {
+     "nombre": "Taller de una tarde",
+     "precio": 50,
+     "descripcion": "Materiales incluidos."
+    },
+    {
+     "nombre": "Pack de 4 sesiones",
+     "precio": 160,
+     "descripcion": "Cupos limitados."
+    },
+    {
+     "nombre": "Clase de prueba",
+     "precio": 0,
+     "descripcion": "Primera clase gratis."
+    }
+   ],
+   "eventosIds": [
+    "cosplay-meetup"
+   ]
+  },
+  {
+   "id": "taller-japones",
+   "nombre": "Taller de Japonés Básico",
+   "etiquetas": [
+    "Talleres",
+    "Idiomas",
+    "Estudio",
+    "Música"
+   ],
+   "secciones": [
+    "anime"
+   ],
+   "zona": "San Jorge",
+   "direccion": "Av. 20 de Octubre 2310",
+   "horario": {
+    "lunes": "09:30-19:30",
+    "martes": "09:30-19:30",
+    "miercoles": "09:30-19:30",
+    "jueves": "09:30-19:30",
+    "viernes": "09:30-19:30",
+    "sabado": "10:00-20:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-otro-7.png",
+   "descripcion": "Taller de Japonés Básico: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "servicios": [
+    {
+     "nombre": "Taller de una tarde",
+     "precio": 50,
+     "descripcion": "Materiales incluidos."
+    },
+    {
+     "nombre": "Pack de 4 sesiones",
+     "precio": 160,
+     "descripcion": "Cupos limitados."
+    },
+    {
+     "nombre": "Clase de prueba",
+     "precio": 0,
+     "descripcion": "Primera clase gratis."
+    }
+   ],
+   "eventosIds": [
+    "cine-anime"
+   ]
+  },
+  {
+   "id": "taller-ilustracion",
+   "nombre": "Taller de Ilustración Digital",
+   "etiquetas": [
+    "Talleres",
+    "Dibujo",
+    "Estudio"
+   ],
+   "secciones": [],
+   "zona": "Villa Fátima",
+   "direccion": "Calle Comercio 770",
+   "horario": {
+    "lunes": "11:00-20:00",
+    "martes": "11:00-20:00",
+    "miercoles": "11:00-20:00",
+    "jueves": "11:00-20:00",
+    "viernes": "11:00-20:00",
+    "sabado": "11:00-21:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-otro-8.png",
+   "descripcion": "Taller de Ilustración Digital: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "servicios": [
+    {
+     "nombre": "Taller de una tarde",
+     "precio": 50,
+     "descripcion": "Materiales incluidos."
+    },
+    {
+     "nombre": "Pack de 4 sesiones",
+     "precio": 160,
+     "descripcion": "Cupos limitados."
+    },
+    {
+     "nombre": "Clase de prueba",
+     "precio": 0,
+     "descripcion": "Primera clase gratis."
+    }
+   ],
+   "eventosIds": [
+    "expo-otaku"
+   ]
+  },
+  {
+   "id": "foto-chibi",
+   "nombre": "Estudio Foto Chibi",
+   "etiquetas": [
+    "Servicios",
+    "Fotografía",
+    "Cosplay"
+   ],
+   "secciones": [
+    "anime"
+   ],
+   "zona": "Sopocachi",
+   "direccion": "Av. 6 de Agosto 2100",
+   "horario": {
+    "lunes": "12:00-21:00",
+    "martes": "12:00-21:00",
+    "miercoles": "12:00-21:00",
+    "jueves": "12:00-21:00",
+    "viernes": "12:00-21:00",
+    "sabado": "12:00-22:00",
+    "domingo": "14:00-20:00"
+   },
+   "imagen": "assets/images/card-otro-9.png",
+   "descripcion": "Estudio Foto Chibi: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "servicios": [
+    {
+     "nombre": "Sesión de fotos",
+     "precio": 120,
+     "descripcion": "30 minutos, 10 fotos editadas."
+    },
+    {
+     "nombre": "Impresión de stickers",
+     "precio": 40,
+     "descripcion": "Hoja A5 con tu diseño."
+    },
+    {
+     "nombre": "Enmarcado de ilustraciones",
+     "precio": 70,
+     "descripcion": "Marco a medida."
+    }
+   ],
+   "eventosIds": [
+    "karaoke-anime"
+   ]
+  },
+  {
+   "id": "impresion-kitsune",
+   "nombre": "Impresiones 3D Kitsune",
+   "etiquetas": [
+    "Servicios",
+    "Impresión 3D",
+    "Cosplay"
+   ],
+   "secciones": [
+    "anime"
+   ],
+   "zona": "Centro",
+   "direccion": "Calle Linares 20",
+   "horario": {
+    "lunes": "10:00-18:00",
+    "martes": "10:00-18:00",
+    "miercoles": "10:00-18:00",
+    "jueves": "10:00-18:00",
+    "viernes": "10:00-18:00",
+    "sabado": "10:00-18:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-otro-10.png",
+   "descripcion": "Impresiones 3D Kitsune: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "servicios": [
+    {
+     "nombre": "Sesión de fotos",
+     "precio": 120,
+     "descripcion": "30 minutos, 10 fotos editadas."
+    },
+    {
+     "nombre": "Impresión de stickers",
+     "precio": 40,
+     "descripcion": "Hoja A5 con tu diseño."
+    },
+    {
+     "nombre": "Enmarcado de ilustraciones",
+     "precio": 70,
+     "descripcion": "Marco a medida."
+    }
+   ],
+   "eventosIds": [
+    "expo-otaku"
+   ]
+  },
+  {
+   "id": "estampados-neko",
+   "nombre": "Estampados Neko",
+   "etiquetas": [
+    "Servicios",
+    "Costura y vestuario",
+    "Dibujo"
+   ],
+   "secciones": [],
+   "zona": "Miraflores",
+   "direccion": "Calle Jaime Mendoza 1234",
+   "horario": {
+    "lunes": "10:00-19:00",
+    "martes": "10:00-19:00",
+    "miercoles": "10:00-19:00",
+    "jueves": "10:00-19:00",
+    "viernes": "10:00-19:00",
+    "sabado": "10:00-20:00",
+    "domingo": "12:00-18:00"
+   },
+   "imagen": "assets/images/card-otro-11.png",
+   "descripcion": "Estampados Neko: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "servicios": [
+    {
+     "nombre": "Sesión de fotos",
+     "precio": 120,
+     "descripcion": "30 minutos, 10 fotos editadas."
+    },
+    {
+     "nombre": "Impresión de stickers",
+     "precio": 40,
+     "descripcion": "Hoja A5 con tu diseño."
+    },
+    {
+     "nombre": "Enmarcado de ilustraciones",
+     "precio": 70,
+     "descripcion": "Marco a medida."
+    }
+   ],
+   "eventosIds": [
+    "feria-manga"
+   ]
+  },
+  {
+   "id": "enmarcados-hoshi",
+   "nombre": "Enmarcados Hoshi",
+   "etiquetas": [
+    "Servicios",
+    "Dibujo",
+    "Fotografía"
+   ],
+   "secciones": [],
+   "zona": "San Pedro",
+   "direccion": "Av. Camacho 890",
+   "horario": {
+    "lunes": "09:30-19:30",
+    "martes": "09:30-19:30",
+    "miercoles": "09:30-19:30",
+    "jueves": "09:30-19:30",
+    "viernes": "09:30-19:30",
+    "sabado": "10:00-20:00",
+    "domingo": "cerrado"
+   },
+   "imagen": "assets/images/card-otro-12.png",
+   "descripcion": "Enmarcados Hoshi: Un espacio pensado para la comunidad otaku de La Paz: ambiente cálido, atención cercana y novedades cada semana.",
+   "servicios": [
+    {
+     "nombre": "Sesión de fotos",
+     "precio": 120,
+     "descripcion": "30 minutos, 10 fotos editadas."
+    },
+    {
+     "nombre": "Impresión de stickers",
+     "precio": 40,
+     "descripcion": "Hoja A5 con tu diseño."
+    },
+    {
+     "nombre": "Enmarcado de ilustraciones",
+     "precio": 70,
+     "descripcion": "Marco a medida."
+    }
+   ],
+   "eventosIds": [
+    "expo-otaku"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inicio | Anilogue</title>
+  <link rel="stylesheet" href="assets/css/estilos.css">
+  <!-- comun.js se carga primero porque define el objeto global AL con la cabecera, el pie, los menús y los guardados -->
+  <script src="assets/js/comun.js" defer></script>
+  <script src="assets/js/home.js" defer></script>
+</head>
+<body data-base="" data-pagina="inicio">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <!-- la cabecera la dibuja comun.js con el logo, el menú, el buscador y la sesión -->
+  <header class="site-header" data-componente="cabecera"></header>
+
+  <!-- carrusel de bienvenida cuyas diapositivas están en data/home.json -->
+    <section class="hero" aria-roledescription="carrusel" aria-label="Bienvenida" id="hero"></section>
+
+  <main id="contenido" class="main-content container">
+    <!-- filas de contenido definidas en data/home.json -->
+    <div class="stack" id="secciones"></div>
+  </main>
+
+  <!-- pie de página también lo dibuja comun.js -->
+  <footer class="site-footer" data-componente="pie"></footer>
+</body>
+</html>
