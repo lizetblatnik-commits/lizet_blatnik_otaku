@@ -1,6 +1,4 @@
-/* controla las páginas de tiendas, eventos, restaurantes, otros y buscar.
-   Lee data/{categoria}.json y dibuja las filas destacadas, los filtros,
-   el orden y los resultados*/
+/*listado js controla las paginas de tiendas eventos restaurantes otros y buscar lee data categoria json y dibuja las filas destacadas los filtros el orden y los resultados*/
 (async () => {
   const categoria = document.body.dataset.categoria;
   const contenedor = document.getElementById("listado");
@@ -15,7 +13,7 @@
     const categorias = esBusqueda ? AL.TIPOS : [categoria];
     const metas = await Promise.all(categorias.map(c => AL.datos(c)));
 
-    //en la búsqueda no hay metadatos propios, así que se arma un conjunto básico
+    //en la busqueda no hay metadatos propios asi que se arma un conjunto basico
     const meta = esBusqueda ? {
       titulo: "Resultados de búsqueda",
       subtitulo: consulta ? `Buscando «${consulta}»` : "Escribe algo en el buscador.",
@@ -24,7 +22,7 @@
       orden: [{ id: "nombre", texto: "De la A a la Z" }]
     } : metas[0];
 
-    //cada ítem recuerda su tipo para poder dibujar la tarjeta correcta.
+    //cada item recuerda su tipo para poder dibujar la tarjeta correcta
     let items = metas.flatMap((m, i) => m.items.map(it => ({ ...it, _tipo: categorias[i] })));
 
     if (esBusqueda) {
@@ -47,13 +45,14 @@
 
     const tipoDe = it => it._tipo || categoria;
 
-    /*estructura*/
+    /*estructura de la pagina*/
 
-    //gif junto al título
-    const espacioGif = esBusqueda ? "" : `
-      <div class="gif-titulo" role="img" aria-label="Animación de ${AL.esc(meta.titulo)}">
+    //imagen junto al titulo es assets images titulo categoria si el archivo no existe
+    //se ve el placeholder gris que queda debajo
+    const espacioImagen = esBusqueda ? "" : `
+      <div class="titulo-imagen" role="img" aria-label="Imagen de ${AL.esc(meta.titulo)}">
         <div class="placeholder"></div>
-        <img src="${AL.gif(categoria)}" alt="" onerror="this.remove()">
+        <img src="${AL.imagen("titulo-" + categoria)}" alt="" onerror="this.remove()">
       </div>`;
 
     const chipsFiltro = meta.filtros.map((f, i) => `
@@ -76,7 +75,7 @@
           <h1>${AL.esc(meta.titulo)}</h1>
           <p>${AL.esc(meta.subtitulo)}</p>
         </div>
-        ${espacioGif}
+        ${espacioImagen}
       </header>
 
       <div class="stack" id="destacados"></div>
@@ -108,7 +107,7 @@
         <div class="stack" id="resultado"></div>
       </section>`;
 
-    /*reutilizables*/
+    /*piezas reutilizables de resultados*/
 
     const pieVerMas = '<div class="seccion__pie"><button class="link-mas" type="button">Ver más</button></div>';
 
@@ -119,7 +118,7 @@
         ${pieVerMas}
       </section>`;
 
-    // Grilla de tarjetas de lugar con su botón "Ver más".
+    //grilla de tarjetas de lugar con su boton ver mas
     const grillaLugares = lista => `
       <div class="grid-cards">${lista.map(it => AL.tarjeta(it, tipoDe(it))).join("")}</div>
       ${pieVerMas}`;
@@ -130,7 +129,7 @@
         ${grillaLugares(lista)}
       </section>`;
 
-    // ver mas en grillas
+    //aplica ver mas a cada grilla los eventos muestran menos tarjetas por ser mas anchas
     const activarVerMas = raiz => {
       raiz.querySelectorAll(".grid-cards").forEach(grilla => {
         const cantidad = grilla.classList.contains("grid-eventos") ? AL.INICIAL.eventos : AL.INICIAL.todos;
@@ -138,12 +137,12 @@
       });
     };
 
-    /* criterios ordenar*/
+    /*criterios de orden*/
 
     const porNombre = (a, b) => a.nombre.localeCompare(b.nombre, "es");
     const porFecha = (a, b) => AL.fechaObj(a) - AL.fechaObj(b) || a.hora.localeCompare(b.hora);
 
-    //los criterios no desempatan por nombre para que el orden original se conserve.
+    //los criterios no desempatan por nombre para que el orden original se conserve
     const orden = {
       abierto: (a, b) => AL.estado(b).abierto - AL.estado(a).abierto,
       nombre: porNombre,
@@ -153,7 +152,7 @@
       gratis: (a, b) => a.precio - b.precio || porFecha(a, b)
     };
 
-    /* filas destacadas, se rehacen con el neuvo orden*/
+    /*filas destacadas como novedades o para fans de se vuelven a dibujar cada vez que cambia el orden*/
 
     function pintarDestacados() {
       document.getElementById("destacados").innerHTML = (meta.secciones || []).map((sec, n) => {
@@ -178,7 +177,7 @@
 
     /*resultados*/
 
-    // En la búsqueda los eventos van en su propia sección para conservar su formato horizontal
+    //en la busqueda los eventos van en su propia seccion para conservar su formato horizontal
     function pintarBusqueda(salida, lista) {
       const eventos = lista.filter(it => tipoDe(it) === "eventos").sort(porFecha);
       const lugares = lista.filter(it => tipoDe(it) !== "eventos").sort(porNombre);
@@ -190,7 +189,7 @@
       activarVerMas(salida);
     }
 
-    //en eventos se agrupa por cercanía de la fecha.
+    //en eventos se agrupa por cercania de la fecha
     function pintarEventos(salida, lista) {
       const dias = it => Math.round((AL.fechaObj(it) - hoy) / 864e5);
 
@@ -233,7 +232,7 @@
       }
     }
 
-    //dibuja los resultados según los filtros y el orden elegidos
+    //dibuja los resultados segun los filtros y el orden elegidos
     function pintar() {
       const lista = items.filter(it => {
         return !estadoUI.filtros.size || [...estadoUI.filtros].some(f => it.etiquetas.includes(f));
@@ -272,9 +271,9 @@
       }
     }
 
-    /*interaccion */
+    /*interaccion*/
 
-    // Sincroniza los chips, mostrando siempre los seleccionados aunque la lista esté plegada.
+    //sincroniza los chips mostrando siempre los seleccionados aunque la lista este plegada
     function sincronizar() {
       document.querySelectorAll("[data-filtro]").forEach(boton => {
         boton.setAttribute("aria-pressed", estadoUI.filtros.has(boton.dataset.filtro));

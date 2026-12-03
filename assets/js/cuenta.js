@@ -1,5 +1,4 @@
-/* controla perfil, guardados y ajustes
-   requieren una sesión iniciada.*/
+/*cuenta js controla mi perfil guardados colecciones y plan del finde y ajustes estas paginas requieren una sesion iniciada*/
 (async () => {
   const u = AL.usuario();
 
@@ -13,11 +12,12 @@
   const contenedor = document.getElementById("cuenta");
   const esc = AL.esc;
 
-  //temáticas que se ofrecen como chips cuando todavía no hay nada guardado
+  //tematicas que se ofrecen como chips cuando todavia no hay nada guardado
   const ETIQUETAS_BASE = ["Manga", "Cosplay", "Sanrio", "Papelería", "Figuras", "Torneo", "Ramen", "Clubes"];
-  const MAX_CHIPS = 12;
+  //cantidad de filtros visibles antes de pulsar ver mas filtros
+  const FILTROS_VISIBLES = 4;
 
-  //latral, en celu se muestra como un panel centrado
+  //menu lateral en movil se muestra como un panel centrado
   const enlacesMenu = [["perfil", "Mi perfil"], ["guardados", "Guardados"], ["ajustes", "Ajustes"]]
     .map(([id, texto]) => {
       const actual = pagina === id ? 'aria-current="page"' : "";
@@ -26,8 +26,7 @@
 
   document.querySelector("[data-menu-cuenta]").innerHTML = enlacesMenu.join("");
 
-  /*formulario en línea reutilizable para crear o renombrar una colección.
-     campo nombre de la coleccion  y los botones cancelar y crear*/
+  /*formulario en linea reutilizable para crear o renombrar una coleccion tiene el campo nombre de la coleccion y los botones cancelar y crear*/
   const formNombre = (valor, alAceptar, etiqueta = "Crear") => {
     const f = document.createElement("form");
     f.className = "nueva-form nueva-form--en-linea";
@@ -54,18 +53,28 @@
     return f;
   };
 
-  const chipsHTML = (lista, seleccion) => {
-    const botones = lista.map(t => `
-      <li>
+  const chipsHTML = (lista, seleccion, abierto = false) => {
+    //los filtros seleccionados siempre se ven aunque la lista este plegada
+    const botones = lista.map((t, i) => {
+      const oculto = i >= FILTROS_VISIBLES && !abierto && !seleccion.has(t) ? "hidden" : "";
+      return `
+      <li ${oculto}>
         <button type="button" class="chip" data-t="${esc(t)}" aria-pressed="${seleccion.has(t)}">${esc(t)}</button>
-      </li>`).join("");
+      </li>`;
+    }).join("");
 
-    return `<ul class="chips" aria-label="Filtrar por temática">${botones}</ul>`;
+    const extras = lista.length - FILTROS_VISIBLES;
+    const masFiltros = extras > 0 ? `
+      <li>
+        <button type="button" class="link" data-mas-filtros aria-expanded="${abierto}">${abierto ? "Ver menos filtros" : `Ver ${extras} filtros más`}</button>
+      </li>` : "";
+
+    return `<ul class="chips" aria-label="Filtrar por temática">${botones}${masFiltros}</ul>`;
   };
 
   const alternarChip = (conjunto, t) => conjunto.has(t) ? conjunto.delete(t) : conjunto.add(t);
 
-  /*perfil*/
+  /*mi perfil*/
 
   const MARCOS = [
     "var(--color-bg-avatar)",
@@ -203,7 +212,7 @@
     };
   }
 
-  /*guardados con dos vistas, olecciones y el contenido de una colección*/
+  /*guardados tiene dos vistas la lista de colecciones y el contenido de una coleccion*/
 
   async function guardados() {
     const colId = new URLSearchParams(location.search).get("col");
@@ -212,8 +221,9 @@
       AL.TIPOS.map(async t => [t, (await AL.datos(t)).items])
     ));
 
-    //tags activos del filtro de temáticas
+    //chips activos del filtro de tematicas
     const seleccion = new Set();
+    let filtrosAbiertos = false;
 
     const resolver = col => col.items
       .map(k => {
@@ -225,7 +235,7 @@
 
     const filtrar = lista => lista.filter(i => !seleccion.size || i.etiquetas.some(t => seleccion.has(t)));
 
-    //tags salen de las temáticas de lo que la persona guardó, de la más frecuente a la menos
+    //los chips salen de las tematicas de lo que la persona guardo de la mas frecuente a la menos
     const etiquetasDisponibles = () => {
       const cuenta = {};
 
@@ -236,10 +246,9 @@
       });
 
       const lista = Object.keys(cuenta)
-        .sort((a, b) => cuenta[b] - cuenta[a] || a.localeCompare(b, "es"))
-        .slice(0, MAX_CHIPS);
+        .sort((a, b) => cuenta[b] - cuenta[a] || a.localeCompare(b, "es"));
 
-      //Las temáticas seleccionadas  se mantienen visibles.
+      //las tematicas seleccionadas siempre se mantienen visibles
       seleccion.forEach(t => {
         if (!lista.includes(t)) {
           lista.push(t);
@@ -252,10 +261,10 @@
     const vista = () => {
       const cols = AL.colecciones();
       const col = cols.find(c => c.id === colId);
-      const chips = chipsHTML(etiquetasDisponibles(), seleccion);
+      const chips = chipsHTML(etiquetasDisponibles(), seleccion, filtrosAbiertos);
 
       if (!colId || !col) {
-        /* colecciones vista */
+        /*vista 1 lista de colecciones*/
         const tarjetas = cols
           .map(c => ({ c, n: filtrar(resolver(c)).length }))
           .filter(x => !seleccion.size || x.n);
@@ -284,7 +293,7 @@
           }));
         };
       } else {
-        /* una coleccion*/
+        /*vista 2 una coleccion con lugares en grilla y eventos en filas*/
         const its = filtrar(resolver(col));
         const lugares = its.filter(i => i._t !== "eventos");
         const eventos = its.filter(i => i._t === "eventos");
@@ -345,13 +354,20 @@
           vista();
         };
       });
+
+      contenedor.querySelectorAll("[data-mas-filtros]").forEach(boton => {
+        boton.onclick = () => {
+          filtrosAbiertos = !filtrosAbiertos;
+          vista();
+        };
+      });
     };
 
     document.addEventListener("guardados:cambio", vista);
     vista();
   }
 
-  /* ajustes*/
+  /*ajustes y privacidad*/
 
   function ajustes() {
     const cols = AL.colecciones();
@@ -361,7 +377,7 @@
       return `
         <button type="button" class="btn btn--col" data-i="${i}" aria-pressed="${publica}">
           <span>${esc(c.nombre)} · ${c.items.length}</span>
-          ${publica ? AL.ico("check", "icono--blanco") : ""}
+          ${publica ? AL.ico("check") : ""}
         </button>`;
     }).join("");
 
@@ -369,9 +385,9 @@
       <h1>Ajustes y privacidad</h1>
       <p>Marca con ✓ las colecciones que quieres hacer públicas.</p>
       <div class="ajustes-lista">${botones}</div>
-      <div class="toolbar">
-        <button class="btn" type="button" data-accion="salir">Cerrar sesión</button>
-        <button class="btn" type="button" id="del">Eliminar cuenta</button>
+      <div class="ajustes-acciones">
+        <button class="btn btn--ajuste" type="button" data-accion="salir">Cerrar sesión</button>
+        <button class="btn btn--ajuste" type="button" id="del">Eliminar cuenta</button>
       </div>`;
 
     contenedor.querySelectorAll("[data-i]").forEach(boton => {
@@ -384,7 +400,7 @@
     });
 
     document.getElementById("del").onclick = () => {
-      // Se usa el confirm nativo porque es suficiente para la maqueta.
+      //se usa el confirm nativo porque es suficiente para la maqueta
       if (!confirm("¿Seguro que quieres eliminar tu cuenta? Esta acción no se puede deshacer.")) {
         return;
       }

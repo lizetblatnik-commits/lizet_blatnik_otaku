@@ -1,10 +1,10 @@
-/*inicio de sesión y registro simulados con localStorage*/
+/*auth js inicio de sesion y registro simulados con localstorage en produccion esto se haria contra un backend*/
 (() => {
   const form = document.querySelector("main form");
   const msg = document.getElementById("msg");
   const pagina = document.body.dataset.pagina;
 
-  //rutas internas para evitar redirecciones hacia sitios externos
+  //solo se aceptan rutas internas para evitar redirecciones hacia sitios externos
   let siguiente = new URLSearchParams(location.search).get("next");
 
   if (!siguiente || !siguiente.startsWith("/") || siguiente.startsWith("//")) {
@@ -26,10 +26,10 @@
 
   const correoValido = v => /^\S+@\S+\.\S+$/.test(v);
 
-  //contraseñas se guardan 
+  //advertencia las contrasenas se guardan en claro y esto es solo para la maqueta
   const cuentasLocales = () => AL.leer("anilogue_cuentas", []);
 
-  //confeti desde el botón
+  //lanza el confeti desde el boton y espera un momento para que se vea antes de cambiar de pagina
   const terminar = () => {
     AL.confeti(form.querySelector("[type=submit]"));
     setTimeout(() => {

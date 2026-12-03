@@ -1,25 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;700&family=Grandstander:wght@500;700&family=Quicksand:wght@500;700&display=swap');
 
-/* =====================================================================
-   ANILOGUE estilos.css
-
-   Convención de variables
-   1. Las PRIMITIVAS siguen el formato --{grupo}-{valor}, por ejemplo
-      --pink-500, --space-16 o --radius-16.
-   2. Las SEMÁNTICAS siguen el formato --{rol}-{propiedad}, por ejemplo
-      --color-bg-page, --gap-section o --btn-padding-x.
-
-   Los componentes usan solo variables semánticas. Las primitivas
-   únicamente sirven para definir las semánticas.
-   ===================================================================== */
+/*anilogue estilos css convencion de variables 1 las primitivas siguen el formato grupo valor por ejemplo pink 500 space 16 o radius 16 2 las semanticas siguen el formato rol propiedad por ejemplo color bg page gap section o btn padding x los componentes usan solo variables semanticas las primitivas unicamente sirven para definir las semanticas*/
 
 :root {
-  /* ---------- 1. PRIMITIVAS (Figma) ---------- */
+  /*1 primitivas figma*/
 
-  /* Rosas */
-  --pink-50: #FFEAF2;
-  --pink-100: #FFD8E6;
-  --pink-200: #FFA6C1;
+  /*rosas*/
+  --pink-50: #FFF0F5;
+  --pink-100: #FFD7E3;
+  --pink-200: #FFACC5;
   --pink-300: #FF81A8;
   --pink-400: #FF5D8F;
   --pink-500: #DD4775;
@@ -28,18 +17,22 @@
   --pink-800: #771735;
   --pink-900: #550D23;
 
-  /* Morados */
-  --purple-100: #E6D1FF;
-  --purple-200: #D4B1FF;
-  --purple-300: #C391FF;
-  --purple-400: #B171FF;
+  /*morados*/
+  --purple-50: #F7F1FF;
+  --purple-100: #F6EEFF;
+  --purple-200: #EBDBFF;
+  --purple-300: #DEC2FF;
+  --purple-400: #D2ACFF;
   --purple-500: #9B5CE6;
   --purple-600: #8046C4;
   --purple-700: #6633A2;
   --purple-800: #4D2380;
   --purple-900: #37165E;
+  /*final del degradado de los botones morados del diseno*/
+  --purple-accent: #AC8BD3;
 
-  /* Cianes */
+  /*cianes*/
+  --cyan-50: #ECFCFF;
   --cyan-100: #C2F5FF;
   --cyan-200: #98EEFF;
   --cyan-300: #6EE7FF;
@@ -47,10 +40,10 @@
   --cyan-500: #30C0DD;
   --cyan-600: #1FA1BB;
   --cyan-700: #128299;
-  --cyan-800: #0A6377;
+  --cyan-800: #086577;
   --cyan-900: #024755;
 
-  /* Neutros */
+  /*neutros*/
   --white-100: #FFFFFF;
   --white-200: #FFF5F9;
   --white-300: #EDEDED;
@@ -58,11 +51,11 @@
   --white-500: #B8AEB3;
   --black-100: #121212;
 
-  /* Amarillos */
+  /*amarillos*/
   --yellow-300: #FFE94D;
   --yellow-500: #D9BE12;
 
-  /* Espaciado */
+  /*espaciado*/
   --space-8: 8px;
   --space-16: 16px;
   --space-24: 24px;
@@ -84,14 +77,13 @@
   --space-152: 152px;
   --space-160: 160px;
 
-  /* Radios */
+  /*radios*/
   --radius-8: 8px;
   --radius-16: 16px;
   --radius-24: 24px;
   --radius-full: 999px;
 
-  /* Tamaños de texto. Los valores 14 y 18 son nuevos y los valores 13 y 10
-     se conservan solo por compatibilidad con Figma, ya no se usan. */
+  /*tamanos de texto los valores 14 y 18 son nuevos y los valores 13 y 10 se conservan solo por compatibilidad con figma ya no se usan*/
   --font-size-61: 3.815rem;
   --font-size-49: 3.052rem;
   --font-size-39: 2.441rem;
@@ -104,47 +96,47 @@
   --font-size-13: .8rem;
   --font-size-10: .64rem;
 
-  /* Familias tipográficas */
+  /*familias tipograficas*/
   --font-family-display: "DynaPuff", system-ui, sans-serif;
   --font-family-ui: "Grandstander", system-ui, sans-serif;
   --font-family-body: "Quicksand", system-ui, sans-serif;
 
   --width-container: 1200px;
 
-  /* ---------- 2. SEMÁNTICAS ---------- */
+  /*2 semanticas*/
 
-  /* Superficies y texto */
-  --color-bg-page: var(--pink-100);
+  /*superficies y texto*/
+  --color-bg-page: var(--pink-50);
   --color-bg-surface: var(--white-100);
-  --color-bg-field: var(--pink-100);
-  --color-bg-avatar: var(--pink-50);
-  --color-bg-header: var(--pink-100);
+  --color-bg-field: var(--pink-50);
+  --color-bg-avatar: var(--pink-100);
+  --color-bg-header: var(--pink-50);
   --color-bg-footer: var(--purple-100);
   --color-bg-banner: var(--pink-700);
   --color-bg-soft-accent: var(--purple-100);
-  --color-bg-schedule: var(--pink-200);
+  --color-bg-schedule: var(--pink-100);
   --color-bg-date: var(--purple-800);
-  --color-bg-popover: var(--pink-100);
+  --color-bg-popover: var(--pink-50);
   --color-text-heading: var(--purple-900);
   --color-text-page-title: var(--pink-400);
   --color-text-body: var(--pink-800);
   --color-text-inverse: var(--white-100);
-  --color-border-header: var(--pink-700);
-  --color-border-card: var(--pink-400);
+  --color-border-header: var(--pink-500);
+  --color-border-card: var(--pink-200);
   --color-border-field: var(--pink-300);
   --color-focus: var(--purple-600);
   --color-error: var(--pink-600);
 
-  /* Galería. El fondo es un morado translúcido que deja ver la página desenfocada. */
+  /*galeria el fondo es un morado translucido que deja ver la pagina desenfocada*/
   --color-bg-gallery: rgb(55 22 94 / 45%);
   --gallery-blur: 18px;
 
-  /* Confeti */
+  /*confeti*/
   --confetti-cyan: var(--cyan-400);
   --confetti-yellow: var(--yellow-300);
   --confetti-pink: var(--pink-400);
 
-  /* Escala tipográfica semántica */
+  /*escala tipografica semantica*/
   --text-page-title: var(--font-size-49);
   --text-section-title: var(--font-size-31);
   --text-card-title: var(--font-size-20);
@@ -152,17 +144,16 @@
   --text-body: var(--font-size-16);
   --text-small: var(--font-size-14);
 
-  /* Chips y etiquetas */
+  /*chips y etiquetas*/
   --chip-bg: var(--purple-100);
   --chip-bg-hover: var(--purple-200);
-  --chip-bg-selected: var(--purple-300);
+  --chip-bg-selected: var(--purple-200);
   --chip-text: var(--purple-900);
   --chip-border: var(--purple-800);
   --chip-padding-x: var(--space-16);
   --chip-padding-y: 4px;
 
-  /* Espaciado semántico. El ritmo es 8 dentro de tarjetas, 16 entre chips,
-     24 entre título y contenido o entre tarjetas, y 48 entre secciones. */
+  /*espaciado semantico el ritmo es 8 dentro de tarjetas 16 entre chips 24 entre titulo y contenido o entre tarjetas y 48 entre secciones*/
   --gap-nav: var(--space-16);
   --gap-section: var(--space-48);
   --gap-section-title: var(--space-24);
@@ -173,20 +164,20 @@
   --padding-page-top: var(--space-48);
   --padding-page-bottom: var(--space-64);
   --padding-card: var(--space-16);
-  --padding-header-y: var(--space-16);
+  --padding-header-y: var(--space-32);
   --hero-height: clamp(180px, 29.4vw, 520px);
 
-  /* Espacios para GIF junto a los títulos. Todos miden exactamente lo mismo. */
-  --gif-title-width: 58%;
-  --gif-title-height: var(--space-128);
-  --gif-title-height-mobile: 80px;
+  /*espacios para imagen junto a los titulos todos miden exactamente lo mismo*/
+  --titulo-imagen-width: 58%;
+  --titulo-imagen-height: var(--space-128);
+  --titulo-imagen-height-mobile: 80px;
 
-  /* Menús desplegables y popovers */
+  /*menus desplegables y popovers*/
   --dropdown-min-width: 280px;
   --dropdown-item-padding: 12px var(--space-24);
   --popover-width: 360px;
 
-  /* Botones */
+  /*botones*/
   --btn-padding-x: var(--space-16);
   --btn-padding-y: var(--space-8);
   --btn-radius: var(--radius-16);
@@ -203,7 +194,7 @@
   --btn-primary-bg-hover: var(--pink-500);
   --btn-primary-bg-active: var(--pink-600);
   --btn-primary-text: var(--white-100);
-  --btn-accent-bg: linear-gradient(var(--purple-200), var(--purple-400));
+  --btn-accent-bg: linear-gradient(var(--purple-200), var(--purple-accent));
   --btn-accent-bg-hover: linear-gradient(var(--purple-300), var(--purple-500));
   --btn-accent-bg-active: var(--purple-400);
   --btn-accent-text: var(--purple-900);
@@ -213,7 +204,7 @@
   --btn-disabled-text: var(--white-500);
 }
 
-/* ===== Reset y base ===== */
+/*reset y base*/
 
 *,
 *::before,
@@ -280,14 +271,14 @@ h3 {
   padding-block: var(--padding-page-top) var(--padding-page-bottom);
 }
 
-/* Apila bloques con la separación estándar entre secciones. */
+/*apila bloques con la separacion estandar entre secciones*/
 .stack {
   display: flex;
   flex-direction: column;
   gap: var(--gap-section);
 }
 
-/* Un apilado vacío no debe sumar otro espacio entre secciones. */
+/*un apilado vacio no debe sumar otro espacio entre secciones*/
 .stack:empty {
   display: none;
 }
@@ -332,7 +323,7 @@ h3 {
   clip: rect(0 0 0 0);
 }
 
-/* Placeholder estilo wireframe, una caja gris con una X. */
+/*placeholder estilo wireframe una caja gris con una x*/
 .placeholder {
   width: 100%;
   height: 100%;
@@ -342,9 +333,7 @@ h3 {
     var(--white-300);
 }
 
-/* ===== Botones =====
-   Cada variante reasigna las variables locales --_bg, --_hover, --_active,
-   --_text y --_border. Así los estados se escriben una sola vez. */
+/*botones cada variante reasigna las variables locales bg hover active text y border asi los estados se escriben una sola vez*/
 
 .btn {
   --_bg: var(--btn-secondary-bg);
@@ -390,7 +379,7 @@ h3 {
   transform: none;
 }
 
-/* Variantes sin borde, como los enlaces de sesión del header. */
+/*variantes sin borde como los enlaces de sesion del header*/
 .btn--plain {
   --_border: transparent;
 }
@@ -421,21 +410,57 @@ h3 {
   box-shadow: none;
 }
 
-/* Píldoras de navegación. Estados disponibles son normal, hover, pulsado, foco y página actual. */
+/*pildoras de navegacion estados disponibles son normal hover pulsado foco y pagina actual en hover pulsado y pagina actual pasan a morado segun el diseno la base inferior es una sombra solida desplazada asi sigue la curva de la pildora y se une sin cortes*/
 .btn--nav {
-  padding: var(--space-8) var(--space-16);
+  --_bg: var(--pink-200);
+  --_hover: var(--purple-400);
+  --_active: var(--purple-400);
+  --_text: var(--pink-800);
+  --_base: var(--pink-800);
+  padding: var(--space-8) var(--space-24);
+  margin-bottom: 4px;
+  border: 0;
   border-radius: var(--radius-full);
+  box-shadow: 0 4px 0 var(--_base);
   font-family: var(--font-family-ui);
-  font-size: var(--text-lead);
-  font-weight: 500;
+  font-size: var(--text-body);
+  font-weight: 700;
 }
 
-/* Los iconos del header van sin fondo y en dos tonos. */
+.btn--nav:hover,
+.btn--nav:active {
+  --_base: var(--purple-900);
+  color: var(--purple-900);
+  box-shadow: 0 4px 0 var(--_base);
+}
+
+.btn--nav:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--_base);
+}
+
+/*los iconos del header van sin fondo y en dos tonos cada boton tiene la version rosa y la morada*/
 .btn--nav .icono {
-  width: 22px;
-  height: 22px;
+  width: 16px;
+  height: 16px;
   background: none;
   padding: 0;
+}
+
+.btn--nav .icono--resalte {
+  display: none;
+}
+
+.btn--nav:hover .icono--base,
+.btn--nav:active .icono--base,
+.btn--nav[aria-current="page"] .icono--base {
+  display: none;
+}
+
+.btn--nav:hover .icono--resalte,
+.btn--nav:active .icono--resalte,
+.btn--nav[aria-current="page"] .icono--resalte {
+  display: block;
 }
 
 .btn--nav:focus-visible {
@@ -444,12 +469,14 @@ h3 {
 }
 
 .btn--nav[aria-current="page"] {
-  --_bg: var(--btn-nav-selected-bg);
-  --_hover: var(--purple-600);
-  --_active: var(--purple-700);
+  --_bg: var(--purple-400);
+  --_hover: var(--purple-300);
+  --_active: var(--purple-300);
+  --_text: var(--purple-900);
+  --_base: var(--purple-900);
 }
 
-/* Estado guardado en morado. El icono cambia a su versión morada desde JavaScript. */
+/*estado guardado en morado el icono cambia a su version morada desde javascript*/
 .btn[aria-pressed="true"]:not(.btn--col) {
   --_bg: linear-gradient(var(--purple-200), var(--purple-300));
   --_hover: linear-gradient(var(--purple-300), var(--purple-400));
@@ -488,20 +515,22 @@ h3 {
   color: var(--pink-500);
 }
 
-/* ===== Cabecera ===== */
+/*cabecera*/
 
 .site-header {
   background: var(--color-bg-header);
-  border-bottom: 3px solid var(--color-border-header);
+  border-bottom: 2px solid var(--color-border-header);
   position: sticky;
   top: 0;
   z-index: 40;
 }
 
 .site-header__inner {
+  max-width: 1440px;
+  padding-inline: var(--space-48);
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   gap: var(--gap-nav);
   padding-block: var(--padding-header-y);
 }
@@ -527,7 +556,7 @@ h3 {
   vertical-align: middle;
 }
 
-/* Versión de una sola tinta que se usa en el pie. */
+/*version de una sola tinta que se usa en el pie*/
 .logo--mono,
 .logo--mono b {
   color: var(--purple-900);
@@ -537,11 +566,15 @@ h3 {
   font-size: var(--font-size-61);
 }
 
-/* imagen del logo en la cabecera y en el pie. */
+/*imagen del logo en la cabecera y en el pie*/
 .logo__img {
   display: block;
-  height: 2.4rem;
+  height: 2.5rem;
   width: auto;
+}
+
+.site-header .logo__img {
+  height: 3.25rem;
 }
 
 .logo--grande .logo__img {
@@ -549,7 +582,7 @@ h3 {
 }
 
 .main-nav {
-  margin-inline: 0;
+  margin-left: var(--space-32);
 }
 
 .main-nav__list {
@@ -560,8 +593,9 @@ h3 {
 .search {
   display: flex;
   align-items: center;
-  background: var(--white-200);
-  border: 1px solid var(--color-border-field);
+  margin-left: auto;
+  background: var(--color-bg-header);
+  border: 1px solid var(--pink-800);
   border-radius: var(--radius-full);
   padding-inline: var(--space-16);
   min-width: 0;
@@ -571,10 +605,10 @@ h3 {
   border: 0;
   background: none;
   font: 700 var(--text-body) var(--font-family-ui);
-  color: var(--pink-500);
+  color: var(--pink-800);
   width: 10rem;
   min-width: 0;
-  padding: var(--space-8) 0;
+  padding: 10px 0;
   outline: 0;
 }
 
@@ -584,12 +618,12 @@ h3 {
 }
 
 .search input::placeholder {
-  color: var(--pink-500);
+  color: var(--pink-300);
   opacity: 1;
 }
 
 .search:hover {
-  border-color: var(--pink-400);
+  border-color: var(--purple-900);
 }
 
 .search button .icono {
@@ -607,13 +641,8 @@ h3 {
   display: flex;
 }
 
-.auth-links {
-  display: flex;
-  gap: var(--space-8);
-}
-
-/* Los botones de sesión llevan un borde rosa suave como en el diseño. */
-.auth-links .btn {
+/*los botones de sesion llevan un borde rosa suave como en el diseno*/
+.dropdown__fila .btn--plain {
   --_border: var(--pink-200);
 }
 
@@ -630,17 +659,24 @@ h3 {
   flex: none;
 }
 
-/* En el header el avatar sin foto no lleva fondo, solo el marco. */
+/*en el header el avatar sin foto no lleva fondo solo el marco*/
 .site-header .avatar {
-  background: transparent;
+  width: 40px;
+  height: 40px;
+  background: var(--color-bg-avatar);
   transition: box-shadow .15s;
+}
+
+.site-header .avatar .icono {
+  width: 24px;
+  height: 24px;
 }
 
 .site-header .avatar:hover {
   box-shadow: 0 0 0 3px var(--pink-300);
 }
 
-/* Con el menú desplegado el avatar se marca en morado. */
+/*con el menu desplegado el avatar se marca en morado*/
 .site-header .avatar[aria-expanded="true"] {
   box-shadow: 0 0 0 3px var(--purple-500);
 }
@@ -650,8 +686,7 @@ h3 {
   height: 28px;
 }
 
-/* ===== Menús desplegables =====
-   Funcionan con [data-dropdown-toggle="id"] y un panel #id[data-dropdown]. */
+/*menus desplegables funcionan con data dropdown toggle id y un panel id data dropdown*/
 
 .dropdown {
   position: relative;
@@ -724,8 +759,20 @@ h3 {
   display: none;
 }
 
-/* ===== Hero y carrusel =====
-   Ocupa todo el ancho y queda pegado al header. */
+/*menu de tres puntos con los botones de iniciar sesion y crear cuenta*/
+.site-header .menu-sesion .avatar {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  background: none;
+}
+
+.site-header .menu-sesion .avatar .icono {
+  width: 32px;
+  height: 32px;
+}
+
+/*hero y carrusel ocupa todo el ancho y queda pegado al header*/
 
 .hero {
   position: relative;
@@ -758,7 +805,8 @@ h3 {
   left: 8.5%;
   top: 20%;
   width: 42.6%;
-  background: var(--pink-100);
+  background: var(--pink-50);
+  border: 2px solid var(--pink-500);
   border-radius: var(--radius-16);
   padding: 2.2% 3%;
   display: flex;
@@ -769,7 +817,7 @@ h3 {
 
 .hero__logo {
   display: block;
-  width: 65%;
+  width: 85%;
   height: auto;
 }
 
@@ -791,20 +839,27 @@ h3 {
 }
 
 .hero__dots button {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   border-radius: 50%;
-  border: 1.5px solid var(--black-100);
-  background: var(--white-100);
+  border: 2px solid var(--purple-900);
+  background: var(--pink-50);
+  box-shadow: 0 0 0 2px var(--pink-50);
   cursor: pointer;
   padding: 0;
+  transition: background .15s, transform .15s;
+}
+
+.hero__dots button:hover {
+  background: var(--purple-300);
 }
 
 .hero__dots button[aria-current="true"] {
-  background: var(--black-100);
+  background: var(--pink-400);
+  transform: scale(1.25);
 }
 
-/* ===== Títulos de página con espacio para GIF ===== */
+/*titulos de pagina con espacio para imagen*/
 
 .page-title {
   display: flex;
@@ -813,9 +868,9 @@ h3 {
   gap: var(--space-32);
 }
 
-/* Con GIF, la fila mide siempre lo mismo en todas las páginas. */
-.page-title:has(.gif-titulo) {
-  min-height: var(--gif-title-height);
+/*con imagen la fila mide siempre lo mismo en todas las paginas*/
+.page-title:has(.titulo-imagen) {
+  min-height: var(--titulo-imagen-height);
 }
 
 .page-title h1 {
@@ -833,17 +888,17 @@ h3 {
   color: var(--color-text-heading);
 }
 
-/* El tamaño es fijo y no se encoge, así todos los placeholders son idénticos. */
-.gif-titulo {
+/*el tamano es fijo y no se encoge asi todos los placeholders son identicos*/
+.titulo-imagen {
   position: relative;
-  flex: 0 0 var(--gif-title-width);
-  width: var(--gif-title-width);
-  height: var(--gif-title-height);
+  flex: 0 0 var(--titulo-imagen-width);
+  width: var(--titulo-imagen-width);
+  height: var(--titulo-imagen-height);
   border-radius: var(--radius-8);
   overflow: hidden;
 }
 
-.gif-titulo img {
+.titulo-imagen img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -852,7 +907,7 @@ h3 {
   object-position: center;
 }
 
-/* ===== Secciones, chips y barra de filtros ===== */
+/*secciones chips y barra de filtros*/
 
 .seccion {
   display: flex;
@@ -901,10 +956,10 @@ button.chip:hover {
 }
 
 button.chip:active {
-  background: var(--chip-bg-selected);
+  background: var(--purple-300);
 }
 
-/* El chip seleccionado engrosa el borde con una sombra interior para no mover el texto. */
+/*el chip seleccionado engrosa el borde con una sombra interior para no mover el texto*/
 button.chip[aria-pressed="true"] {
   background: var(--chip-bg-selected);
   box-shadow: inset 0 0 0 1px var(--chip-border);
@@ -951,7 +1006,7 @@ button.chip[aria-pressed="true"] {
   cursor: pointer;
 }
 
-/* ===== Tarjetas ===== */
+/*tarjetas*/
 
 .card {
   background: var(--color-bg-surface);
@@ -982,8 +1037,7 @@ button.chip[aria-pressed="true"] {
   flex: 1;
 }
 
-/* Las etiquetas de una tarjeta ocupan una sola fila. Las que no caben se ocultan completas
-   y se pueden ver todas en la ficha de detalle. Así todas las tarjetas miden lo mismo. */
+/*las etiquetas de una tarjeta ocupan una sola fila las que no caben se ocultan completas y se pueden ver todas en la ficha de detalle asi todas las tarjetas miden lo mismo*/
 .card--lugar .chips {
   max-height: calc(var(--text-small) * 1.5 + var(--chip-padding-y) * 2 + 2px);
   overflow: hidden;
@@ -1002,7 +1056,7 @@ button.chip[aria-pressed="true"] {
   color: var(--purple-900);
 }
 
-/* Punto de color que indica si el lugar está abierto o cerrado. */
+/*punto de color que indica si el lugar esta abierto o cerrado*/
 .estado::before {
   content: "";
   width: 10px;
@@ -1016,7 +1070,7 @@ button.chip[aria-pressed="true"] {
   background: var(--cyan-500);
 }
 
-/* Los dos botones comparten el ancho a partes iguales y nunca saltan de línea. */
+/*los dos botones comparten el ancho a partes iguales y nunca saltan de linea*/
 .card__acciones {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1042,7 +1096,7 @@ button.chip[aria-pressed="true"] {
   text-overflow: ellipsis;
 }
 
-/* Las tarjetas de evento mantienen su propio formato horizontal. */
+/*las tarjetas de evento mantienen su propio formato horizontal*/
 .card--evento {
   flex-direction: row;
   align-items: center;
@@ -1061,7 +1115,7 @@ button.chip[aria-pressed="true"] {
   gap: 2px;
 }
 
-/* En eventos los botones van en fila con su ancho natural y sin romperse. */
+/*en eventos los botones van en fila con su ancho natural y sin romperse*/
 .card--evento .card__acciones {
   display: flex;
   flex-wrap: nowrap;
@@ -1095,7 +1149,7 @@ button.chip[aria-pressed="true"] {
   font-size: var(--text-small);
 }
 
-/* ===== Ficha de detalle ===== */
+/*ficha de detalle*/
 
 .detalle {
   display: flex;
@@ -1160,7 +1214,7 @@ button.chip[aria-pressed="true"] {
   text-align: center;
 }
 
-.gif-afinidad {
+.afinidad-imagen {
   position: relative;
   height: 130px;
   border-radius: var(--radius-8);
@@ -1169,17 +1223,17 @@ button.chip[aria-pressed="true"] {
   place-items: center;
 }
 
-.gif-afinidad > .placeholder,
-.gif-afinidad > img {
+.afinidad-imagen > .placeholder,
+.afinidad-imagen > img {
   position: absolute;
   inset: 0;
 }
 
-.gif-afinidad > img {
+.afinidad-imagen > img {
   object-fit: cover;
 }
 
-.gif-afinidad__txt {
+.afinidad-imagen__txt {
   position: relative;
   font: 700 var(--text-body) var(--font-family-ui);
   padding: var(--space-8) var(--space-24);
@@ -1189,12 +1243,12 @@ button.chip[aria-pressed="true"] {
   box-shadow: var(--btn-shadow);
 }
 
-.gif-afinidad[data-nivel="ideal"] .gif-afinidad__txt {
+.afinidad-imagen[data-nivel="ideal"] .afinidad-imagen__txt {
   background: var(--pink-400);
   color: var(--white-100);
 }
 
-.gif-afinidad[data-nivel="no"] .gif-afinidad__txt {
+.afinidad-imagen[data-nivel="no"] .afinidad-imagen__txt {
   background: var(--white-400);
   color: var(--black-100);
 }
@@ -1243,6 +1297,8 @@ button.chip[aria-pressed="true"] {
   align-items: center;
   gap: var(--space-16);
   background: var(--color-bg-soft-accent);
+  border: 1px solid var(--purple-700);
+  border-bottom-width: 5px;
   border-radius: var(--radius-16);
   padding: var(--space-8) var(--space-16) var(--space-8) var(--space-8);
 }
@@ -1287,12 +1343,12 @@ button.chip[aria-pressed="true"] {
   color: var(--purple-900);
 }
 
-/* ===== Formularios y autenticación ===== */
+/*formularios y autenticacion*/
 
 .card-form {
   background: var(--white-100);
   border-radius: var(--radius-16);
-  box-shadow: 5px 5px 0 var(--pink-400);
+  box-shadow: 5px 5px 0 var(--pink-200);
   padding: var(--space-24);
   display: flex;
   flex-direction: column;
@@ -1382,12 +1438,16 @@ body.auth .main-content {
   text-align: center;
 }
 
+.auth-card #form-login .form-msg:empty {
+  display: none;
+}
+
 .auth-card .aux {
   font-size: var(--text-small);
   text-align: center;
 }
 
-/* ===== Cuenta (perfil, guardados y ajustes) ===== */
+/*cuenta perfil guardados y ajustes*/
 
 .cuenta {
   display: grid;
@@ -1405,9 +1465,9 @@ body.auth .main-content {
 .cuenta__menu a {
   padding: var(--space-8) var(--space-16);
   background: var(--white-100);
-  border: 1px solid var(--pink-200);
+  border: 1px solid var(--pink-100);
   border-top-width: 0;
-  color: var(--pink-400);
+  color: var(--pink-800);
   font: 700 var(--text-body) var(--font-family-ui);
   text-decoration: none;
 }
@@ -1421,9 +1481,9 @@ body.auth .main-content {
 }
 
 .cuenta__menu a[aria-current="page"] {
-  background: var(--pink-400);
-  color: var(--white-100);
-  border-color: var(--pink-400);
+  background: var(--pink-100);
+  color: var(--pink-800);
+  border-color: var(--pink-100);
 }
 
 .cuenta__contenido > #slot:empty,
@@ -1474,7 +1534,7 @@ body.auth .main-content {
 
 .col-card {
   background: var(--color-bg-soft-accent);
-  border: 1px solid var(--pink-400);
+  border: 1px solid var(--pink-200);
   border-bottom-width: 4px;
   border-radius: var(--radius-16);
   min-height: 150px;
@@ -1525,9 +1585,15 @@ body.auth .main-content {
 }
 
 .ajustes-lista .btn--col {
+  --_bg: var(--pink-200);
+  --_hover: var(--pink-300);
+  --_active: var(--pink-300);
+  --_text: var(--pink-800);
   justify-content: space-between;
-  padding: var(--space-16) var(--space-24);
-  font-size: var(--text-body);
+  padding: var(--space-8) var(--space-16);
+  border-radius: var(--radius-16);
+  box-shadow: none;
+  font-size: var(--text-small);
 }
 
 .ajustes-lista .icono {
@@ -1535,8 +1601,26 @@ body.auth .main-content {
   height: 28px;
 }
 
-/* ===== Popover de guardar =====
-   Se posiciona junto al botón que lo abre. El lado y la flecha los calcula JavaScript. */
+.ajustes-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+/*botones pequenos de ajustes con degradado blanco a rosa y borde suave*/
+.btn--ajuste {
+  --_bg: linear-gradient(var(--white-100), var(--pink-100));
+  --_hover: linear-gradient(var(--pink-50), var(--pink-200));
+  --_active: var(--pink-200);
+  --_text: var(--pink-800);
+  --_border: var(--pink-200);
+  padding: 6px var(--space-16);
+  border-radius: var(--radius-8);
+  font-size: var(--text-small);
+  box-shadow: 0 0 6px rgb(255 172 197 / 70%);
+}
+
+/*popover de guardar se posiciona junto al boton que lo abre el lado y la flecha los calcula javascript*/
 
 .popover {
   position: absolute;
@@ -1562,7 +1646,7 @@ body.auth .main-content {
   font-size: var(--text-body);
 }
 
-/* Flecha que apunta al botón de guardar. */
+/*flecha que apunta al boton de guardar*/
 .popover::before {
   content: "";
   position: absolute;
@@ -1637,7 +1721,7 @@ body.auth .main-content {
   color: var(--pink-800);
 }
 
-/* ===== Utilidades de componentes ===== */
+/*utilidades de componentes*/
 
 .btn--entre {
   justify-content: space-between;
@@ -1658,8 +1742,7 @@ body.auth .main-content {
   justify-content: flex-start;
 }
 
-/* ===== Galería de imágenes =====
-   El diálogo es translúcido y desenfoca la página que queda detrás. */
+/*galeria de imagenes el dialogo es translucido y desenfoca la pagina que queda detras*/
 
 dialog.galeria-dlg {
   width: 100vw;
@@ -1710,7 +1793,7 @@ dialog.galeria-dlg[open] {
   justify-self: start;
 }
 
-/* El contador usa el mismo estilo que los chips del sitio. */
+/*el contador usa el mismo estilo que los chips del sitio*/
 .galeria__contador {
   background: var(--chip-bg);
   color: var(--chip-text);
@@ -1728,7 +1811,7 @@ dialog.galeria-dlg[open] {
   min-height: 0;
 }
 
-/* Las flechas son botones circulares con el mismo estilo que los botones secundarios. */
+/*las flechas son botones circulares con el mismo estilo que los botones secundarios*/
 .galeria__flecha {
   width: 56px;
   height: 56px;
@@ -1802,8 +1885,7 @@ dialog.galeria-dlg[open] {
   opacity: 1;
 }
 
-/* ===== Confeti =====
-   Se crea desde JavaScript cuando se guarda algo o se completa una acción principal. */
+/*confeti se crea desde javascript cuando se guarda algo o se completa una accion principal*/
 
 .confeti {
   position: fixed;
@@ -1820,10 +1902,11 @@ dialog.galeria-dlg[open] {
   border-radius: 2px;
 }
 
-/* ===== Pie de página ===== */
+/*pie de pagina*/
 
 .site-footer {
   background: var(--color-bg-footer);
+  border-top: 2px solid var(--purple-900);
   padding-block: var(--space-48);
 }
 
@@ -1856,15 +1939,15 @@ dialog.galeria-dlg[open] {
   font-size: var(--text-small);
 }
 
-/* ===== Responsive ===== */
+/*responsive*/
 
 @media (max-width: 1100px) {
   :root {
-    --gif-title-width: 48%;
+    --titulo-imagen-width: 48%;
   }
 }
 
-/* En pantallas medianas la cabecera se compacta para que el buscador no se encoja. */
+/*en pantallas medianas la cabecera se compacta para que el buscador no se encoja*/
 @media (max-width: 1300px) {
   :root {
     --gap-nav: var(--space-8);
@@ -1884,10 +1967,22 @@ dialog.galeria-dlg[open] {
   }
 }
 
-/* Por debajo de 1120px el menú principal pasa al menú desplegable. */
+/*por debajo de 1120px el menu principal pasa al menu desplegable*/
 @media (max-width: 1120px) {
+  :root {
+    --padding-header-y: var(--space-24);
+  }
+
+  .site-header__inner {
+    padding-inline: var(--space-32);
+  }
+
+  .site-header .logo__img {
+    height: 2.5rem;
+  }
+
   .main-nav,
-  .auth-links {
+  .menu-sesion {
     display: none;
   }
 
@@ -1917,6 +2012,57 @@ dialog.galeria-dlg[open] {
 }
 
 @media (max-width: 900px) {
+  /*las imagenes de afinidad se ven completas sin recortar*/
+  .afinidad-imagen {
+    height: auto;
+    aspect-ratio: 1600 / 260;
+  }
+
+  .afinidad-imagen > img {
+    object-fit: contain;
+  }
+
+  /*el contenido de las secciones de usuario queda centrado y los subtitulos conservan su alineacion*/
+  .cuenta__contenido {
+    align-items: center;
+  }
+
+  .cuenta__contenido > h1,
+  .cuenta__contenido > h2,
+  .cuenta__contenido > .col-cab {
+    align-self: stretch;
+  }
+
+  .cuenta__contenido > .chips {
+    justify-content: center;
+  }
+
+  .cuenta__contenido .colecciones,
+  .cuenta__contenido .ajustes-lista,
+  .cuenta__contenido .card-form--perfil {
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .cuenta__contenido .colecciones {
+    grid-template-columns: 1fr;
+  }
+
+  .cuenta__contenido .toolbar {
+    justify-content: center;
+  }
+
+  .perfil-cab {
+    flex-direction: column;
+    width: 100%;
+    max-width: 440px;
+  }
+
+  .perfil-cab__btns {
+    width: 100%;
+    align-items: stretch;
+  }
+
   :root {
     --padding-page-x: var(--space-16);
     --padding-page-top: var(--space-32);
@@ -1928,22 +2074,22 @@ dialog.galeria-dlg[open] {
     --text-section-title: var(--font-size-25);
   }
 
-  /* El GIF pasa debajo del título, más pequeño y recortado hacia el centro. */
+  /*la imagen pasa debajo del titulo mas pequeno y recortado hacia el centro*/
   .page-title {
     flex-direction: column;
     align-items: stretch;
     gap: var(--space-16);
   }
 
-  .page-title:has(.gif-titulo) {
+  .page-title:has(.titulo-imagen) {
     min-height: 0;
   }
 
-  .gif-titulo {
+  .titulo-imagen {
     flex: none;
     width: 100%;
     max-width: 480px;
-    height: var(--gif-title-height-mobile);
+    height: var(--titulo-imagen-height-mobile);
   }
 
   .mapa {
@@ -1961,7 +2107,7 @@ dialog.galeria-dlg[open] {
     gap: var(--space-24);
   }
 
-  /* La marca se deshace para ordenar logo, texto y copyright en una sola columna. */
+  /*la marca se deshace para ordenar logo texto y copyright en una sola columna*/
   .site-footer__marca {
     display: contents;
   }
@@ -2028,7 +2174,7 @@ dialog.galeria-dlg[open] {
   }
 }
 
-/* En teléfonos el recuadro del hero se reduce y mantiene la composición del escritorio. */
+/*en telefonos el recuadro del hero se reduce y mantiene la composicion del escritorio*/
 @media (max-width: 600px) {
   .hero__card {
     left: 6%;
@@ -2039,12 +2185,12 @@ dialog.galeria-dlg[open] {
   }
 
   .hero__logo {
-    width: 55%;
+    width: 90%;
   }
 
   .hero__card p {
     margin-top: 4px;
-    font-size: .55rem;
+    font-size: .5rem;
     line-height: 1.3;
   }
 }
@@ -2054,8 +2200,46 @@ dialog.galeria-dlg[open] {
     font-size: var(--font-size-25);
   }
 
-  .logo__img {
+  :root {
+    --padding-header-y: var(--space-16);
+  }
+
+  .site-header__inner {
+    padding-inline: var(--space-16);
+    gap: var(--space-8);
+  }
+
+  .site-header .logo__img {
     height: 1.9rem;
+  }
+
+  /*icono de usuario mas pequeno en el header movil*/
+  .site-header .avatar {
+    width: 32px;
+    height: 32px;
+    border-width: 2px;
+  }
+
+  .site-header .avatar .icono {
+    width: 18px;
+    height: 18px;
+  }
+
+  .site-header .menu-movil .avatar {
+    width: 24px;
+    height: 24px;
+    border: 0;
+  }
+
+  .site-header .menu-movil .avatar .icono {
+    width: 24px;
+    height: 24px;
+  }
+
+  /*las tarjetas dejan un ligero margen a los costados*/
+  .grid-cards:not(.grid-eventos) {
+    width: calc(100% - var(--space-32));
+    margin-inline: auto;
   }
 
   .search input {
@@ -2064,10 +2248,6 @@ dialog.galeria-dlg[open] {
 
   .grid-cards {
     grid-template-columns: 1fr;
-  }
-
-  .gif-afinidad {
-    height: 90px;
   }
 
   .galeria {

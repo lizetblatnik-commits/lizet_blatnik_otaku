@@ -1,7 +1,4 @@
-/*
-   controla la página de inicio. Dibuja el carrusel y las filas de
-   contenido definidas en data/home.json.
-*/
+/*home js controla la pagina de inicio dibuja el carrusel y las filas de contenido definidas en data home json*/
 (async () => {
   const hero = document.getElementById("hero");
   const contenedor = document.getElementById("secciones");
@@ -9,8 +6,7 @@
   try {
     const home = await AL.datos("home");
 
-    /*carrusel*/
-     
+    /*carrusel cada slide muestra una imagen de fondo y una tarjeta a la izquierda con el logo y un texto que rota avanza solo cada 5 segundos y no se detiene nunca los puntos las flechas del teclado y el deslizamiento tactil permiten navegar a mano y el reloj se reinicia despues de cada cambio manual*/
 
     const INTERVALO = 5000;
 
@@ -65,7 +61,7 @@
       }
     };
 
-    //cambio manual. Después de navegar el reloj vuelve a contar desde cero
+    //cambio manual despues de navegar el reloj vuelve a contar desde cero
     const navegar = n => {
       ir(n);
       iniciar();
@@ -75,7 +71,7 @@
       d.onclick = () => navegar(i);
     });
 
-    //no avanza mientras la pestaña está oculta
+    //no avanza mientras la pestana esta oculta
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) {
         detener();
@@ -93,7 +89,7 @@
       }
     });
 
-    //deslizamiento táctil con umbral de 40 píxeles
+    //deslizamiento tactil con umbral de 40 pixeles
     let inicioX = null;
 
     hero.addEventListener("touchstart", e => {
@@ -114,7 +110,7 @@
     ir(0);
     iniciar();
 
-    /*filas de contenidof*/
+    /*filas de contenido*/
 
     const categorias = [...new Set(home.secciones.map(s => s.categoria))];
     const datos = Object.fromEntries(await Promise.all(
@@ -132,14 +128,14 @@
       let lista;
 
       if (s.modo === "finde") {
-        //este fin de semana" toma el sábado y el domingo próximos
+        //este fin de semana toma el sabado y el domingo proximos
         const [sabado, domingo] = AL.finDeSemana();
         lista = items.filter(e => {
           const f = AL.fechaObj(e);
           return f >= sabado && f <= domingo && f >= hoy;
         });
 
-        //si no hay eventos ese fin de semana, se muestran los próximos disponibles
+        //si no hay eventos ese fin de semana se muestran los proximos disponibles
         if (!lista.length) {
           lista = items
             .filter(e => AL.fechaObj(e) >= hoy)

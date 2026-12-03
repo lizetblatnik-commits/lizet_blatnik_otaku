@@ -1,5 +1,4 @@
-/* ficha de una tienda, evento, restaurante o club.
-   se abre con pages/detalle.html?tipo=...&id=...*/
+/*ficha de una tienda evento restaurante o club se abre con pages detalle html tipo id*/
 (async () => {
   const params = new URLSearchParams(location.search);
   const tipo = params.get("tipo");
@@ -26,7 +25,7 @@
     const esEvento = tipo === "eventos";
     const pieVerMas = '<div class="seccion__pie"><button class="link-mas" type="button">Ver más</button></div>';
 
-    /* bloques reutilizables*/
+    /*bloques reutilizables*/
 
     const horarios = () => {
       const e = AL.estado(it);
@@ -45,7 +44,7 @@
         </section>`;
     };
 
-    //google maps, usa coordenados, direccion o zona segun json
+    //google maps usa coordenados direccion o zona segun json
     const lugar = () => {
       const consulta = it.ubicacion || `${it.direccion}, ${it.zona}, La Paz, Bolivia`;
       const buscar = encodeURIComponent(consulta);
@@ -64,7 +63,7 @@
         </section>`;
     };
 
-    //lista de filas moradas con enlace=true muestra un link en lugar del precio, como en las actividades
+    //lista de filas moradas con enlace true muestra un link en lugar del precio como en las actividades
     const lista = (titulo, arr, icono, enlace = false) => {
       const filas = arr.map(a => {
         const derecha = enlace
@@ -90,7 +89,7 @@
         </section>`;
     };
 
-    /* cabecera ficha*/
+    /*cabecera de la ficha*/
 
     let textoEstado;
     let fecha;
@@ -176,8 +175,8 @@
         </div>
       </div>
 
-      <!-- Espacio para el GIF de afinidad. Los archivos son gif-afinidad-ideal, gif-afinidad-medio y gif-afinidad-no. -->
-      <div class="gif-afinidad" id="afinidad" data-nivel="medio"></div>
+      <!--espacio para la imagen de afinidad los archivos son afinidad ideal afinidad medio y afinidad no-->
+      <div class="afinidad-imagen" id="afinidad" data-nivel="medio"></div>
 
       ${secciones}`;
 
@@ -196,7 +195,7 @@
       }
     };
 
-    /* parati, ay tres estados posibles según lo que la persona tiene guardado. */
+    /*afinidad hay tres estados posibles segun lo que la persona tiene guardado*/
 
     const TEXTOS = {
       ideal: "Ideal para ti",
@@ -212,21 +211,35 @@
       espacioAfinidad.setAttribute("role", "img");
       espacioAfinidad.setAttribute("aria-label", TEXTOS[nivel]);
 
-      //si existe el GIF del nivel se muestra. Si no, queda el placeholder gris.
+      //si existe la imagen del nivel se muestra si no queda el placeholder gris
       espacioAfinidad.innerHTML = `
         <div class="placeholder"></div>
-        <img src="${AL.gif("afinidad-" + nivel)}" alt="" onerror="this.remove()">
-        <span class="gif-afinidad__txt">${TEXTOS[nivel]}</span>`;
+        <img src="${AL.imagen("afinidad-" + nivel)}" alt="" onerror="this.remove()">
+        <span class="afinidad-imagen__txt">${TEXTOS[nivel]}</span>`;
     }
 
     pintarAfinidad();
 
-    //para ti se recalcula cada vez que se guarda o se quita algo.
+    //la afinidad se recalcula cada vez que se guarda o se quita algo
     document.addEventListener("guardados:cambio", pintarAfinidad);
 
-    /*galeria el diálogo es translúcido y desenfoca la página */
+    /*galeria a pantalla completa el dialogo es translucido y desenfoca la pagina se dibuja una sola vez y despues solo se actualizan la imagen el contador y las miniaturas*/
 
-    const fotos = it.fotos?.length ? it.fotos : Array(8).fill("");
+    //sin fotos propias se usan las imagenes placeholder del proyecto empezando por la de la ficha
+    const PLACEHOLDERS = {
+      tiendas: ["tienda", 14],
+      eventos: ["evento", 17],
+      restaurantes: ["restaurante", 12],
+      otros: ["otro", 12]
+    };
+
+    const placeholdersGaleria = () => {
+      const [prefijo, total] = PLACEHOLDERS[tipo];
+      const inicio = +(/-(\d+)\.png$/.exec(it.imagen || "")?.[1] || 1);
+      return Array.from({ length: 8 }, (_, k) => `assets/images/card-${prefijo}-${(inicio - 1 + k) % total + 1}.png`);
+    };
+
+    const fotos = it.fotos?.length ? it.fotos : placeholdersGaleria();
 
     const imagen = f => f ? `<img src="${AL.BASE}${esc(f)}" alt="">` : '<div class="placeholder"></div>';
 
@@ -290,7 +303,7 @@
         } else if (miniatura) {
           mostrar(+miniatura.dataset.i);
         } else if (e.target === dlg || e.target.classList.contains("galeria")) {
-          // Un clic en el área desenfocada también cierra la galería.
+          //un clic en el area desenfocada tambien cierra la galeria
           dlg.close();
         }
       };

@@ -1,8 +1,6 @@
-/* lógica compartida por todas las páginas a través del objeto global AL.
-   utilidades, sesión, colecciones, cabecera y pie, menus
-   desplegables, confeti, menu guardar y  cards*/
+/*logica compartida por todas las paginas a traves del objeto global al utilidades sesion colecciones cabecera y pie menus desplegables confeti menu guardar y cards*/
 const AL = (() => {
- 
+  //base vale en index html y dentro de pages segun data base del body
   const BASE = document.body.dataset.base || "";
 
   const DIAS = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
@@ -20,9 +18,9 @@ const AL = (() => {
   const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
   const TIPOS = ["tiendas", "eventos", "restaurantes", "otros"];
 
-  /* --utilidades */
+  /*utilidades*/
 
-  //escapa texto para insertarlo de forma segura dentro de HTML.
+  //escapa texto para insertarlo de forma segura dentro de html
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -31,7 +29,7 @@ const AL = (() => {
     "'": "&#39;"
   }[c]));
 
-  //ruta de un icono
+  //ruta de un icono para usar streamline color basta con reemplazar el archivo svg
   const rutaIcono = nombre => `${BASE}assets/icons/${nombre}.svg`;
 
   const ico = (nombre, clase = "") => {
@@ -48,14 +46,12 @@ const AL = (() => {
 
   const guardar = (clave, valor) => localStorage.setItem(clave, JSON.stringify(valor));
 
-  // Extensión de los GIFs, los placeholders son PNG.
-  const EXT_GIF = "png";
-
-  const gif = nombre => `${BASE}assets/gifs/gif-${nombre}.${EXT_GIF}`;
+  //ruta de una imagen estatica de assets images
+  const imagen = nombre => `${BASE}assets/images/${nombre}.png`;
 
   const sinMovimiento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  //Devuelve el sábado y el domingo del fin de semana próximo, si hoy es domingo, usa el actual.
+  //devuelve el sabado y el domingo del fin de semana proximo si hoy es domingo usa el actual
   function finDeSemana() {
     const hoy = new Date();
     hoy.setHours(0, 0, 0, 0);
@@ -75,7 +71,7 @@ const AL = (() => {
     return `${d.getFullYear()}-${mes}-${dia}`;
   };
 
-  /*carga un JSON y lo guarda en caché*/
+  /*carga un json y lo guarda en cache en los eventos si el item trae dias dias desde hoy o finde 0 sabado 1 domingo en lugar de fecha la fecha se calcula al cargar para que la demo nunca quede desactualizada con datos reales basta con escribir fecha con el formato 2026 12 05*/
   const _cache = {};
 
   const datos = nombre => _cache[nombre] ??= fetch(`${BASE}data/${nombre}.json`)
@@ -105,7 +101,7 @@ const AL = (() => {
       return d;
     });
 
-  //cantidad de tarjetas que se muestran antes de pulsar "Ver más".
+  //cantidad de tarjetas que se muestran antes de pulsar ver mas
   const INICIAL = {
     eventos: 2,
     otros: 4,
@@ -126,7 +122,7 @@ const AL = (() => {
     return +h * 60 + +m;
   };
 
-  //si un lugar está abierto ahora con la hora real y el horario del JSON
+  //calcula si un lugar esta abierto ahora con la hora real y el horario del json
   function estado(it) {
     const ahora = new Date();
     const horario = it.horario?.[DIAS[ahora.getDay()]];
@@ -146,8 +142,7 @@ const AL = (() => {
     };
   }
 
-  /*sesion
-     se simula con localStorage*/
+  /*sesion se simula con localstorage en produccion esto iria contra un backend*/
 
   const usuario = () => leer("anilogue_usuario", null);
 
@@ -158,7 +153,7 @@ const AL = (() => {
     location.href = BASE + "index.html";
   }
 
-  /* colecciones guardados, items como un texto que une el tipo y el id. */
+  /*colecciones de guardados cada coleccion guarda sus items como un texto que une el tipo y el id*/
 
   const clave = (tipo, id) => `${tipo}:${id}`;
 
@@ -179,7 +174,7 @@ const AL = (() => {
 
   const estaGuardado = (tipo, id) => colecciones().some(c => c.items.includes(clave(tipo, id)));
 
-  //actualiza texto, estado e icono de todos los botones de guardar de la página
+  //actualiza texto estado e icono de todos los botones de guardar de la pagina
   function refrescarBotones() {
     document.querySelectorAll("[data-guardar]").forEach(boton => {
       const activo = estaGuardado(boton.dataset.tipo, boton.dataset.id);
@@ -189,12 +184,12 @@ const AL = (() => {
     });
   }
 
-  /*para ti, cuenta las etiquetas de todo lo guardado y las compara con las del elemento*/
+  /*afinidad con el usuario cuenta las etiquetas de todo lo guardado y las compara con las del elemento devuelve ideal medio o no*/
   async function afinidad(tipo, it) {
     const guardados = new Set(colecciones().flatMap(c => c.items));
     guardados.delete(clave(tipo, it.id));
 
-    //sin sesión o sin guardados el resultado es neutral
+    //sin sesion o sin guardados el resultado es neutral
     if (!usuario() || !guardados.size) {
       return "medio";
     }
@@ -227,9 +222,9 @@ const AL = (() => {
     return puntaje >= .25 ? "medio" : "no";
   }
 
-  /*header y footer */
+  /*cabecera y pie*/
 
-  //logo a color para la cabecera y logo de una sola tinta para el pie.
+  //logo a color para la cabecera y logo de una sola tinta para el pie
   const logo = () => `<img class="logo__img" src="${BASE}assets/logos/anilogue.svg" alt="">`;
   const logoPie = () => `<img class="logo__img" src="${BASE}assets/logos/anilogue-pie.svg" alt="">`;
 
@@ -246,8 +241,8 @@ const AL = (() => {
       const esActual = pagina === id;
       const actual = esActual ? 'aria-current="page"' : "";
 
-      //la página actual usa la variante del icono con acento morado.
-      return `<a class="btn btn--nav" href="${url(id)}" ${actual}>${ico(esActual ? icono + "-activo" : icono)}${texto}</a>`;
+      //cada boton lleva dos iconos y el css muestra el morado en hover pulsado y pagina actual
+      return `<a class="btn btn--nav" href="${url(id)}" ${actual}>${ico(icono, "icono--base")}${ico(icono + "-activo", "icono--resalte")}${texto}</a>`;
     });
 
     const enlacesSesion = [
@@ -280,7 +275,19 @@ const AL = (() => {
         </div>
       </div>` : "";
 
-    //el menú móvil usa el mismo patrón de dropdown y solo se ve en pantallas pequeñas
+    //menu de tres puntos para quien no inicio sesion con los botones de sesion
+    const filasSesion = enlacesSesion
+      .map(a => `<div class="dropdown__fila">${a}</div>`)
+      .join("");
+
+    const menuSesion = u ? "" : `
+      <div class="dropdown menu-sesion">
+        <button class="avatar" type="button" aria-label="Abrir menú de sesión" aria-expanded="false"
+                aria-haspopup="true" data-dropdown-toggle="menu-sesion">${ico("mas")}</button>
+        <div class="dropdown__panel" id="menu-sesion" data-dropdown hidden>${filasSesion}</div>
+      </div>`;
+
+    //el menu movil usa el mismo patron de dropdown y solo se ve en pantallas pequenas
     const filasMovil = [...enlaces, ...(u ? [] : enlacesSesion)]
       .map(a => `<div class="dropdown__fila">${a}</div>`)
       .join("");
@@ -295,7 +302,7 @@ const AL = (() => {
           <input type="search" name="q" placeholder="Buscar…" aria-label="Buscar en Anilogue">
           <button type="submit" aria-label="Buscar">${ico("buscar")}</button>
         </form>
-        ${u ? "" : `<div class="auth-links">${enlacesSesion.join("")}</div>`}
+        ${menuSesion}
         ${menuUsuario}
         <div class="dropdown menu-movil">
           <button class="avatar" type="button" aria-label="Abrir menú" aria-expanded="false"
@@ -324,7 +331,7 @@ const AL = (() => {
       </div>`;
   }
 
-  /*confeti*/
+  /*confeti una rafaga corta de piezas cyan amarillas y rosas que sale del boton pulsado no se muestra si la persona pidio reducir el movimiento*/
   function confeti(origen) {
     if (!origen || sinMovimiento()) {
       return;
@@ -347,7 +354,7 @@ const AL = (() => {
       pieza.style.top = `${y}px`;
       pieza.style.background = colores[i % colores.length];
 
-      //una de cada tres piezas es un círculo para dar variedad.
+      //una de cada tres piezas es un circulo para dar variedad
       if (i % 3 === 0) {
         pieza.style.width = "8px";
         pieza.style.height = "8px";
@@ -386,8 +393,7 @@ const AL = (() => {
     setTimeout(() => capa.remove(), 1200);
   }
 
-  /* desplegables
-     se usa delegación de eventos para que funcionen también con contenido dinámico. */
+  /*menus desplegables se usa delegacion de eventos para que funcionen tambien con contenido dinamico*/
 
   function cerrarPanel(panel) {
     panel.hidden = true;
@@ -398,7 +404,7 @@ const AL = (() => {
     const interruptor = e.target.closest("[data-dropdown-toggle]");
     const dentro = e.target.closest("[data-dropdown]");
 
-    //cierra los demás paneles abiertos, salvo aquel en el que se hizo clic
+    //cierra los demas paneles abiertos salvo aquel en el que se hizo clic
     document.querySelectorAll("[data-dropdown]:not([hidden])").forEach(panel => {
       const esElMismo = interruptor && panel.id === interruptor.dataset.dropdownToggle;
       if (panel !== dentro && !esElMismo) {
@@ -419,6 +425,8 @@ const AL = (() => {
       salir();
     }
 
+    //el composedpath se calcula al inicio del clic asi que sigue siendo valido
+    //aunque el popover vuelva a dibujar su contenido durante el mismo evento
     const clicDentroDelPopover = popoverActivo && e.composedPath().includes(popoverActivo.caja);
     const disparador = e.target.closest("[data-guardar]");
 
@@ -449,8 +457,7 @@ const AL = (() => {
     });
   });
 
-  /* guardar en aparece junto al botón de guardar. Se coloca debajo del botón y, si no hay
-     espacio, pasa a mostrarse encima*/
+  /*popover guardar en aparece junto al boton de guardar se coloca debajo del boton y si no hay espacio pasa a mostrarse encima*/
 
   let popoverActivo = null;
 
@@ -479,11 +486,11 @@ const AL = (() => {
     const espacioAbajo = innerHeight - r.bottom;
     const abajo = espacioAbajo >= alto + margen * 2 || espacioAbajo >= r.top;
 
-    //el borde izquierdo se alinea con el botón sin salirse de la pantalla
+    //el borde izquierdo se alinea con el boton sin salirse de la pantalla
     const izquierda = Math.min(Math.max(margen, r.left), innerWidth - ancho - margen);
     const superior = abajo ? r.bottom + margen : r.top - alto - margen;
 
-    //la flecha apunta al centro del botón
+    //la flecha apunta al centro del boton
     const flecha = Math.min(Math.max(20, r.left + r.width / 2 - izquierda - 8), ancho - 36);
 
     caja.style.left = `${izquierda + scrollX}px`;
@@ -549,7 +556,7 @@ const AL = (() => {
       const ok = $("[data-ok]");
       ok.textContent = seleccion.size || !estabaGuardado ? "Guardar" : "Quitar de guardados";
 
-      //el botón queda deshabilitado hasta que se elija una colección
+      //el boton queda deshabilitado hasta que se elija una coleccion
       ok.disabled = !seleccion.size && !estabaGuardado;
       reubicar();
     };
@@ -603,7 +610,7 @@ const AL = (() => {
         refrescarBotones();
         cerrarGuardar(true);
 
-        //el confeti sale del botón de guardar solo cuando algo queda guardado
+        //el confeti sale del boton de guardar solo cuando algo queda guardado
         if (guardaAlgo) {
           confeti(disparador);
         }
@@ -616,7 +623,7 @@ const AL = (() => {
       $("[data-crear]").disabled = !nombre.value.trim();
     };
 
-    //si el foco sale del popover hacia otro elemento de la página, se cierra
+    //si el foco sale del popover hacia otro elemento de la pagina se cierra
     caja.addEventListener("focusout", e => {
       if (e.relatedTarget && !caja.contains(e.relatedTarget) && e.relatedTarget !== disparador) {
         cerrarGuardar();
@@ -628,7 +635,7 @@ const AL = (() => {
     caja.scrollIntoView({ block: "nearest", behavior: sinMovimiento() ? "auto" : "smooth" });
   }
 
-  /*cards*/
+  /*tarjetas reutilizables*/
 
   const media = it => {
     if (it.imagen) {
@@ -693,7 +700,7 @@ const AL = (() => {
 
   const tarjeta = (it, tipo) => tipo === "eventos" ? tarjetaEvento(it) : tarjetaLugar(it, tipo);
 
-  //muestra solo los primeros n hijos de un contenedor y revela el resto con el botón
+  //muestra solo los primeros n hijos de un contenedor y revela el resto con el boton
   function verMas(contenedor, n, boton) {
     const extra = [...contenedor.children].slice(n);
     extra.forEach(c => c.hidden = true);
@@ -710,13 +717,13 @@ const AL = (() => {
     };
   }
 
-  //al cargar el script se dibujan la cabecera y el pie en cada página
+  //al cargar el script se dibujan la cabecera y el pie en cada pagina
   document.querySelectorAll("[data-componente]").forEach(el => {
     (el.dataset.componente === "cabecera" ? cabecera : pie)(el);
   });
 
   return {
-    INICIAL, BASE, gif, DIAS, DIAS_TXT, MESES, TIPOS,
+    INICIAL, BASE, imagen, DIAS, DIAS_TXT, MESES, TIPOS,
     finDeSemana, afinidad, esc, ico, leer, guardar, datos, url, fechaObj, precioTxt, estado,
     usuario, entrar, salir, colecciones, clave, estaGuardado, refrescarBotones, abrirGuardar,
     confeti, media, btnGuardar, btnDetalles, tarjeta, tarjetaEvento, tarjetaLugar, verMas
