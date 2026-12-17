@@ -369,6 +369,13 @@ h3 {
   transform: translateY(2px);
 }
 
+/*el degradado cubre tambien el borde para que no salgan lineas arriba y abajo*/
+.btn,
+.btn:hover,
+.btn:active {
+  background-origin: border-box;
+}
+
 .btn:disabled,
 .btn[aria-disabled="true"] {
   background: var(--btn-disabled-bg);
@@ -400,6 +407,7 @@ h3 {
   --_active: var(--btn-accent-bg-active);
   --_text: var(--btn-accent-text);
   --_border: transparent;
+  --btn-shadow: 0 3px 6px rgb(55 22 94 / 22%);
 }
 
 .btn--volver {
@@ -654,6 +662,8 @@ h3 {
   background: var(--color-bg-avatar);
   display: grid;
   place-items: center;
+  grid-template: 100% / 100%;
+  overflow: hidden;
   cursor: pointer;
   padding: 0;
   flex: none;
@@ -798,6 +808,47 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  min-width: 0;
+  min-height: 0;
+}
+
+/*recorte de la foto de perfil se arrastra dentro de un cuadro y el circulo muestra lo que quedara*/
+.modal--recorte .modal__caja {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.recorte {
+  position: relative;
+  width: min(260px, 100%);
+  aspect-ratio: 1;
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: var(--radius-8);
+  cursor: grab;
+  touch-action: none;
+}
+
+.recorte canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.recorte::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 0 200px rgb(255 240 245 / 75%);
+  border: 2px solid var(--pink-400);
+  pointer-events: none;
+}
+
+.recorte-zoom {
+  width: 100%;
+  accent-color: var(--pink-600);
 }
 
 .hero__card {
@@ -1603,10 +1654,10 @@ body.auth .main-content {
   max-width: 440px;
 }
 
-.ajustes-lista .btn--col {
-  --_bg: var(--pink-200);
-  --_hover: var(--pink-300);
-  --_active: var(--pink-300);
+.ajustes-lista .btn.btn--col {
+  --_bg: var(--pink-100);
+  --_hover: var(--pink-200);
+  --_active: var(--pink-200);
   --_text: var(--pink-800);
   justify-content: space-between;
   padding: var(--space-8) var(--space-16);

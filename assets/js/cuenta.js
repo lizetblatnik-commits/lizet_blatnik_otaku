@@ -84,6 +84,133 @@
     "var(--yellow-300)"
   ];
 
+  /*la persona mueve y acerca la foto y solo se guarda el cuadro elegido*/
+  function recortar(archivo, alGuardar, alFallar) {
+    const url = URL.createObjectURL(archivo);
+    const img = new Image();
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+      alFallar();
+    };
+
+    img.onload = () => {
+      const LADO = 400;
+      const dlg = document.createElement("dialog");
+      dlg.className = "modal modal--recorte";
+      dlg.setAttribute("aria-labelledby", "rc-t");
+      dlg.innerHTML = `
+        <div class="modal__caja">
+          <h2 id="rc-t">Ajusta tu foto</h2>
+          <p>Arrastra para moverla y usa la barra para acercar.</p>
+          <div class="recorte" tabindex="0" aria-label="Mueve la foto con las flechas">
+            <canvas width="${LADO}" height="${LADO}"></canvas>
+          </div>
+          <input class="recorte-zoom" type="range" min="1" max="4" step="0.01" value="1" aria-label="Acercar">
+          <div class="acciones-form">
+            <button class="btn" type="button" data-no>Cancelar</button>
+            <button class="btn btn--accent" type="button" data-si>Guardar foto</button>
+          </div>
+        </div>`;
+      document.body.append(dlg);
+
+      const marco = dlg.querySelector(".recorte");
+      const lienzo = dlg.querySelector("canvas");
+      const ctx = lienzo.getContext("2d");
+      const barra = dlg.querySelector(".recorte-zoom");
+      const base = LADO / Math.min(img.naturalWidth, img.naturalHeight);
+      const dedos = new Map();
+      let zoom = 1;
+      let x = 0;
+      let y = 0;
+
+      /*x y es el desplazamiento del centro y nunca deja huecos en el cuadro*/
+      const dibujar = () => {
+        const an = img.naturalWidth * base * zoom;
+        const al = img.naturalHeight * base * zoom;
+        const maxX = (an - LADO) / 2;
+        const maxY = (al - LADO) / 2;
+        x = Math.max(-maxX, Math.min(maxX, x));
+        y = Math.max(-maxY, Math.min(maxY, y));
+        ctx.fillStyle = "#fff";
+        ctx.fillRect(0, 0, LADO, LADO);
+        ctx.drawImage(img, (LADO - an) / 2 + x, (LADO - al) / 2 + y, an, al);
+      };
+
+      const acercar = valor => {
+        const nuevo = Math.max(1, Math.min(4, valor));
+        x *= nuevo / zoom;
+        y *= nuevo / zoom;
+        zoom = nuevo;
+        barra.value = zoom;
+        dibujar();
+      };
+
+      marco.onpointerdown = e => {
+        marco.setPointerCapture(e.pointerId);
+        dedos.set(e.pointerId, e);
+      };
+
+      /*un dedo mueve la foto y dos dedos la acercan*/
+      marco.onpointermove = e => {
+        const antes = dedos.get(e.pointerId);
+
+        if (!antes) {
+          return;
+        }
+
+        const otro = [...dedos].find(([id]) => id !== e.pointerId)?.[1];
+        dedos.set(e.pointerId, e);
+
+        if (otro) {
+          const distancia = p => Math.hypot(p.clientX - otro.clientX, p.clientY - otro.clientY);
+          acercar(zoom * distancia(e) / (distancia(antes) || 1));
+          return;
+        }
+
+        const escala = LADO / marco.clientWidth;
+        x += (e.clientX - antes.clientX) * escala;
+        y += (e.clientY - antes.clientY) * escala;
+        dibujar();
+      };
+
+      marco.onpointerup = marco.onpointercancel = e => dedos.delete(e.pointerId);
+
+      marco.onkeydown = e => {
+        const paso = {
+          ArrowLeft: [-10, 0],
+          ArrowRight: [10, 0],
+          ArrowUp: [0, -10],
+          ArrowDown: [0, 10]
+        }[e.key];
+
+        if (paso) {
+          e.preventDefault();
+          x += paso[0];
+          y += paso[1];
+          dibujar();
+        }
+      };
+
+      barra.oninput = () => acercar(Number(barra.value));
+      dlg.querySelector("[data-no]").onclick = () => dlg.close();
+
+      dlg.querySelector("[data-si]").onclick = () => {
+        alGuardar(lienzo.toDataURL("image/jpeg", .85));
+        dlg.close();
+      };
+
+      dlg.onclose = () => {
+        URL.revokeObjectURL(url);
+        dlg.remove();
+      };
+
+      dlg.showModal();
+      dibujar();
+    };
+
+    img.src = url;
+  }
+
   function perfil() {
     const avatar = () => u.foto
       ? `<img class="avatar__foto" src="${u.foto}" alt="Tu foto de perfil">`
@@ -144,22 +271,22 @@
         return;
       }
 
-      const lector = new FileReader();
+      e.target.value = "";
 
-      lector.onload = () => {
-        u.foto = lector.result;
+      recortar(archivo, foto => {
+        const anterior = u.foto;
+        u.foto = foto;
 
         try {
           persistir();
         } catch {
+          u.foto = anterior;
           msg("La imagen es muy pesada.");
           return;
         }
 
         document.getElementById("av").innerHTML = avatar();
-      };
-
-      lector.readAsDataURL(archivo);
+      }, () => msg("No se pudo abrir la imagen. Prueba con otra."));
     };
 
     document.getElementById("b-marco").onclick = () => {
