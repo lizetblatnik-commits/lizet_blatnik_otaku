@@ -102,7 +102,8 @@
      "precio": 210,
      "descripcion": "Resistente al agua."
     }
-   ]
+   ],
+   "asistentes": 203
   },
   {
    "id": "manga-mercado",
@@ -161,7 +162,8 @@
      "precio": 10,
      "descripcion": "Pack de 5."
     }
-   ]
+   ],
+   "asistentes": 159
   },
   {
    "id": "taller-luna",
@@ -214,7 +216,8 @@
      "precio": 35,
      "descripcion": "Con diadema."
     }
-   ]
+   ],
+   "asistentes": 66
   },
   {
    "id": "papel-y-estrellas",
@@ -268,7 +271,8 @@
      "precio": 28,
      "descripcion": "Set de 6."
     }
-   ]
+   ],
+   "asistentes": 61
   },
   {
    "id": "shonen-station",
@@ -326,7 +330,8 @@
      "precio": 10,
      "descripcion": "Pack de 5."
     }
-   ]
+   ],
+   "asistentes": 68
   },
   {
    "id": "shojo-rosa",
@@ -385,7 +390,8 @@
      "precio": 10,
      "descripcion": "Pack de 5."
     }
-   ]
+   ],
+   "asistentes": 101
   },
   {
    "id": "kitsune-figuras",
@@ -445,7 +451,8 @@
      "precio": 10,
      "descripcion": "Pack de 5."
     }
-   ]
+   ],
+   "asistentes": 254
   },
   {
    "id": "hoshi-store",
@@ -499,7 +506,8 @@
      "precio": 210,
      "descripcion": "Resistente al agua."
     }
-   ]
+   ],
+   "asistentes": 162
   },
   {
    "id": "sakura-comics",
@@ -558,7 +566,8 @@
      "precio": 10,
      "descripcion": "Pack de 5."
     }
-   ]
+   ],
+   "asistentes": 254
   },
   {
    "id": "neko-papeleria",
@@ -612,7 +621,8 @@
      "precio": 28,
      "descripcion": "Set de 6."
     }
-   ]
+   ],
+   "asistentes": 139
   },
   {
    "id": "dojo-manga",
@@ -671,7 +681,8 @@
      "precio": 10,
      "descripcion": "Pack de 5."
     }
-   ]
+   ],
+   "asistentes": 278
   },
   {
    "id": "luna-rosa",
@@ -726,7 +737,8 @@
      "precio": 35,
      "descripcion": "Con diadema."
     }
-   ]
+   ],
+   "asistentes": 308
   },
   {
    "id": "akira-comics",
@@ -785,7 +797,8 @@
      "precio": 10,
      "descripcion": "Pack de 5."
     }
-   ]
+   ],
+   "asistentes": 254
   },
   {
    "id": "mochi-kawaii",
@@ -841,7 +854,8 @@
      "precio": 210,
      "descripcion": "Resistente al agua."
     }
-   ]
+   ],
+   "asistentes": 311
   }
  ]
 }

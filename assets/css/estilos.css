@@ -11,7 +11,7 @@
   --pink-200: #FFACC5;
   --pink-300: #FF81A8;
   --pink-400: #FF5D8F;
-  --pink-500: #DD4775;
+  --pink-500: #F0789D;
   --pink-600: #BB345E;
   --pink-700: #992448;
   --pink-800: #771735;
@@ -1210,8 +1210,27 @@ button.chip[aria-pressed="true"] {
 
 .detalle__intro p {
   flex: 1;
-  font-size: var(--text-lead);
-  text-align: center;
+  font-size: var(--text-body);
+  text-align: left;
+}
+
+/*guardar aporte ire y compartir en una fila en pantallas grandes y apilados en movil*/
+.detalle__acciones {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+}
+
+.btn--icono {
+  padding: var(--space-8);
+  border-radius: var(--radius-full);
+}
+
+.btn--icono .icono {
+  width: 24px;
+  height: 24px;
 }
 
 .afinidad-imagen {
@@ -1742,6 +1761,390 @@ body.auth .main-content {
   justify-content: flex-start;
 }
 
+/*modales base compartida el fondo se oscurece al 25 por ciento y la caja queda centrada*/
+
+dialog.modal {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--color-text-body);
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+dialog.modal[open] {
+  display: grid;
+  place-items: center;
+  padding: var(--space-24) var(--space-16);
+  animation: galeria-entrada .2s ease-out;
+}
+
+dialog.modal::backdrop {
+  background: rgb(0 0 0 / 25%);
+}
+
+.modal__caja {
+  position: relative;
+  width: min(100%, 440px);
+  max-height: calc(100vh - var(--space-48));
+  overflow-y: auto;
+  background: var(--white-100);
+  border-radius: var(--radius-24);
+  box-shadow: 6px 6px 0 var(--pink-200);
+  padding: var(--space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.modal--aporte .modal__caja {
+  width: min(100%, 640px);
+}
+
+.modal__cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.modal__cab h2 {
+  font-size: var(--font-size-25);
+  color: var(--purple-800);
+}
+
+/*compartir*/
+
+.compartir__redes {
+  display: flex;
+  gap: var(--space-16);
+  overflow-x: auto;
+  padding-block: var(--space-8);
+}
+
+.compartir__red {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  min-width: 64px;
+  text-decoration: none;
+  font: 700 var(--text-small) var(--font-family-ui);
+  color: var(--color-text-heading);
+}
+
+.compartir__icono {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--_red);
+  transition: transform .15s;
+}
+
+.compartir__red:hover .compartir__icono {
+  transform: scale(1.08);
+}
+
+.compartir__red:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-8);
+}
+
+.compartir__enlace {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  background: var(--color-bg-field);
+  border: 1px solid var(--color-border-field);
+  border-radius: var(--radius-16);
+  padding: var(--space-8);
+}
+
+.compartir__enlace input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  font: 500 var(--text-small) var(--font-family-body);
+  color: var(--pink-900);
+  text-overflow: ellipsis;
+}
+
+.compartir__enlace input:focus-visible {
+  outline-offset: 2px;
+}
+
+/*aportes*/
+
+.aporte__ayuda {
+  font-size: var(--text-small);
+}
+
+.aporte__sobre {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-16);
+  padding: var(--space-8);
+  background: var(--color-bg-field);
+}
+
+.aporte__sobre > div:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.aporte__sobre small,
+.aporte__sobre span {
+  font-size: var(--text-small);
+}
+
+.aporte__sobre strong {
+  font: 700 var(--text-body) var(--font-family-ui);
+  color: var(--purple-900);
+}
+
+.aporte__sobre-img {
+  flex: none;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-8);
+  overflow: hidden;
+}
+
+.aporte__sobre-img img,
+.aporte__sobre-img .placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.aporte__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.aporte__grupo {
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.aporte__grupo[hidden] {
+  display: none;
+}
+
+.aporte__grupo legend {
+  font: 700 var(--text-lead) var(--font-family-ui);
+  color: var(--purple-900);
+  margin-bottom: var(--space-8);
+}
+
+.aporte__ops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.aporte__ops .chip[aria-pressed="true"] {
+  background: var(--purple-800);
+  border-color: var(--purple-800);
+  color: var(--white-100);
+}
+
+.campo textarea {
+  background: var(--color-bg-field);
+  border: 1px solid transparent;
+  border-radius: var(--radius-8);
+  padding: var(--space-8) var(--space-16);
+  font: 500 var(--text-body) var(--font-family-body);
+  color: var(--pink-900);
+  resize: vertical;
+  min-height: 120px;
+}
+
+.campo textarea[aria-invalid="true"],
+.aporte__drop input[aria-invalid="true"] {
+  border-color: var(--color-error);
+  border-width: 2px;
+}
+
+.aporte__cuenta {
+  font-size: var(--text-small);
+  text-align: right;
+}
+
+.aporte__drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-16);
+  border: 2px dashed var(--color-border-field);
+  border-radius: var(--radius-16);
+  text-align: center;
+  font-size: var(--text-small);
+  transition: background .15s, border-color .15s;
+}
+
+.aporte__drop--activa {
+  background: var(--pink-100);
+  border-color: var(--pink-400);
+}
+
+.aporte__drop input[type="url"] {
+  width: 100%;
+  background: var(--color-bg-field);
+  border: 1px solid transparent;
+  border-radius: var(--radius-8);
+  padding: var(--space-8) var(--space-16);
+  font: 500 var(--text-body) var(--font-family-body);
+  color: var(--pink-900);
+}
+
+.aporte__miniaturas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+}
+
+.aporte__miniaturas:empty {
+  display: none;
+}
+
+.aporte__miniaturas li {
+  position: relative;
+  width: 72px;
+  height: 72px;
+}
+
+.aporte__miniaturas img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-8);
+}
+
+.aporte__quitar {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--pink-400);
+  border-radius: 50%;
+  background: var(--white-100);
+  cursor: pointer;
+}
+
+.aporte__quitar .icono {
+  width: 12px;
+  height: 12px;
+}
+
+.aporte__aviso {
+  background: var(--yellow-300);
+  color: var(--pink-900);
+  border-radius: var(--radius-8);
+  padding: var(--space-8) var(--space-16);
+  font: 700 var(--text-small) var(--font-family-ui);
+}
+
+.aporte__aviso[hidden] {
+  display: none;
+}
+
+.aporte__nota {
+  font-size: var(--text-small);
+}
+
+.aporte__acciones {
+  display: flex;
+  gap: var(--space-8);
+  flex-wrap: wrap;
+}
+
+.aporte__acciones--columna {
+  flex-direction: column;
+}
+
+.aporte__acciones .btn {
+  text-decoration: none;
+}
+
+/*historial de aportes*/
+
+.aportes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.aporte-item {
+  background: var(--white-100);
+  border-radius: var(--radius-16);
+  box-shadow: 5px 5px 0 var(--pink-200);
+  padding: var(--space-16) var(--space-24);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.aporte-item__cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  flex-wrap: wrap;
+}
+
+.aporte-item__nombre {
+  font: 700 var(--text-lead) var(--font-family-ui);
+  color: var(--purple-900);
+}
+
+.aporte-item__meta {
+  font-size: var(--text-small);
+}
+
+.aportes-borrar {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-16);
+}
+
+.aportes-borrar__confirmar[hidden] {
+  display: none;
+}
+
+.estado-aporte {
+  background: var(--yellow-300);
+  color: var(--pink-900);
+  border-radius: var(--radius-full);
+  padding: 2px var(--space-16);
+  font: 700 var(--text-small) var(--font-family-ui);
+}
+
+.estado-aporte--agregado {
+  background: var(--cyan-100);
+  color: var(--cyan-900);
+}
+
 /*galeria de imagenes el dialogo es translucido y desenfoca la pagina que queda detras*/
 
 dialog.galeria-dlg {
@@ -2175,6 +2578,49 @@ dialog.galeria-dlg[open] {
 }
 
 /*en telefonos el recuadro del hero se reduce y mantiene la composicion del escritorio*/
+@media (max-width: 600px) {
+  /*en movil la descripcion va arriba y los botones quedan en una sola fila*/
+  .detalle__intro {
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: var(--space-16);
+    padding: var(--space-16) 0 0;
+  }
+
+  .detalle__intro p {
+    flex: none;
+    font-size: var(--text-lead);
+  }
+
+  .detalle__acciones {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+
+  .detalle__acciones .btn:not(.btn--icono) {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-inline: 10px;
+    gap: 6px;
+  }
+
+  .detalle__acciones .btn .icono {
+    width: 20px;
+    height: 20px;
+  }
+
+  /*el icono de compartir conserva su recuadro y no se encoge*/
+  .detalle__acciones .btn--icono {
+    flex: none;
+  }
+
+  .modal__caja {
+    padding: var(--space-16);
+  }
+}
+
 @media (max-width: 600px) {
   .hero__card {
     left: 6%;

@@ -18,7 +18,7 @@
   const FILTROS_VISIBLES = 4;
 
   //menu lateral en movil se muestra como un panel centrado
-  const enlacesMenu = [["perfil", "Mi perfil"], ["guardados", "Guardados"], ["ajustes", "Ajustes"]]
+  const enlacesMenu = [["perfil", "Mi perfil"], ["guardados", "Guardados"], ["aportes", "Historial de aportes"], ["ajustes", "Ajustes"]]
     .map(([id, texto]) => {
       const actual = pagina === id ? 'aria-current="page"' : "";
       return `<a href="${AL.url(id)}" ${actual}>${texto}</a>`;
@@ -367,6 +367,89 @@
     vista();
   }
 
+  /*historial de aportes junta los aportes de ejemplo del json con los que la persona envio desde este navegador*/
+
+  async function aportes() {
+    let base = [];
+
+    try {
+      base = await fetch(`${AL.BASE}data/aportes.json`).then(r => r.ok ? r.json() : []);
+    } catch {
+      base = [];
+    }
+
+    //los aportes de ejemplo del json no se pueden borrar del archivo asi que se recuerdan como ocultos
+    const ocultos = AL.leer("anilogue_aportes_borrados", []);
+
+    const lista = [...base, ...AL.aportesLocales()]
+      .filter(a => a.correo?.toLowerCase() === u.correo.toLowerCase() && !ocultos.includes(a.id))
+      .sort((a, b) => (b.ts || Date.parse(b.fecha)) - (a.ts || Date.parse(a.fecha)));
+
+    const fechaTxt = iso => {
+      const [anio, mes, dia] = iso.split("-").map(Number);
+      return `${dia} ${AL.MESES[mes - 1]} ${anio}`;
+    };
+
+    const tarjetas = lista.map(a => {
+      const agregado = a.estado === "Agregado";
+      const detalle = [a.tipo, a.categoria].filter(Boolean).join(" · ");
+      const fotos = a.imagenes ? ` · ${a.imagenes} foto${a.imagenes === 1 ? "" : "s"}` : "";
+      const destino = AL.url("detalle", `?tipo=${a.tipoItem}&id=${encodeURIComponent(a.itemId)}`);
+
+      return `
+        <li class="aporte-item">
+          <div class="aporte-item__cab">
+            <a class="aporte-item__nombre" href="${destino}">${esc(a.nombre)}</a>
+            <span class="estado-aporte ${agregado ? "estado-aporte--agregado" : ""}">${esc(a.estado)}</span>
+          </div>
+          <p class="aporte-item__meta">${esc(detalle)}${fotos} · ${fechaTxt(a.fecha)}</p>
+          ${a.texto ? `<p class="aporte-item__texto">${esc(a.texto)}</p>` : ""}
+        </li>`;
+    }).join("");
+
+    contenedor.innerHTML = `
+      <h1>Historial de aportes</h1>
+      <p>Aquí ves todo lo que enviaste y en qué estado está cada aporte.</p>
+      ${lista.length
+        ? `<ul class="aportes-lista">${tarjetas}</ul>
+          <div class="aportes-borrar">
+            <button class="btn" type="button" data-borrar>${AL.ico("cerrar")}Borrar historial</button>
+            <div class="aportes-borrar__confirmar" data-confirmar hidden>
+              <p role="alert">¿Seguro que quieres borrar todo tu historial de aportes? Esta acción no se puede deshacer.</p>
+              <div class="acciones-form acciones-form--inicio">
+                <button class="btn" type="button" data-no>Cancelar</button>
+                <button class="btn btn--primary" type="button" data-si>Sí, borrar</button>
+              </div>
+            </div>
+          </div>`
+        : "<p>Aún no enviaste aportes. Usa el botón Aporte en cualquier ficha para ayudar a la comunidad.</p>"}`;
+
+    const pedir = contenedor.querySelector("[data-borrar]");
+    const confirmar = contenedor.querySelector("[data-confirmar]");
+
+    if (!pedir) {
+      return;
+    }
+
+    pedir.onclick = () => {
+      pedir.hidden = true;
+      confirmar.hidden = false;
+      confirmar.querySelector("[data-no]").focus();
+    };
+
+    confirmar.querySelector("[data-no]").onclick = () => {
+      confirmar.hidden = true;
+      pedir.hidden = false;
+      pedir.focus();
+    };
+
+    confirmar.querySelector("[data-si]").onclick = () => {
+      AL.guardar("anilogue_aportes_borrados", [...new Set([...ocultos, ...lista.map(a => a.id)])]);
+      AL.guardar("anilogue_aportes", AL.aportesLocales().filter(a => a.correo?.toLowerCase() !== u.correo.toLowerCase()));
+      aportes();
+    };
+  }
+
   /*ajustes y privacidad*/
 
   function ajustes() {
@@ -411,5 +494,5 @@
     };
   }
 
-  ({ perfil, guardados, ajustes })[pagina]();
+  ({ perfil, guardados, aportes, ajustes })[pagina]();
 })();

@@ -73,7 +73,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 176
   },
   {
    "id": "torneo-smash",
@@ -110,7 +111,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 407
   },
   {
    "id": "karaoke-anime",
@@ -149,7 +151,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 321
   },
   {
    "id": "noche-juegos",
@@ -188,7 +191,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 601
   },
   {
    "id": "tarde-sanrio-2",
@@ -226,7 +230,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 318
   },
   {
    "id": "feria-manga",
@@ -265,7 +270,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 110
   },
   {
    "id": "concurso-cosplay",
@@ -304,7 +310,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 596
   },
   {
    "id": "club-lectura",
@@ -343,7 +350,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 100
   },
   {
    "id": "cine-anime",
@@ -381,7 +389,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 548
   },
   {
    "id": "swap-figuras",
@@ -420,7 +429,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 159
   },
   {
    "id": "expo-otaku",
@@ -460,7 +470,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 201
   },
   {
    "id": "torneo-retro",
@@ -498,7 +509,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 147
   },
   {
    "id": "convencion-anime",
@@ -540,7 +552,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 512
   },
   {
    "id": "maraton-peliculas",
@@ -578,7 +591,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 620
   },
   {
    "id": "tarde-sanrio",
@@ -618,7 +632,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 615
   },
   {
    "id": "meetup-otono",
@@ -657,7 +672,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 543
   },
   {
    "id": "torneo-invierno",
@@ -696,7 +712,8 @@
      "descripcion": "Trae tus figuras y stickers.",
      "enlace": "#"
     }
-   ]
+   ],
+   "asistentes": 267
   }
  ]
 }

@@ -89,7 +89,8 @@
    "eventosIds": [
     "feria-manga",
     "tarde-sanrio"
-   ]
+   ],
+   "asistentes": 32
   },
   {
    "id": "club-cosplay",
@@ -137,7 +138,8 @@
    "eventosIds": [
     "cosplay-meetup",
     "concurso-cosplay"
-   ]
+   ],
+   "asistentes": 121
   },
   {
    "id": "club-anime-sur",
@@ -185,7 +187,8 @@
    ],
    "eventosIds": [
     "cine-anime"
-   ]
+   ],
+   "asistentes": 104
   },
   {
    "id": "club-juegos",
@@ -229,7 +232,8 @@
    ],
    "eventosIds": [
     "noche-juegos"
-   ]
+   ],
+   "asistentes": 32
   },
   {
    "id": "taller-dibujo",
@@ -276,7 +280,8 @@
    ],
    "eventosIds": [
     "concurso-cosplay"
-   ]
+   ],
+   "asistentes": 209
   },
   {
    "id": "taller-costura",
@@ -321,7 +326,8 @@
    ],
    "eventosIds": [
     "cosplay-meetup"
-   ]
+   ],
+   "asistentes": 71
   },
   {
    "id": "taller-japones",
@@ -367,7 +373,8 @@
    ],
    "eventosIds": [
     "cine-anime"
-   ]
+   ],
+   "asistentes": 172
   },
   {
    "id": "taller-ilustracion",
@@ -410,7 +417,8 @@
    ],
    "eventosIds": [
     "expo-otaku"
-   ]
+   ],
+   "asistentes": 203
   },
   {
    "id": "foto-chibi",
@@ -455,7 +463,8 @@
    ],
    "eventosIds": [
     "karaoke-anime"
-   ]
+   ],
+   "asistentes": 49
   },
   {
    "id": "impresion-kitsune",
@@ -500,7 +509,8 @@
    ],
    "eventosIds": [
     "expo-otaku"
-   ]
+   ],
+   "asistentes": 12
   },
   {
    "id": "estampados-neko",
@@ -543,7 +553,8 @@
    ],
    "eventosIds": [
     "feria-manga"
-   ]
+   ],
+   "asistentes": 25
   },
   {
    "id": "enmarcados-hoshi",
@@ -586,7 +597,8 @@
    ],
    "eventosIds": [
     "expo-otaku"
-   ]
+   ],
+   "asistentes": 151
   }
  ]
 }

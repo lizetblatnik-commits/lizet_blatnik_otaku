@@ -90,7 +90,8 @@
      "precio": 28,
      "descripcion": "Con crema y fresas."
     }
-   ]
+   ],
+   "asistentes": 174
   },
   {
    "id": "dulce-kokoro",
@@ -138,7 +139,8 @@
      "precio": 16,
      "descripcion": "Con pasta de frijol dulce."
     }
-   ]
+   ],
+   "asistentes": 228
   },
   {
    "id": "matcha-lab",
@@ -187,7 +189,8 @@
      "precio": 20,
      "descripcion": "Con hielo y miel."
     }
-   ]
+   ],
+   "asistentes": 208
   },
   {
    "id": "ramen-senpai",
@@ -235,7 +238,8 @@
      "precio": 30,
      "descripcion": "Pack de 8."
     }
-   ]
+   ],
+   "asistentes": 233
   },
   {
    "id": "bubble-nyan",
@@ -285,7 +289,8 @@
      "precio": 20,
      "descripcion": "Con hielo y miel."
     }
-   ]
+   ],
+   "asistentes": 54
   },
   {
    "id": "cafe-neko",
@@ -334,7 +339,8 @@
      "precio": 28,
      "descripcion": "Con crema y fresas."
     }
-   ]
+   ],
+   "asistentes": 244
   },
   {
    "id": "onigiri-express",
@@ -383,7 +389,8 @@
      "precio": 30,
      "descripcion": "Pack de 8."
     }
-   ]
+   ],
+   "asistentes": 88
   },
   {
    "id": "sakura-tea",
@@ -432,7 +439,8 @@
      "precio": 20,
      "descripcion": "Con hielo y miel."
     }
-   ]
+   ],
+   "asistentes": 124
   },
   {
    "id": "izakaya-otaku",
@@ -479,7 +487,8 @@
      "precio": 30,
      "descripcion": "Pack de 8."
     }
-   ]
+   ],
+   "asistentes": 152
   },
   {
    "id": "pancake-chibi",
@@ -525,7 +534,8 @@
      "precio": 16,
      "descripcion": "Con pasta de frijol dulce."
     }
-   ]
+   ],
+   "asistentes": 116
   },
   {
    "id": "curry-kawaii",
@@ -571,7 +581,8 @@
      "precio": 30,
      "descripcion": "Pack de 8."
     }
-   ]
+   ],
+   "asistentes": 53
   },
   {
    "id": "maid-cafe-hoshi",
@@ -618,7 +629,8 @@
      "precio": 28,
      "descripcion": "Con crema y fresas."
     }
-   ]
+   ],
+   "asistentes": 235
   }
  ]
 }

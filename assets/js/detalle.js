@@ -167,11 +167,17 @@
             <ul class="chips">${it.etiquetas.map(t => `<li class="chip">${esc(t)}</li>`).join("")}</ul>
             <h1>${esc(it.nombre)}</h1>
             <p>${esc(textoEstado)}</p>
+            ${AL.contadorAsistentes(tipo, it)}
           </div>
         </div>
         <div class="detalle__intro">
           <p>${esc(it.descripcion)}</p>
-          ${AL.btnGuardar(tipo, id)}
+          <div class="detalle__acciones">
+            ${AL.btnGuardar(tipo, id)}
+            ${AL.btnAporte(tipo, id)}
+            ${AL.btnIr(tipo, id)}
+            ${AL.btnCompartir(it.nombre || it.titulo)}
+          </div>
         </div>
       </div>
 

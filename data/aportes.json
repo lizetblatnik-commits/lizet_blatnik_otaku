@@ -1,0 +1,41 @@
+[
+ {
+  "id": "demo-1",
+  "correo": "demo@anilogue.bo",
+  "fecha": "2026-12-02",
+  "tipoItem": "tiendas",
+  "itemId": "kawaii-corner",
+  "nombre": "Kawaii Corner",
+  "tipo": "Corregir información",
+  "categoria": "Horarios",
+  "texto": "Los sábados ahora cierran a las 20:00.",
+  "imagenes": 0,
+  "estado": "Agregado"
+ },
+ {
+  "id": "demo-2",
+  "correo": "demo@anilogue.bo",
+  "fecha": "2026-12-10",
+  "tipoItem": "eventos",
+  "itemId": "cosplay-meetup",
+  "nombre": "Cosplay Meetup en el parque",
+  "tipo": "Agregar fotos",
+  "categoria": "",
+  "texto": "Fotos de la edición anterior.",
+  "imagenes": 3,
+  "estado": "En revisión"
+ },
+ {
+  "id": "demo-3",
+  "correo": "demo@anilogue.bo",
+  "fecha": "2026-12-14",
+  "tipoItem": "restaurantes",
+  "itemId": "maid-cafe-usagi",
+  "nombre": "Maid Café Usagi",
+  "tipo": "Sugerir algo nuevo",
+  "categoria": "Producto o servicio",
+  "texto": "Agregar el ramen vegetariano al menú destacado.",
+  "imagenes": 0,
+  "estado": "En revisión"
+ }
+]
